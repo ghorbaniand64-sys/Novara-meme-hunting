@@ -8165,12 +8165,395 @@
         "at": 1795986485743
       },
       "earlyMomentumAlertedAt": 1795986485743
+    },
+    "3zpWWAzS2DScUicG3qrUJbnVUQ4F6XGfgzMDZKgcpump": {
+      "mint": "3zpWWAzS2DScUicG3qrUJbnVUQ4F6XGfgzMDZKgcpump",
+      "name": "Orcas",
+      "symbol": "Orcas",
+      "creator": "8W9cWobuLkyaY1WwB83cZ9GGTyz4grEC2Bf2fcGyh4dc",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "EKAsAmWotpAFPnKtnKS8fPLcXNJkvD77Wjise87gpump": {
+      "mint": "EKAsAmWotpAFPnKtnKS8fPLcXNJkvD77Wjise87gpump",
+      "name": "Markiplier",
+      "symbol": "MARKIPLIER",
+      "creator": "99CA33GCFkVg4833LzjbfaSYQHVADFTK8XEuhpEQFTpm",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4cXmncobfRzpHeUGKTknprLyws3wjvbbcqVhciZ4pump": {
+      "mint": "4cXmncobfRzpHeUGKTknprLyws3wjvbbcqVhciZ4pump",
+      "name": "Plug",
+      "symbol": "PLUG",
+      "creator": "4g5ypFizR5BMkLB3N2tBoCmvzJB6N3U6Cyg7tRuUK5Kw",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "CHAXNXHJ2hH7hXzGt3XYcG4TNXLuZWYG2MMmZZM5pump": {
+      "mint": "CHAXNXHJ2hH7hXzGt3XYcG4TNXLuZWYG2MMmZZM5pump",
+      "name": "AUZq9V7TOhUoOYJ1NXMJz/tZDm5WjFAO",
+      "symbol": "AUZQ9V7TOHUOO",
+      "creator": "2F6p8TXy3DXDx8zygmMJXXvpCJVBPznq9jaqbNVQpT18",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "9MSTo9ktVrzY5HD9oqV1oH33kXsoau9GSmCtBdYsM72Y": {
+      "mint": "9MSTo9ktVrzY5HD9oqV1oH33kXsoau9GSmCtBdYsM72Y",
+      "name": "nom nom cat",
+      "symbol": "nomcat",
+      "creator": "CAkrunf6kiaZoGzovijVGJKpTEF49KnuDLLEdGJMRQnt",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FkQ9Ln1LcPvWuVU1izHfTcuCMToB7v2eYvgf3iLBBaup": {
+      "mint": "FkQ9Ln1LcPvWuVU1izHfTcuCMToB7v2eYvgf3iLBBaup",
+      "name": "Markipliers latest upload",
+      "symbol": "MARKIPLIER",
+      "creator": "EFhoGwdHeK27PN9RXiwEXHVbuXXFuVNA5CayQWRyN1yt",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4V7Kq1VCN7JQF17gPMNrremsarEmtS558bhdPcropump": {
+      "mint": "4V7Kq1VCN7JQF17gPMNrremsarEmtS558bhdPcropump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": "vbN8XFKHgDsZsdyXmq9HcX64ZF31Bn9fsYezocF65GV",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "HKt5VyBvTqfsSByptfV7YnZwVxgGyRZCWHkJdrR3pump": {
+      "mint": "HKt5VyBvTqfsSByptfV7YnZwVxgGyRZCWHkJdrR3pump",
+      "name": "Markiplier",
+      "symbol": "MARKIPLIER",
+      "creator": "2GjojnnYEoCqK29KhekMFTDc7eT7ymUvR4Bfn5Zgv5Kg",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "7apSVDcZgxyf4dWqAoRjEgwUnjJEWLya3yBG4yLdpump": {
+      "mint": "7apSVDcZgxyf4dWqAoRjEgwUnjJEWLya3yBG4yLdpump",
+      "name": "Cloak",
+      "symbol": "CLOAK",
+      "creator": "HoDtXD59bsogtVzJHoi8srzUYWYs4VWPfQpTXp5GVAT7",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "EnbEU2j8qNGC4nYXTAuspPywWgYkCzrdwNyWDQtRpump": {
+      "mint": "EnbEU2j8qNGC4nYXTAuspPywWgYkCzrdwNyWDQtRpump",
+      "name": "Zayro Perps",
+      "symbol": "ZAYRO",
+      "creator": "HCA1QFEbtDRkLB4GWV84b34N9an5QkXjf4TWFmoSkA4v",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6miqHKBFHuTcbshL1Wnz1NVzPFomUivsvCzmtS51pump": {
+      "mint": "6miqHKBFHuTcbshL1Wnz1NVzPFomUivsvCzmtS51pump",
+      "name": "La Misery",
+      "symbol": "LaMisery",
+      "creator": "4xgZYfZM5iRjKd9gsJkynyrm6MsyDU5b7yJaaunMupN1",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6MBkNBDSbvgFqV1gHNoZ1ZBw5k2FwfBZBejpaSBTSA8b": {
+      "mint": "6MBkNBDSbvgFqV1gHNoZ1ZBw5k2FwfBZBejpaSBTSA8b",
+      "name": "RSA 2048 BIT",
+      "symbol": "R2B",
+      "creator": "7YGEzAv7L5APF83rv5Ha2D5pUMvp96zpUxFdMiKLUhif",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "F1n5fxAeH9P3iRjTxtXSdtb5Q8ryZG1GvJEKhzYtpump": {
+      "mint": "F1n5fxAeH9P3iRjTxtXSdtb5Q8ryZG1GvJEKhzYtpump",
+      "name": "ELF ELON",
+      "symbol": "$ELF",
+      "creator": "2eYDxpcaCjdZRg8DpTV2eEsJneB5gucYnsH9qJhzCBzJ",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Edx8GbLq5YVf7UiEGsJLw4Rxs8jwfrN2aWY2jQTspump": {
+      "mint": "Edx8GbLq5YVf7UiEGsJLw4Rxs8jwfrN2aWY2jQTspump",
+      "name": "BUSINESS INA",
+      "symbol": "BINA",
+      "creator": "H1keGNDWYFeMcsVqS6fXCM1tzPgd3pgcicchUM2onN4a",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AwnQGGbL3ZyEAaZujKb4oYHzmH1wXStdq3wDh5cZMrqq": {
+      "mint": "AwnQGGbL3ZyEAaZujKb4oYHzmH1wXStdq3wDh5cZMrqq",
+      "name": "Top Degen",
+      "symbol": "Devoooor",
+      "creator": "7Y7EDAV76nqizdo3guAWz5TMsDUnhe1EDkTmkN5UQxZn",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BpzqEsuaAvmTev24XVVibBDrrPFUSC7NRYTp4D62pump": {
+      "mint": "BpzqEsuaAvmTev24XVVibBDrrPFUSC7NRYTp4D62pump",
+      "name": "Retarded Slop Ape",
+      "symbol": "RSA",
+      "creator": "6jmRry1fchQQf8G95AhgrM3zmBSXXLY6v4LTuP78Y7Du",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "H2Cgpj4Jm8nuwWYziEsWYJyBBA2Xmf4xCViyEDdZpump": {
+      "mint": "H2Cgpj4Jm8nuwWYziEsWYJyBBA2Xmf4xCViyEDdZpump",
+      "name": "ELF ELON",
+      "symbol": "$ELF",
+      "creator": "2eYDxpcaCjdZRg8DpTV2eEsJneB5gucYnsH9qJhzCBzJ",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "J9q5fon4qt5QtSAZFn4PrpGEsaf2PVzkLynG2WsjDLSp": {
+      "mint": "J9q5fon4qt5QtSAZFn4PrpGEsaf2PVzkLynG2WsjDLSp",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": "3eHFiHXaXK6P7fryfqiET6cRHDPUJ1kFS9Kt2t13DwJc",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "DXe34mk12MDbo2svduTe3LnbZyYuybWX6a6RGDG7pump": {
+      "mint": "DXe34mk12MDbo2svduTe3LnbZyYuybWX6a6RGDG7pump",
+      "name": "Wojak.exe",
+      "symbol": "JAKEXE",
+      "creator": "BGKbFds1zAoUteZxfqEsmaTjWjSgcknzRft2aaJf71jC",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "EFCBvynYJDFs2ru7ASnkbYkPv8dWj4ER8rLopiF9Sa66",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795987975000,
+      "snapshot": {
+        "at": 1795988068636,
+        "liquidityUsd": 3074.76563123397,
+        "volume5m": 1286.72,
+        "buys5m": 10,
+        "sells5m": 6
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 7,
+        "uniqueSellers": 5,
+        "buyTrades": 11,
+        "sellTrades": 7,
+        "trades": 18,
+        "buyVolumeUsd": 1209.220333606,
+        "sellVolumeUsd": 73.30060322704288,
+        "netFlowUsd": 1135.919730378957,
+        "netFlowRatio": 0.8856929331570278,
+        "sampledAt": 1795988068636,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 74,
+        "at": 1795988068636
+      },
+      "earlyMomentumAlertedAt": 1795988068636,
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "E61jaqbxeELgcn49Ve75t6f4FQHuzRK7d1s8Tg54pump": {
+      "mint": "E61jaqbxeELgcn49Ve75t6f4FQHuzRK7d1s8Tg54pump",
+      "name": "Project Kimchi",
+      "symbol": "Kimchi",
+      "creator": "pjQNAzbRrNC4j9vGDEu8H3rhux8JWYMpa55qguAk1gm",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "phWy32eYuodn63H8ua3Uz5YjiNNh2DJrcK6cw8Mpump": {
+      "mint": "phWy32eYuodn63H8ua3Uz5YjiNNh2DJrcK6cw8Mpump",
+      "name": "55f4972812fcc92a5715385e7564daea",
+      "symbol": "55f4972812fcc",
+      "creator": "AbUnQFa7nuW9Vnd5AZpraA9pnnUZ7Ujeb5MCra66Pkzy",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "wNsuqoGoC5RNPVB3vgVPzANUCGdhkw6fz93jpQ6pump": {
+      "mint": "wNsuqoGoC5RNPVB3vgVPzANUCGdhkw6fz93jpQ6pump",
+      "name": "Sprite City HQ",
+      "symbol": "Sprite",
+      "creator": "DsHx6N6fcdpBkCdmUv1TYvYYUHjjhRuvzgD66m2dBAUT",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6Gh32K2MBKVWckZRyJGzuvB6mYBKK28xnvfuJHpepump": {
+      "mint": "6Gh32K2MBKVWckZRyJGzuvB6mYBKK28xnvfuJHpepump",
+      "name": "55f4972812fcc92a5715385e7564daea",
+      "symbol": "55f4972812",
+      "creator": "gzTqoN3XSSFvjdUXRw1pdh96B6YkTYZrntaEM8SmR13",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4cD89nsGjypZJnDwF4xByQBpUuk9F3zjRFForZRLpump": {
+      "mint": "4cD89nsGjypZJnDwF4xByQBpUuk9F3zjRFForZRLpump",
+      "name": "La Misery",
+      "symbol": "LaMisery",
+      "creator": "4xgZYfZM5iRjKd9gsJkynyrm6MsyDU5b7yJaaunMupN1",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2tEGMwSVRCPF9zYUb2QLYFFurceF4TGgAYak5G6fpump": {
+      "mint": "2tEGMwSVRCPF9zYUb2QLYFFurceF4TGgAYak5G6fpump",
+      "name": "this gif ???",
+      "symbol": "gif",
+      "creator": "9uLaxVzBV3D2vFVVU5nKoQEYWdEw2cEZwnHS78VtswMF",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "MU2tgBHU6UxEUFESWu2QYyUgCzYvYSZRGrfmGropump": {
+      "mint": "MU2tgBHU6UxEUFESWu2QYyUgCzYvYSZRGrfmGropump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "BRFMwp95GEY7z1iKsSGqctmVEXejxAkjWqY3mxmxpump": {
+      "mint": "BRFMwp95GEY7z1iKsSGqctmVEXejxAkjWqY3mxmxpump",
+      "name": "U there kitty?",
+      "symbol": "$KIT",
+      "creator": "vbN8XFKHgDsZsdyXmq9HcX64ZF31Bn9fsYezocF65GV",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "7t27rHunWT6UVutg3rxqLP9Lmi9TK8i8wcgg69p9pump": {
+      "mint": "7t27rHunWT6UVutg3rxqLP9Lmi9TK8i8wcgg69p9pump",
+      "name": "55f4972812fcc92a5715385e7564daea",
+      "symbol": "55f4972812fcc",
+      "creator": "8hnMMCq1yBWcSLsmJEBoSzokHcDyCj1rwmJxAUzz9nb",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6irwQQmRJ6Ncypcg6HAwTPmv4uiXcdBbiYgr7D6tKRy6": {
+      "mint": "6irwQQmRJ6Ncypcg6HAwTPmv4uiXcdBbiYgr7D6tKRy6",
+      "name": "YouTube testing feature",
+      "symbol": "YOUTUBE",
+      "creator": "EFhoGwdHeK27PN9RXiwEXHVbuXXFuVNA5CayQWRyN1yt",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "A3fHmNgY59BTLTwzaRERBisC57e1XGBwCU4bfb64pump": {
+      "mint": "A3fHmNgY59BTLTwzaRERBisC57e1XGBwCU4bfb64pump",
+      "name": "Skibidi Sigma Rizzler in Ohio",
+      "symbol": "RIZZ",
+      "creator": "2Vi7Rjws4xhucd7iVwrk76UXTwzqiuRN4LhwoVaB5UMW",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Fa8vjxLBT7NxzsByWKMgsjxuwVDiWhXKidcxcsSPpump": {
+      "mint": "Fa8vjxLBT7NxzsByWKMgsjxuwVDiWhXKidcxcsSPpump",
+      "name": "55f4972812fcc92a5715385e7564daea",
+      "symbol": "55f4972812fcc",
+      "creator": "7p9kpfp6Vnkp2MJPFArXCjfGkiWja7HYds7ZhpvgoQdM",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "EY1QhTCMwDv8t5EKv5oysAXxSxtsUTjsAqRReA93z2Dr": {
+      "mint": "EY1QhTCMwDv8t5EKv5oysAXxSxtsUTjsAqRReA93z2Dr",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": "3eHFiHXaXK6P7fryfqiET6cRHDPUJ1kFS9Kt2t13DwJc",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "CpuW9vEQ86qmWmB9yFQ5FunrpGap3VULzxrZwHxzpump": {
+      "mint": "CpuW9vEQ86qmWmB9yFQ5FunrpGap3VULzxrZwHxzpump",
+      "name": "La Misery",
+      "symbol": "LaMisery",
+      "creator": "4xgZYfZM5iRjKd9gsJkynyrm6MsyDU5b7yJaaunMupN1",
+      "migrationSeenAt": 1795988064641,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "HK5crfsrfvigsTttna5hvMn2yrn5PbL7Z2grwckEpump": {
+      "mint": "HK5crfsrfvigsTttna5hvMn2yrn5PbL7Z2grwckEpump",
+      "name": "uinhim",
+      "symbol": "uinhim",
+      "pool": "FRQafSmQ51j7JQx7L2RBrEt9DzMrE25HYWu2Hyscytjz",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795987966000,
+      "snapshot": {
+        "at": 1795988071704,
+        "liquidityUsd": 1327.21617980445,
+        "volume5m": 407.26,
+        "buys5m": 25,
+        "sells5m": 20
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 6,
+        "uniqueSellers": 4,
+        "buyTrades": 32,
+        "sellTrades": 24,
+        "trades": 56,
+        "buyVolumeUsd": 227.41586695952915,
+        "sellVolumeUsd": 210.0229171130784,
+        "netFlowUsd": 17.39294984645076,
+        "netFlowRatio": 0.03976087736098824,
+        "sampledAt": 1795988071704,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 56,
+        "at": 1795988071704
+      },
+      "earlyMomentumAlertedAt": 1795988071704
+    },
+    "9ccmUmF2kAQ9h3Ev1ERb9bp1Q6ziVUy6b8zKAT8KFABD": {
+      "mint": "9ccmUmF2kAQ9h3Ev1ERb9bp1Q6ziVUy6b8zKAT8KFABD",
+      "name": "Fortnite 2",
+      "symbol": "Fortnite 2",
+      "pool": "9pepDG1zbFFnLEE7TSCYEPcqoxa6HRiWpc77HFHbHbTG",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795987960000,
+      "snapshot": {
+        "at": 1795988074360,
+        "liquidityUsd": 30560.06,
+        "volume5m": 2227.03,
+        "buys5m": 87,
+        "sells5m": 8
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 94,
+        "at": 1795988074360
+      },
+      "earlyMomentumAlertedAt": 1795988074360
     }
   },
   "stats": {
-    "runs": 8,
-    "earlyAlerts": 29,
-    "lastRun": "2026-11-29T21:08:11.371Z"
+    "runs": 9,
+    "earlyAlerts": 32,
+    "lastRun": "2026-11-29T21:34:40.137Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -8543,7 +8926,7 @@
   },
   "devApi": {
     "day": "2026-11-29",
-    "calls": 28
+    "calls": 29
   },
   "mintBirths": {
     "EV9aPjrfXGAzLu5UcTQ2Y3UrFhz5h4UugDVrW6bgpump": {
@@ -8731,9 +9114,57 @@
       "signature": "5hvoxD2LpL84sE2EHRQEKzmEe87cPXboDsGbyAkbrj9tpzWACaU1zEGjNydhy1aqDD6w7neddMygqERN4Ye8aTBa",
       "verifiedAt": 1795986485702,
       "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "Dj9y1ZXn238Vme1ZFnj73bDgqBW1FJJEbWtWnNm2acb9": {
+      "createdAt": 1795987993000,
+      "signature": "4Su2kap7GQ9zK5fxSyx8V4bRWpuiXQsHk8SKgoR1air5fZ52cLMdphmY9Ja41LKow9C6khbhPohKnf3Kjr6oBtJv",
+      "verifiedAt": 1795988066137,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "DXe34mk12MDbo2svduTe3LnbZyYuybWX6a6RGDG7pump": {
+      "createdAt": 1795987975000,
+      "signature": "4VnrmwnN9F7z1mJKzh9MNYCce3D9KTBNsAQFF8vZ9TXbmRkd38wwJvKEgSamAqKwHs9frLXmT8g4hVroBjxwA9Yz",
+      "verifiedAt": 1795988068090,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "5V73TTceLnGV7Hyw3UPYMBSdWWwS2zFNn6SzHG8Cpump": {
+      "createdAt": 1795987969000,
+      "signature": "21RwyBGGZAe8iDBmx53WCLDGS5PShzpSfsz3cCuaiQCKizg8zWWzpNVHKW4BkycHVmGy9sfdjxfmpPfg5RPbaKLo",
+      "verifiedAt": 1795988069907,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "HK5crfsrfvigsTttna5hvMn2yrn5PbL7Z2grwckEpump": {
+      "createdAt": 1795987966000,
+      "signature": "vETyDAhALGH5j3RSEYuVA18w4mPVGGp84AkHZArN6fA247GNQvGVgaAhTZTjzyAM5Kwb4Jev3YXSpcuq6HAqbJL",
+      "verifiedAt": 1795988071188,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "9spVZTcUVYDyHi3hcLJ7UbmU7iae7yDJ9zqgPgUxpump": {
+      "createdAt": 1795987963000,
+      "signature": "3ipdywSB6DhoXT1ohYqouqZ87yUxkDCKQRYSU7AG5XT9V9cfctfCKZyFsJqYg8hwtBohZXX94JhebgTNfjSzXzf1",
+      "verifiedAt": 1795988072888,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "3jvKQysKzDXqBDyG8qCr561sLSS6z4YAH3oJrQvbpump": {
+      "createdAt": 1795987960000,
+      "signature": "5Y8mPftQURPBkUs7KG2HfyezcvviXXcBRhYL4mSn2kro8SLG8WzxmvuDD3NZeVR2iwWscNJcJKcJgRZ8NZcPC5Je",
+      "verifiedAt": 1795988073642,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "9ccmUmF2kAQ9h3Ev1ERb9bp1Q6ziVUy6b8zKAT8KFABD": {
+      "createdAt": 1795987958000,
+      "signature": "scBDtf8ZV3zTu1FthxZVxjfLaPnBU1HDizgWiZPwXKHj9ArAhPMbtdGdBWXfz8oSsF4AsxFeBKCDPkLZQsAnoku",
+      "verifiedAt": 1795988074264,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "7C9d5rHNuH49UqCvvJEU7zCouXYoXLaLy8ErjFBqpump": {
+      "createdAt": 1795987955000,
+      "signature": "ReRpeoWgGuKsEiFCs8fjnJ8cN3bBi6pfG3BYD3nMDSon88Fux3srtakDCdjqmdr818QQTH4241ADLD9tsKwzdBg",
+      "verifiedAt": 1795988075763,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
     }
   },
   "creatorReports": {},
   "creatorAttempts": {},
-  "lastRun": "2026-11-29T21:08:11.371Z"
+  "lastRun": "2026-11-29T21:34:40.137Z"
 }
