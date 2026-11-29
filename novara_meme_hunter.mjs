@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V2.6.0-15M-MINT-POOL-GATE-INLINE-CREATOR-HISTORY';
+const VERSION = 'NOVARA-MEME-HUNTER-V2.7.0-UNIQUE-TRADER-NET-FLOW';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -22,6 +22,7 @@ const CFG = {
   maxMintAgeMinutes: Math.max(1, Math.min(15, Number(process.env.HUNTER_MAX_MINT_AGE_MINUTES || 15))),
   maxPoolAgeMinutes: Math.max(1, Math.min(15, Number(process.env.HUNTER_MAX_POOL_AGE_MINUTES || 15))),
   maxMintAgeChecksPerRun: Math.max(1, Math.min(100, Number(process.env.HUNTER_MAX_MINT_AGE_CHECKS_PER_RUN || 35))),
+  maxTradeFlowChecksPerRun: Math.max(1, Math.min(30, Number(process.env.HUNTER_MAX_TRADE_FLOW_CHECKS_PER_RUN || 12))),
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const num = v => (v === null || v === undefined || v === '') ? null : (Number.isFinite(Number(v)) ? Number(v) : null);
@@ -148,6 +149,10 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
     `├ ۵ دقیقه: 🟢 خرید ${count(p.buys5m)}  |  🔴 فروش ${count(p.sells5m)}`,
     `├ تغییر قیمت ۵دقیقه: <b>${pct(p.priceChange5m)}</b>`,
     `└ ۲۴ ساعت: ${count(p.buys24h)} تراکنش خرید  |  ${count(p.sells24h)} تراکنش فروش`,
+    ...(p.tradeFlow15m ? [
+      `└ نمونه معاملات ۱۵دقیقه‌ای: 🟢 ${count(p.tradeFlow15m.uniqueBuyers)} خریدار مستقل | 🔴 ${count(p.tradeFlow15m.uniqueSellers)} فروشنده مستقل`,
+      `   خرید $${Number(p.tradeFlow15m.buyVolumeUsd||0).toLocaleString('en-US',{maximumFractionDigits:0})} | فروش $${Number(p.tradeFlow15m.sellVolumeUsd||0).toLocaleString('en-US',{maximumFractionDigits:0})} | خالص ${p.tradeFlow15m.netFlowUsd>=0?'+':''}$${Number(p.tradeFlow15m.netFlowUsd||0).toLocaleString('en-US',{maximumFractionDigits:0})}`
+    ] : []),
     '',
     '🎯 <b>ارزیابی NOVARA</b>',
     `├ امتیاز مومنتوم: <b>${quality.score ?? '—'}/100</b>`,
@@ -247,13 +252,47 @@ function scoreEarlyMomentum(pool, previous={}) {
   const earlyBonus=ageMin!==null&&ageMin<=15?5:ageMin!==null&&ageMin<=45?2:0;
   const buys24=num(pool.buys24h), sells24=num(pool.sells24h), vol24=num(pool.volume24h);
   const dailyPts=(vol24!==null&&vol24>=10000?3:0)+(buys24!==null&&sells24!==null&&buys24>sells24?4:0)+(buys24!==null&&buys24>=30?3:0);
-  const score=Math.min(100,liqPts+volPts+activityPts+flowPts+growthPts+earlyBonus+dailyPts);
+  // Optional 15m wallet-level trade sample. Missing provider data is UNKNOWN, not zero.
+  const sampled=pool.tradeFlow15m||null;
+  const uniqueBuyers=num(sampled?.uniqueBuyers), uniqueSellers=num(sampled?.uniqueSellers), netFlowRatio=num(sampled?.netFlowRatio);
+  const breadthPts=uniqueBuyers===null?0:uniqueBuyers>=50?8:uniqueBuyers>=25?6:uniqueBuyers>=10?4:uniqueBuyers>=5?2:0;
+  const netFlowPts=netFlowRatio===null?0:netFlowRatio>=0.20?6:netFlowRatio>=0.05?3:netFlowRatio<=-0.20?-8:netFlowRatio<=-0.05?-4:0;
+  const score=Math.min(100,Math.max(0,liqPts+volPts+activityPts+flowPts+growthPts+earlyBonus+dailyPts+breadthPts+netFlowPts));
   const enoughData=liq!==null&&liq>=CFG.minEarlyLiquidity&&vol5!==null&&vol5>=CFG.min5mVolume&&buys5!==null&&sells5!==null&&tx5>=CFG.min5mTx;
   const strongFlow=buyRatio>=1.2 && buys5>=5;
   const accelerated=deltaTx5!==null&&deltaTx5>=4 && deltaVol5!==null&&deltaVol5>=150;
-  const sellDominated=buyRatio<0.85 || sells5>buys5*1.35;
+  const sampledSellPressure=netFlowRatio!==null&&num(sampled?.trades)>=5&&netFlowRatio<=-0.25;
+  const sellDominated=buyRatio<0.85 || sells5>buys5*1.35 || sampledSellPressure;
   const eligible=enoughData&&!sellDominated&&score>=CFG.minPoolScore&&(strongFlow||accelerated);
-  return {score,eligible,liqPts,volPts,activityPts,flowPts,growthPts,earlyBonus,dailyPts,buys:buys5,sells:sells5,tx:tx5,buyRatio,deltaVol:deltaVol5,deltaTx:deltaTx5,liqGrowth,ageMin,enoughData,sellDominated,volume5m:vol5,buys24,sells24,volume24h:vol24};
+  return {score,eligible,liqPts,volPts,activityPts,flowPts,growthPts,earlyBonus,dailyPts,breadthPts,netFlowPts,uniqueBuyers,uniqueSellers,netFlowRatio,buys:buys5,sells:sells5,tx:tx5,buyRatio,deltaVol:deltaVol5,deltaTx:deltaTx5,liqGrowth,ageMin,enoughData,sellDominated,volume5m:vol5,buys24,sells24,volume24h:vol24};
+}
+
+// Best-effort 15m trade sample: unique wallet breadth + sampled USD net flow.
+// This is supplemental; failures never block the Fast Lane or fabricate zero counts.
+async function samplePoolTrades(poolAddress) {
+  if(!poolAddress) return null;
+  try {
+    const j=await fetchJson(`https://api.geckoterminal.com/api/v2/networks/solana/pools/${encodeURIComponent(poolAddress)}/trades?page=1`,{},1500);
+    const rows=Array.isArray(j?.data)?j.data:[];
+    const cutoff=Date.now()-15*60*1000;
+    const recent=rows.map(x=>x?.attributes||{}).filter(a=>{
+      const raw=a.block_timestamp||a.timestamp;
+      const ts=typeof raw==='number'?(raw<1e12?raw*1000:raw):Date.parse(raw||'');
+      return Number.isFinite(ts)&&ts>=cutoff&&ts<=Date.now();
+    });
+    if(!recent.length) return null;
+    const buyers=new Set(), sellers=new Set(); let buyUsd=0,sellUsd=0,buyTrades=0,sellTrades=0;
+    for(const a of recent){
+      const kind=String(a.kind||a.type||'').toLowerCase();
+      const wallet=String(a.tx_from_address||a.from_address||'').trim();
+      const usd=num(a.volume_in_usd??a.volume_usd??a.amount_usd)||0;
+      if(kind==='buy'){buyTrades++;buyUsd+=usd;if(wallet)buyers.add(wallet);}
+      else if(kind==='sell'){sellTrades++;sellUsd+=usd;if(wallet)sellers.add(wallet);}
+    }
+    const total=buyUsd+sellUsd, net=buyUsd-sellUsd, trades=buyTrades+sellTrades;
+    if(!trades) return null;
+    return {uniqueBuyers:buyers.size,uniqueSellers:sellers.size,buyTrades,sellTrades,trades,buyVolumeUsd:buyUsd,sellVolumeUsd:sellUsd,netFlowUsd:net,netFlowRatio:total>0?net/total:null,sampledAt:Date.now(),source:'GECKOTERMINAL_TRADES_15M'};
+  } catch(e){ console.warn(`[TRADE_FLOW_UNAVAILABLE] pool=${short(poolAddress)} ${e.message}`); return null; }
 }
 
 async function collectLaunchEvents() {
@@ -327,7 +366,7 @@ async function processEvent(e,state,stats) {
 async function main() {
   const started=Date.now(),state=await loadState();
   state.seen ||= {}; state.events ||= {}; state.stats ||= {}; state.devCache ||= {}; state.devApi ||= {}; state.mintBirths ||= {}; state.creatorReports ||= {}; state.creatorAttempts ||= {};
-  const stats={birthAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,mintAgeChecks:0,mintRejected:0,poolAgeRejected:0,devRejected:0,poolRejected:0,deferred:0,errors:0};
+  const stats={birthAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,mintAgeChecks:0,tradeFlowChecks:0,mintRejected:0,poolAgeRejected:0,devRejected:0,poolRejected:0,deferred:0,errors:0};
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
   console.log(`[CONFIG] listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} fastLane=ON devGate=POST_ALERT_INLINE mintAgeMax=${CFG.maxMintAgeMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m`);
   const feed=await collectLaunchEvents(); console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
@@ -366,9 +405,16 @@ async function main() {
       if(poolDecision!=='FRESH') { stats.poolAgeRejected++; console.log(`[REJECT_POOL_AGE] mint=${short(item.mint)} decision=${poolDecision} max=${CFG.maxPoolAgeMinutes}m`); continue; }
       stats.poolsSeen++;
       pool.mintCreatedAt=mintBirth.createdAt;
+      let tradeFlow=prior.tradeFlow15m||null;
+      const flowFresh=tradeFlow?.sampledAt && Date.now()-tradeFlow.sampledAt<60000;
+      if(!flowFresh && stats.tradeFlowChecks<CFG.maxTradeFlowChecksPerRun){
+        stats.tradeFlowChecks++;
+        tradeFlow=await samplePoolTrades(pool.pool);
+      }
+      if(tradeFlow) pool.tradeFlow15m=tradeFlow;
       const momentum=scoreEarlyMomentum(pool,prior);
       const now=Date.now();
-      const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,liquidityUsd:pool.liquidityUsd,volume5m:pool.volume5m,buys5m:pool.buys5m,sells5m:pool.sells5m},lastMomentum:{score:momentum.score,at:now}};
+      const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,liquidityUsd:pool.liquidityUsd,volume5m:pool.volume5m,buys5m:pool.buys5m,sells5m:pool.sells5m},tradeFlow15m:tradeFlow||prior.tradeFlow15m||null,lastMomentum:{score:momentum.score,at:now}};
       if(!prior.earlyMomentumAlertedAt && momentum.eligible) {
         const quality={score:momentum.score,devScore:prior.devReputation?.verified?prior.devReputation.score:null,devStatus:creatorStatusLabel(prior.devReputation),buys:momentum.buys,sells:momentum.sells};
         const msg=buildPool(pool,'NEW_DEX_POOL',quality).replace('NOVARA — NEW DEX POOL DETECTED','NOVARA — EARLY MOMENTUM DETECTED').replace('سابقه سازنده: ${quality.devScore ?? \'—\'}/35','سابقه سازنده: در حال بررسی / غیرمسدودکننده');
@@ -440,6 +486,10 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.equal(fake24hOnly.eligible,false);
   const sellPressure=scoreEarlyMomentum({liquidityUsd:5000,volume5m:3000,buys5m:10,sells5m:40,poolCreatedAt:Date.now()});
   assert.equal(sellPressure.eligible,false);
+  const walletBreadth=scoreEarlyMomentum({liquidityUsd:5000,volume5m:3000,buys5m:35,sells5m:12,poolCreatedAt:Date.now(),tradeFlow15m:{uniqueBuyers:96,uniqueSellers:70,trades:180,netFlowUsd:600,netFlowRatio:600/7000}});
+  assert.equal(walletBreadth.breadthPts,8); assert.equal(walletBreadth.netFlowPts,3);
+  const noWalletData=scoreEarlyMomentum({liquidityUsd:5000,volume5m:3000,buys5m:35,sells5m:12,poolCreatedAt:Date.now()});
+  assert.equal(noWalletData.uniqueBuyers,null);
   assert.ok(birth.includes('هنوز وجود استخر DEX، قدرت خرید یا امکان فروش تأیید نشده است')); 
   const pool=buildPool({name:'Test',symbol:'TST',mint:'mint',pool:'pool',source:'TEST',dex:'PumpSwap',poolCreatedAt:Date.now()-240000,liquidityUsd:13200,priceUsd:0.00004054,volume5m:32206,volume24h:32206,buys5m:790,sells5m:572,buys24h:790,sells24h:572,priceChange5m:34.21,url:'https://dexscreener.com/solana/test'},'NEW_DEX_POOL',{score:82,devStatus:'بررسی سابقه پس از هشدار انجام می‌شود'});
   assert.ok(pool.includes('EARLY MOMENTUM ALERT'));
@@ -450,6 +500,8 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.ok(pool.includes('۲۴ساعت'));
   assert.ok(pool.includes('سن استخر:'));
   assert.ok(pool.includes('تغییر قیمت ۵دقیقه:'));
+  const walletAlert=buildPool({name:'Test',symbol:'TST',source:'TEST',tradeFlow15m:{uniqueBuyers:96,uniqueSellers:70,trades:180,buyVolumeUsd:3800,sellVolumeUsd:3200,netFlowUsd:600}},'NEW_DEX_POOL',{score:80});
+  assert.ok(walletAlert.includes('خریدار مستقل') && walletAlert.includes('فروشنده مستقل') && walletAlert.includes('جریان'));
   assert.ok(pool.includes('34.21%'));
   assert.ok(pool.includes('امتیاز مومنتوم'));
   assert.ok(pool.includes('82/100'));
