@@ -1,4 +1,4 @@
-name: NOVARA Meme Hunter — Verified Dev & High Growth (Solana)
+name: NOVARA Meme Hunter — Pre-Pool & Verified Dev (Solana)
 
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
           node --check novara_meme_hunter.mjs
           node novara_meme_hunter.mjs
 
-      - name: Run multi-source verified-dev discovery
+      - name: Run multi-source pre-pool & verified-dev discovery
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           NOVARA_CHAT_ID: ${{ vars.NOVARA_CHAT_ID }}
@@ -44,20 +44,24 @@ jobs:
           PUMPPORTAL_API_KEY: ${{ secrets.PUMPPORTAL_API_KEY }}
           BIRDEYE_API_KEY: ${{ secrets.BIRDEYE_API_KEY }}
           HUNTER_LISTEN_MS: '75000'
-          HUNTER_SCAN_LIMIT: '90'
+          HUNTER_SCAN_LIMIT: '120'
           HUNTER_PROFILE_LIMIT: '80'
           HUNTER_REQUIRE_VERIFIED_DEV: '1'
-          HUNTER_MIN_DEV_SCORE: '23'
-          HUNTER_MIN_DEV_SUCCESS_RATE: '0.25'
-          HUNTER_MIN_DEV_MEASURED: '3'
-          HUNTER_MIN_GROWTH_SCORE: '62'
-          HUNTER_MIN_EARLY_LIQUIDITY_USD: '2500'
-          HUNTER_MIN_5M_VOLUME_USD: '1500'
-          HUNTER_MIN_5M_TX: '15'
-          HUNTER_MIN_UNIQUE_BUYERS: '8'
-          HUNTER_MIN_NET_FLOW_USD: '250'
-          HUNTER_MAX_DEV_CHECKS_PER_RUN: '25'
-          HUNTER_MAX_DEV_CHECKS_PER_DAY: '350'
+          HUNTER_MIN_DEV_SCORE: '16'
+          HUNTER_MIN_DEV_SUCCESS_RATE: '0.15'
+          HUNTER_MIN_DEV_MEASURED: '2'
+          HUNTER_MIN_GROWTH_SCORE: '52'
+          HUNTER_MIN_EARLY_LIQUIDITY_USD: '1800'
+          HUNTER_MIN_5M_VOLUME_USD: '900'
+          HUNTER_MIN_5M_TX: '10'
+          HUNTER_MIN_UNIQUE_BUYERS: '5'
+          HUNTER_MIN_NET_FLOW_USD: '100'
+          HUNTER_MIN_PREPOOL_MCAP_SOL: '65'
+          HUNTER_MAX_MINT_AGE_MINUTES: '45'
+          HUNTER_MAX_POOL_AGE_MINUTES: '45'
+          HUNTER_MAX_DEV_CHECKS_PER_RUN: '45'
+          HUNTER_MAX_DEV_CHECKS_PER_DAY: '500'
+          HUNTER_MAX_MINT_AGE_CHECKS_PER_RUN: '60'
         run: |
           set -euo pipefail
           node --version
@@ -73,7 +77,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add -f "$STATE"
             if ! git diff --cached --quiet; then
-              git commit -m "Persist NOVARA verified-dev hunter state [skip ci]"
+              git commit -m "Persist NOVARA v3.2 hunter state [skip ci]"
               git push
             else
               echo "No hunter state changes to persist."
