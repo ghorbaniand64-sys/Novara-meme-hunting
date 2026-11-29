@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V2.2.0-REALTIME-EARLY-MOMENTUM';
+const VERSION = 'NOVARA-MEME-HUNTER-V2.3.1-TELEGRAM-FORMATTING';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -14,12 +14,14 @@ const CFG = {
   maxProfiles: Math.max(10, Math.min(500, Number(process.env.HUNTER_PROFILE_LIMIT || 100))),
   minDevScore: Math.max(0, Math.min(35, Number(process.env.HUNTER_MIN_DEV_SCORE || 22))),
   minPoolScore: Math.max(35, Math.min(100, Number(process.env.HUNTER_MIN_POOL_SCORE || 48))),
-  minEarlyLiquidity: Math.max(0, Number(process.env.HUNTER_MIN_EARLY_LIQUIDITY_USD || 500)),
+  minEarlyLiquidity: Math.max(0, Number(process.env.HUNTER_MIN_EARLY_LIQUIDITY_USD || 750)),
+  min5mVolume: Math.max(0, Number(process.env.HUNTER_MIN_5M_VOLUME_USD || 250)),
+  min5mTx: Math.max(4, Math.min(100, Number(process.env.HUNTER_MIN_5M_TX || 8))),
   maxDevChecksPerRun: Math.max(1, Math.min(30, Number(process.env.HUNTER_MAX_DEV_CHECKS_PER_RUN || 15))),
   maxDevChecksPerDay: Math.max(30, Math.min(250, Number(process.env.HUNTER_MAX_DEV_CHECKS_PER_DAY || 200))),
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
-const num = v => Number.isFinite(Number(v)) ? Number(v) : null;
+const num = v => (v === null || v === undefined || v === '') ? null : (Number.isFinite(Number(v)) ? Number(v) : null);
 const esc = v => String(v ?? '—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const short = v => v ? `${String(v).slice(0,6)}…${String(v).slice(-5)}` : '—';
 function formatEventTime(value) {
@@ -56,37 +58,69 @@ async function telegram(text) {
 }
 function buildBirth(e, dev) {
   return [
-    '🟠 <b>NOVARA — TOKEN BIRTH / EARLY WATCH</b>', '━━━━━━━━━━━━━━━━━━',
-    `<b>${esc(e.name)} ($${esc(e.symbol)})</b>`,
-    '<b>وضعیت:</b> رویداد ایجاد توکن از فید لانچ دریافت شد؛ هنوز عرضه/استخر DEX تأیید نشده است.',
-    `<b>شبکه:</b> Solana`, `<b>Mint:</b> <code>${esc(e.mint)}</code>`,
-    `<b>سازنده:</b> <code>${esc(e.creator)}</code>`,
-    `<b>زمان دریافت رویداد:</b> ${formatEventTime(e.eventAt)}`,
-    `<b>Virtual SOL (گزارش فید):</b> ${formatVirtualSol(e.virtualSol)}`,
-    `<b>Market cap SOL (گزارش فید):</b> ${e.marketCapSol == null ? 'نامشخص' : `${num(e.marketCapSol).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4})} SOL`}`,
-    `<b>اعتبار سازنده:</b> ${dev.score}/35 | لانچ قبلی: ${dev.launches} | نرخ Graduation: ${dev.graduationRate == null ? 'نامشخص' : `${(dev.graduationRate*100).toFixed(1)}%`}`,
-    `<b>منبع ارزیابی سازنده:</b> pumpdata.fun | داده تاریخی؛ تضمین‌کننده رشد نیست`,
-    `<b>منبع:</b> ${esc(e.source)}`,
-    e.signature ? `<b>Signature:</b> <code>${esc(e.signature)}</code>` : '',
-    '', 'ℹ️ این هشدار صرفاً رویداد تولد را ثبت می‌کند؛ به‌تنهایی نشانه قدرت، امنیت یا امکان فروش نیست.',
-    'فقط پایش و اطلاع‌رسانی؛ بدون خرید، امضا یا سفارش.'
+    '🟠 <b>NOVARA  |  TOKEN BIRTH WATCH</b>',
+    '━━━━━━━━━━━━━━━━━━━━',
+    `🪙 <b>${esc(e.name)}  ($${esc(e.symbol)})</b>`,
+    '',
+    '📍 <b>مشخصات توکن</b>',
+    `├ شبکه: <b>Solana</b>`,
+    `├ Mint: <code>${esc(e.mint)}</code>`,
+    `└ سازنده: <code>${esc(e.creator)}</code>`,
+    '',
+    '⚡ <b>اطلاعات رویداد لانچ</b>',
+    `├ زمان دریافت: ${formatEventTime(e.eventAt)}`,
+    `├ Virtual SOL: <b>${formatVirtualSol(e.virtualSol)}</b>`,
+    `└ Market Cap (SOL): <b>${e.marketCapSol == null ? 'نامشخص' : `${num(e.marketCapSol).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4})} SOL`}</b>`,
+    '',
+    '🧠 <b>اعتبار سازنده</b>',
+    `├ امتیاز: <b>${dev.score}/35</b>`,
+    `├ لانچ‌های قبلی: ${dev.launches}`, 
+    `└ نرخ Graduation: ${dev.graduationRate == null ? 'نامشخص' : `${(dev.graduationRate*100).toFixed(1)}%`}`,
+    `منبع سابقه: pumpdata.fun (داده تاریخی)`,
+    '',
+    `📡 منبع رویداد: <b>${esc(e.source)}</b>`,
+    e.signature ? `🔗 Signature: <code>${esc(e.signature)}</code>` : '',
+    '━━━━━━━━━━━━━━━━━━━━',
+    'ℹ️ این پیام فقط تولد توکن را ثبت می‌کند؛ هنوز وجود استخر DEX، قدرت خرید یا امکان فروش تأیید نشده است.',
+    '👁️ پایش و اطلاع‌رسانی בלבד | بدون خرید، امضا یا سفارش.'
   ].filter(Boolean).join('\n');
 }
 function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
-  const age = p.poolCreatedAt ? `${Math.max(0,(Date.now()-p.poolCreatedAt)/60000).toFixed(1)} دقیقه (زمان اعلام‌شده توسط indexer)` : 'نامشخص';
+  const age = p.poolCreatedAt ? `${Math.max(0,(Date.now()-p.poolCreatedAt)/60000).toFixed(1)} دقیقه (طبق زمان indexer)` : 'نامشخص';
+  const money = v => v == null ? 'نامشخص' : `$${Number(v).toLocaleString('en-US',{maximumFractionDigits:0})}`;
+  const count = v => v == null ? '—' : Number(v).toLocaleString('en-US');
+  const pct = v => v == null ? 'نامشخص' : `${v}%`;
+  const title = eventType==='MIGRATION_CONFIRMED' ? '🟣 NOVARA  |  DEX MIGRATION CONFIRMED' : '🟢 NOVARA  |  EARLY MOMENTUM ALERT';
   return [
-    eventType==='MIGRATION_CONFIRMED' ? '🟣 <b>NOVARA — DEX MIGRATION CONFIRMED</b>' : '🟢 <b>NOVARA — NEW DEX POOL DETECTED</b>',
-    '━━━━━━━━━━━━━━━━━━', `<b>${esc(p.name)} ($${esc(p.symbol)})</b>`,
-    `<b>شبکه:</b> Solana`, `<b>Mint:</b> <code>${esc(p.mint)}</code>`,
-    `<b>DEX:</b> ${esc(p.dex || 'نامشخص')}`, `<b>Pool:</b> <code>${esc(p.pool || 'نامشخص')}</code>`,
-    `<b>سن Pool:</b> ${age}`, `<b>نقدینگی فعلی:</b> ${p.liquidityUsd==null?'نامشخص':`$${p.liquidityUsd.toLocaleString('en-US',{maximumFractionDigits:0})}`}`,
-    `<b>قیمت:</b> ${p.priceUsd==null?'نامشخص':`$${p.priceUsd}`}`,
-    `<b>حجم ۲۴ساعت:</b> ${p.volume24h==null?'نامشخص':`$${p.volume24h.toLocaleString('en-US',{maximumFractionDigits:0})}`}`,
-    `<b>امتیاز کیفیت:</b> ${quality.score ?? '—'}/100 | سابقه سازنده: ${quality.devScore ?? '—'}/35`,
-    `<b>خریداران/فروشندگان ۲۴ساعت:</b> ${p.buys24h ?? 'نامشخص'} / ${p.sells24h ?? 'نامشخص'}`,
-    `<b>منبع:</b> ${esc(p.source)}`, p.url ? `🔎 <a href="${esc(p.url)}">مشاهده استخر</a>` : '',
-    '', 'ℹ️ این استخر از فیلتر کیفیت اولیه عبور کرده؛ امتیاز، پیش‌بینی قطعی رشد یا تضمین فروش‌پذیری نیست. بررسی امنیتی مستقل همچنان لازم است.',
-    'فقط پایش و اطلاع‌رسانی؛ بدون خرید، امضا یا سفارش.'
+    `<b>${title}</b>`,
+    '━━━━━━━━━━━━━━━━━━━━',
+    `🪙 <b>${esc(p.name)}  ($${esc(p.symbol)})</b>`,
+    '',
+    '📍 <b>مشخصات استخر</b>',
+    `├ شبکه: <b>Solana</b>`,
+    `├ DEX: <b>${esc(p.dex || 'نامشخص')}</b>`,
+    `├ سن استخر: <b>${age}</b>`,
+    `└ Pool: <code>${esc(p.pool || 'نامشخص')}</code>`,
+    '',
+    '💧 <b>وضعیت بازار</b>',
+    `├ نقدینگی: <b>${money(p.liquidityUsd)}</b>`,
+    `├ قیمت: <b>${p.priceUsd==null?'نامشخص':`$${esc(p.priceUsd)}`}</b>`,
+    `└ حجم معاملات: <b>۵دقیقه ${money(p.volume5m)}  |  ۲۴ساعت ${money(p.volume24h)}</b>`,
+    '',
+    '📊 <b>جریان خرید و فروش</b>',
+    `├ ۵ دقیقه: 🟢 خرید ${count(p.buys5m)}  |  🔴 فروش ${count(p.sells5m)}`,
+    `├ تغییر قیمت ۵دقیقه: <b>${pct(p.priceChange5m)}</b>`,
+    `└ ۲۴ ساعت: خرید ${count(p.buys24h)}  |  فروش ${count(p.sells24h)}`,
+    '',
+    '🎯 <b>ارزیابی NOVARA</b>',
+    `├ امتیاز مومنتوم: <b>${quality.score ?? '—'}/100</b>`,
+    `└ سابقه سازنده: <b>${quality.devScore == null ? 'در حال بررسی' : `${quality.devScore}/35`}</b>`,
+    '',
+    `📡 منبع داده: <b>${esc(p.source)}</b>`,
+    p.url ? `🔎 <a href="${esc(p.url)}">مشاهده استخر در DexScreener</a>` : '',
+    '━━━━━━━━━━━━━━━━━━━━',
+    'ℹ️ این استخر از فیلتر اولیه عبور کرده است. امتیاز، پیش‌بینی رشد یا تضمین فروش‌پذیری نیست؛ سن استخر نیز طبق گزارش indexer است.',
+    '👁️ فقط پایش و اطلاع‌رسانی | بدون خرید، امضا یا سفارش.'
   ].filter(Boolean).join('\n');
 }
 function scoreDeveloper(data) {
@@ -133,26 +167,33 @@ function scorePoolQuality(pool,devScore) {
   return {score,devScore,liqScore,volScore,activityScore,buys,sells};
 }
 
-// Early score deliberately excludes developer-history API: that lookup must never block a fast alert.
+// Fast-lane score is based on recent (5m) flow, not cumulative 24h totals.
+// Developer reputation and security enrichment never block the first market alert.
 function scoreEarlyMomentum(pool, previous={}) {
-  const liq=num(pool.liquidityUsd), vol=num(pool.volume24h), buys=num(pool.buys24h), sells=num(pool.sells24h);
-  const tx=(buys??0)+(sells??0), prev=previous.snapshot||{};
-  const deltaVol=vol!==null && num(prev.volume24h)!==null ? Math.max(0,vol-num(prev.volume24h)) : null;
-  const deltaTx=buys!==null && sells!==null && num(prev.buys24h)!==null && num(prev.sells24h)!==null
-    ? Math.max(0,tx-(Number(prev.buys24h)+Number(prev.sells24h))) : null;
-  const liqPts=liq===null?0:liq>=5000?25:liq>=2500?21:liq>=1500?17:liq>=1000?13:liq>=CFG.minEarlyLiquidity?9:0;
-  const volPts=vol===null?0:vol>=10000?15:vol>=5000?12:vol>=2000?9:vol>=750?6:vol>=250?3:0;
-  const activityPts=tx>=80?20:tx>=40?16:tx>=20?12:tx>=10?8:0;
-  const buyRatio=buys!==null&&sells!==null&&tx>0?buys/Math.max(1,sells):0;
-  const flowPts=buyRatio>=2?15:buyRatio>=1.5?12:buyRatio>=1.2?9:buyRatio>1?5:0;
-  const growthPts=(deltaTx!==null&&deltaTx>=30?15:deltaTx>=15?11:deltaTx>=7?7:0)+(deltaVol!==null&&deltaVol>=3000?10:deltaVol>=1000?7:deltaVol>=300?4:0);
+  const liq=num(pool.liquidityUsd), vol5=num(pool.volume5m), buys5=num(pool.buys5m), sells5=num(pool.sells5m);
+  const tx5=(buys5??0)+(sells5??0), prev=previous.snapshot||{};
+  const deltaVol5=vol5!==null && num(prev.volume5m)!==null ? Math.max(0,vol5-num(prev.volume5m)) : null;
+  const deltaTx5=buys5!==null && sells5!==null && num(prev.buys5m)!==null && num(prev.sells5m)!==null
+    ? Math.max(0,tx5-(Number(prev.buys5m)+Number(prev.sells5m))) : null;
+  const prevLiq=num(prev.liquidityUsd);
+  const liqGrowth=liq!==null&&prevLiq!==null&&prevLiq>0?(liq-prevLiq)/prevLiq:null;
+  const liqPts=liq===null?0:liq>=10000?25:liq>=5000?22:liq>=2500?18:liq>=1500?14:liq>=CFG.minEarlyLiquidity?10:0;
+  const volPts=vol5===null?0:vol5>=5000?20:vol5>=2000?17:vol5>=1000?14:vol5>=500?10:vol5>=CFG.min5mVolume?6:0;
+  const activityPts=tx5>=60?20:tx5>=30?17:tx5>=18?13:tx5>=CFG.min5mTx?9:0;
+  const buyRatio=buys5!==null&&sells5!==null&&tx5>0?buys5/Math.max(1,sells5):0;
+  const flowPts=buyRatio>=2?20:buyRatio>=1.5?16:buyRatio>=1.2?12:buyRatio>1?6:0;
+  const growthPts=(deltaTx5!==null&&deltaTx5>=20?8:deltaTx5>=10?6:deltaTx5>=4?3:0)
+    +(deltaVol5!==null&&deltaVol5>=1500?7:deltaVol5>=500?5:deltaVol5>=150?2:0)
+    +(liqGrowth!==null&&liqGrowth>=0.15?5:liqGrowth!==null&&liqGrowth>=0.05?3:0);
   const ageMin=pool.poolCreatedAt?Math.max(0,(Date.now()-pool.poolCreatedAt)/60000):null;
-  const earlyBonus=ageMin!==null&&ageMin<=30?5:0;
+  const earlyBonus=ageMin!==null&&ageMin<=15?5:ageMin!==null&&ageMin<=45?2:0;
   const score=Math.min(100,liqPts+volPts+activityPts+flowPts+growthPts+earlyBonus);
-  const enoughData=liq!==null&&liq>=CFG.minEarlyLiquidity&&tx>=10&&buys!==null&&sells!==null;
-  const strongFlow=buyRatio>=1.2 && buys>=8;
-  const eligible=enoughData&&score>=CFG.minPoolScore&&(strongFlow||growthPts>=7);
-  return {score,eligible,liqPts,volPts,activityPts,flowPts,growthPts,earlyBonus,buys,sells,tx,buyRatio,deltaVol,deltaTx,ageMin,enoughData};
+  const enoughData=liq!==null&&liq>=CFG.minEarlyLiquidity&&vol5!==null&&vol5>=CFG.min5mVolume&&buys5!==null&&sells5!==null&&tx5>=CFG.min5mTx;
+  const strongFlow=buyRatio>=1.2 && buys5>=5;
+  const accelerated=deltaTx5!==null&&deltaTx5>=4 && deltaVol5!==null&&deltaVol5>=150;
+  const sellDominated=buyRatio<0.85 || sells5>buys5*1.35;
+  const eligible=enoughData&&!sellDominated&&score>=CFG.minPoolScore&&(strongFlow||accelerated);
+  return {score,eligible,liqPts,volPts,activityPts,flowPts,growthPts,earlyBonus,buys:buys5,sells:sells5,tx:tx5,buyRatio,deltaVol:deltaVol5,deltaTx:deltaTx5,liqGrowth,ageMin,enoughData,sellDominated,volume5m:vol5};
 }
 
 async function collectLaunchEvents() {
@@ -210,9 +251,65 @@ async function lookupPool(mint) {
     const rows=(Array.isArray(pairs)?pairs:[]).filter(p=>String(p.chainId).toLowerCase()==='solana').sort((a,b)=>(num(b.liquidity?.usd)||0)-(num(a.liquidity?.usd)||0));
     const p=rows[0]; if(!p)return null;
     const isBase=String(p.baseToken?.address||'').toLowerCase()===mint.toLowerCase(); const token=isBase?p.baseToken:p.quoteToken;
-    return {kind:'DEX_POOL',mint,name:token?.name||'Unknown',symbol:token?.symbol||'UNKNOWN',pool:p.pairAddress||null,dex:p.dexId||'Unknown',poolCreatedAt:num(p.pairCreatedAt),liquidityUsd:num(p.liquidity?.usd),priceUsd:num(p.priceUsd),volume24h:num(p.volume?.h24),buys24h:num(p.txns?.h24?.buys),sells24h:num(p.txns?.h24?.sells),source:'DEXSCREENER_TOKEN_PAIRS',url:p.url||''};
+    return {kind:'DEX_POOL',mint,name:token?.name||'Unknown',symbol:token?.symbol||'UNKNOWN',pool:p.pairAddress||null,dex:p.dexId||'Unknown',poolCreatedAt:num(p.pairCreatedAt),liquidityUsd:num(p.liquidity?.usd),priceUsd:num(p.priceUsd),volume24h:num(p.volume?.h24),buys24h:num(p.txns?.h24?.buys),sells24h:num(p.txns?.h24?.sells),volume5m:num(p.volume?.m5),buys5m:num(p.txns?.m5?.buys),sells5m:num(p.txns?.m5?.sells),volume1h:num(p.volume?.h1),buys1h:num(p.txns?.h1?.buys),sells1h:num(p.txns?.h1?.sells),priceChange5m:num(p.priceChange?.m5),source:'DEXSCREENER_TOKEN_PAIRS',url:p.url||''};
   } catch(e) { console.warn(`[PAIR_LOOKUP_ERROR] mint=${short(mint)} ${e.message}`); return null; }
 }
+async function inspectTokenRisk(mint) {
+  const rpcCall = async (method, params) => fetchJson(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})},10000);
+  try {
+    const [account,supply,largest]=await Promise.all([
+      rpcCall('getAccountInfo',[mint,{encoding:'base64',commitment:'confirmed'}]),
+      rpcCall('getTokenSupply',[mint,{commitment:'confirmed'}]),
+      rpcCall('getTokenLargestAccounts',[mint,{commitment:'confirmed'}])
+    ]);
+    const raw=account?.result?.value?.data?.[0];
+    let mintAuthority='نامشخص', freezeAuthority='نامشخص';
+    if(raw && typeof raw==='string') {
+      const b=Buffer.from(raw,'base64');
+      if(b.length>=82) {
+        mintAuthority=b.readUInt32LE(0)===0?'غیرفعال/لغوشده':'فعال';
+        freezeAuthority=b.readUInt32LE(46)===0?'غیرفعال/لغوشده':'فعال';
+      }
+    }
+    const total=num(supply?.result?.value?.uiAmount);
+    const holders=(largest?.result?.value||[]).slice(0,10).map(x=>num(x.uiAmount)).filter(x=>x!==null);
+    const top10=total&&total>0?holders.reduce((a,b)=>a+b,0)/total:null;
+    const top1=total&&total>0&&holders.length?holders[0]/total:null;
+    const flags=[];
+    if(mintAuthority==='فعال') flags.push('اختیار ضرب توکن فعال است');
+    if(freezeAuthority==='فعال') flags.push('اختیار فریز فعال است');
+    if(top1!==null&&top1>=0.20) flags.push('سهم بزرگ‌ترین حساب حداقل ۲۰٪ است');
+    if(top10!==null&&top10>=0.60) flags.push('سهم ۱۰ حساب بزرگ حداقل ۶۰٪ است');
+    return {ok:true,mintAuthority,freezeAuthority,top1,top10,flags};
+  } catch(e) { return {ok:false,error:e.message}; }
+}
+async function sendRiskEnrichment(mint,name,symbol) {
+  const r=await inspectTokenRisk(mint);
+  const pct=x=>x===null?'نامشخص':`${(x*100).toFixed(1)}%`;
+  const body=[
+    '🛡️ <b>NOVARA  |  TOKEN RISK REPORT</b>',
+    '━━━━━━━━━━━━━━━━━━━━',
+    `🪙 <b>${esc(name)}  ($${esc(symbol)})</b>`,
+    `Mint: <code>${esc(mint)}</code>`,
+    '',
+    r.ok ? [
+      '🔐 <b>بررسی اختیارات توکن</b>',
+      `├ Mint Authority: <b>${r.mintAuthority}</b>`,
+      `└ Freeze Authority: <b>${r.freezeAuthority}</b>`,
+      '',
+      '👥 <b>تمرکز دارندگان</b>',
+      `├ بزرگ‌ترین دارنده: <b>${pct(r.top1)}</b>`,
+      `└ ۱۰ دارنده بزرگ: <b>${pct(r.top10)}</b>`
+    ].join('\n') : `⚠️ بررسی RPC ناموفق بود: ${esc(r.error)}`,
+    '',
+    r.ok ? (r.flags.length ? `🚨 <b>موارد قابل توجه:</b> ${r.flags.map(esc).join(' | ')}` : '🟢 در داده‌های قابل‌دریافت، پرچم ساده‌ای مشاهده نشد.') : 'نتیجه امنیتی قابل استنتاج نیست؛ بررسی انجام نشد.',
+    '━━━━━━━━━━━━━━━━━━━━',
+    'ℹ️ این غربال اولیه است و مالکیت/قفل LP، امکان واقعی فروش، مالیات یا همه کیف‌پول‌های مرتبط را تأیید یا رد نمی‌کند.'
+  ].join('\n');
+  await telegram(body);
+  console.log(`[TOKEN_RISK_ENRICHMENT] mint=${short(mint)} ok=${r.ok} flags=${r.flags?.length??'UNKNOWN'}`);
+}
+
 async function processEvent(e,state,stats) {
   const prior=state.events[e.mint]||{};
   if(e.kind==='TOKEN_BIRTH') {
@@ -243,29 +340,46 @@ async function main() {
     if(age<2*60*60*1000 && !ev.poolAlertedAt && !candidates.has(mint)) candidates.set(mint,{kind:'PENDING_LAUNCH',mint,name:ev.name||'Unknown',symbol:ev.symbol||'UNKNOWN',source:'LIVE_BIRTH_FAST_LANE'});
   }
   let scanned=0;
-  for(const item of [...candidates.values()].slice(0,CFG.scanLimit)) {
+  const scanQueue=[...candidates.values()].sort((a,b)=>{
+    const rank=x=>x.source==='LIVE_BIRTH_FAST_LANE'?0:x.kind==='DEX_POOL'?1:2;
+    const ra=rank(a), rb=rank(b); if(ra!==rb)return ra-rb;
+    const aa=a.poolCreatedAt?Math.max(0,Date.now()-a.poolCreatedAt):Number.MAX_SAFE_INTEGER;
+    const ab=b.poolCreatedAt?Math.max(0,Date.now()-b.poolCreatedAt):Number.MAX_SAFE_INTEGER;
+    return aa-ab;
+  });
+  for(const item of scanQueue.slice(0,CFG.scanLimit)) {
     scanned++; const prior=state.events[item.mint]||{};
     try {
       const found=await lookupPool(item.mint);
-      const pool=found ? {...item,...found,liquidityUsd:found.liquidityUsd??item.liquidityUsd,volume24h:found.volume24h??item.volume24h,buys24h:found.buys24h??item.buys24h,sells24h:found.sells24h??item.sells24h,poolCreatedAt:found.poolCreatedAt??item.poolCreatedAt} : (item.kind==='DEX_POOL'?item:null);
+      const pool=found ? {...item,...found,liquidityUsd:found.liquidityUsd??item.liquidityUsd,volume24h:found.volume24h??item.volume24h,buys24h:found.buys24h??item.buys24h,sells24h:found.sells24h??item.sells24h,volume5m:found.volume5m,buys5m:found.buys5m,sells5m:found.sells5m,volume1h:found.volume1h,buys1h:found.buys1h,sells1h:found.sells1h,priceChange5m:found.priceChange5m,poolCreatedAt:found.poolCreatedAt??item.poolCreatedAt} : (item.kind==='DEX_POOL'?item:null);
       if(!pool?.pool) { stats.deferred++; console.log(`[FAST_LANE_PENDING] mint=${short(item.mint)} pool=NOT_YET_INDEXED — will recheck, no developer gate`); continue; }
       stats.poolsSeen++;
       const momentum=scoreEarlyMomentum(pool,prior);
       const now=Date.now();
-      const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,volume24h:pool.volume24h,buys24h:pool.buys24h,sells24h:pool.sells24h},lastMomentum:{score:momentum.score,at:now}};
+      const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,liquidityUsd:pool.liquidityUsd,volume5m:pool.volume5m,buys5m:pool.buys5m,sells5m:pool.sells5m},lastMomentum:{score:momentum.score,at:now}};
       if(!prior.earlyMomentumAlertedAt && momentum.eligible) {
         const quality={score:momentum.score,devScore:prior.devReputation?.score??null,buys:momentum.buys,sells:momentum.sells};
         const msg=buildPool(pool,'NEW_DEX_POOL',quality).replace('NOVARA — NEW DEX POOL DETECTED','NOVARA — EARLY MOMENTUM DETECTED').replace('سابقه سازنده: ${quality.devScore ?? \'—\'}/35','سابقه سازنده: در حال بررسی / غیرمسدودکننده');
         const sent=await telegram(msg);
         if(sent){next.earlyMomentumAlertedAt=now;stats.earlyAlerts++;stats.poolAlerts++;}
-        console.log(`[EARLY_MOMENTUM] mint=${short(item.mint)} score=${momentum.score}/100 eligible=true sent=${sent} liq=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} deltaTx=${momentum.deltaTx??'BASELINE'}`);
+        console.log(`[EARLY_MOMENTUM] mint=${short(item.mint)} score=${momentum.score}/100 eligible=true sent=${sent} liq=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} deltaTx5m=${momentum.deltaTx??'BASELINE'} volume5m=${momentum.volume5m??'UNKNOWN'}`);
       } else if(!prior.earlyMomentumAlertedAt) {
         stats.poolRejected++;
-        console.log(`[EARLY_FILTERED] mint=${short(item.mint)} score=${momentum.score}/100 threshold=${CFG.minPoolScore} liquidity=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} growthTx=${momentum.deltaTx??'BASELINE'} reason=${!momentum.enoughData?'INSUFFICIENT_EARLY_MARKET_DATA':'MOMENTUM_BELOW_THRESHOLD'}`);
+        console.log(`[EARLY_FILTERED] mint=${short(item.mint)} score=${momentum.score}/100 threshold=${CFG.minPoolScore} liquidity=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} growthTx5m=${momentum.deltaTx??'BASELINE'} volume5m=${momentum.volume5m??'UNKNOWN'} sellDominated=${momentum.sellDominated} reason=${!momentum.enoughData?'INSUFFICIENT_5M_MARKET_DATA':momentum.sellDominated?'SELL_DOMINATED':'MOMENTUM_BELOW_THRESHOLD'}`);
       }
       state.events[item.mint]=next;
     } catch(e) {stats.errors++;console.error(`[FAST_LANE_ERROR] ${short(item.mint)} ${e.message}`);}
     await sleep(80);
+  }
+  // Token-risk RPC checks are post-alert enrichment: never hold the fast-lane notification.
+  let riskChecks=0;
+  for(const [mint,ev] of Object.entries(state.events)) {
+    if(riskChecks>=4) break;
+    if(ev.earlyMomentumAlertedAt && !ev.riskCheckAt) {
+      riskChecks++; ev.riskCheckAt=Date.now();
+      try { await sendRiskEnrichment(mint,ev.name||'Unknown',ev.symbol||'UNKNOWN'); }
+      catch(err) { console.warn(`[TOKEN_RISK_ENRICHMENT_ERROR] mint=${short(mint)} ${err.message}`); }
+    }
   }
   // Reputation enrichment runs only after fast-lane decisions and can never suppress an alert.
   let reputationChecked=0;
@@ -284,12 +398,12 @@ async function main() {
   const cutoff=Date.now()-7*24*60*60*1000;
   for(const [mint,v] of Object.entries(state.events)) if(Number(v.earlyMomentumAlertedAt||v.poolAlertedAt||v.migrationSeenAt||v.firstEventAt||0)<cutoff) delete state.events[mint];
   await saveState(state);
-  console.log(`${VERSION} END | feedEvents=${feed.events.length} profiles=${stats.profilesSeen} poolCandidates=${discovered.items.filter(x=>x.kind==='DEX_POOL').length} scanned=${scanned} earlyAlerts=${stats.earlyAlerts} devEnrichmentChecks=${stats.devChecks} marketFiltered=${stats.poolRejected} deferredRechecks=${stats.deferred} errors=${stats.errors} elapsed=${Math.round((Date.now()-started)/1000)}s`);
+  console.log(`${VERSION} END | feedEvents=${feed.events.length} profiles=${stats.profilesSeen} poolCandidates=${discovered.items.filter(x=>x.kind==='DEX_POOL').length} scanned=${scanned} earlyAlerts=${stats.earlyAlerts} devEnrichmentChecks=${stats.devChecks} riskChecks=${riskChecks} marketFiltered=${stats.poolRejected} deferredRechecks=${stats.deferred} errors=${stats.errors} elapsed=${Math.round((Date.now()-started)/1000)}s`);
   for(const e of discovered.errors) console.log(`[DISCOVERY_WARNING] ${e}`);
 }
 if(process.env.HUNTER_SELF_TEST==='1') {
   const assert=(await import('node:assert/strict')).default;
-  assert.equal(num(null),0); assert.equal(num('12.5'),12.5); assert.equal(num('bad'),null);
+  assert.equal(num(null),null); assert.equal(num('12.5'),12.5); assert.equal(num('bad'),null);
   const birth=buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'},{score:25,launches:5,graduationRate:0.4});
   assert.ok(birth.includes('TOKEN BIRTH / EARLY WATCH'));
   assert.ok(birth.includes('Europe/Berlin'));
@@ -299,14 +413,18 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.ok(dev.verified && dev.score>0 && dev.score<=35);
   const q=scorePoolQuality({liquidityUsd:12000,volume24h:25000,buys24h:150,sells24h:40},25);
   assert.ok(q.score>=70);
-  const early=scoreEarlyMomentum({liquidityUsd:3000,volume24h:2500,buys24h:35,sells24h:12,poolCreatedAt:Date.now()},{snapshot:{volume24h:1000,buys24h:10,sells24h:5}});
+  const early=scoreEarlyMomentum({liquidityUsd:3000,volume5m:2500,buys5m:35,sells5m:12,poolCreatedAt:Date.now()},{snapshot:{volume5m:1000,buys5m:10,sells5m:5,liquidityUsd:2500}});
   assert.ok(early.score>0 && early.eligible);
-  const unknownDevStillEligible=scoreEarlyMomentum({liquidityUsd:3000,volume24h:2500,buys24h:35,sells24h:12,poolCreatedAt:Date.now()},{snapshot:{volume24h:1000,buys24h:10,sells24h:5}});
+  const unknownDevStillEligible=scoreEarlyMomentum({liquidityUsd:3000,volume5m:2500,buys5m:35,sells5m:12,poolCreatedAt:Date.now()},{snapshot:{volume5m:1000,buys5m:10,sells5m:5,liquidityUsd:2500}});
   assert.equal(unknownDevStillEligible.eligible,true);
+  const fake24hOnly=scoreEarlyMomentum({liquidityUsd:20000,volume24h:200000,buys24h:5000,sells24h:100, poolCreatedAt:Date.now()});
+  assert.equal(fake24hOnly.eligible,false);
+  const sellPressure=scoreEarlyMomentum({liquidityUsd:5000,volume5m:3000,buys5m:10,sells5m:40,poolCreatedAt:Date.now()});
+  assert.equal(sellPressure.eligible,false);
   assert.ok(birth.includes('تضمین‌کننده رشد نیست')); 
   const pool=buildPool({name:'Test',symbol:'TST',mint:'mint',pool:'pool',source:'TEST',liquidityUsd:0});
   assert.ok(pool.includes('NEW DEX POOL DETECTED'));
-  assert.ok(pool.includes('امتیاز کیفیت'));
+  assert.ok(pool.includes('امتیاز مومنتوم'));
   assert.ok(pool.includes('تضمین فروش‌پذیری')); 
   console.log('SELF_TEST_OK');
 } else main().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
