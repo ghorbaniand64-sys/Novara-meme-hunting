@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V2.5.0-RESTORED-MARKET-FILTERS-CREATOR-QUALITY';
+const VERSION = 'NOVARA-MEME-HUNTER-V2.5.1-ALERTS-ONLY-NO-ENRICHMENT-REPORTS';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -418,53 +418,9 @@ async function main() {
     } catch(e) {stats.errors++;console.error(`[FAST_LANE_ERROR] ${short(item.mint)} ${e.message}`);}
     await sleep(80);
   }
-  // Token-risk RPC checks are post-alert enrichment: never hold the fast-lane notification.
-  let riskChecks=0;
-  for(const [mint,ev] of Object.entries(state.events)) {
-    if(riskChecks>=4) break;
-    const lastRiskAttempt=Number(ev.riskCheckAttemptAt||0);
-    if(ev.earlyMomentumAlertedAt && !ev.riskCheckAt && Date.now()-lastRiskAttempt>=30*60*1000) {
-      riskChecks++; ev.riskCheckAttemptAt=Date.now();
-      try { const result=await sendRiskEnrichment(mint,ev.name||'Unknown',ev.symbol||'UNKNOWN'); if(result?.ok) { ev.riskCheckAt=Date.now(); ev.riskCheckStatus='OK'; } else ev.riskCheckStatus='RPC_UNAVAILABLE_RETRY'; }
-      catch(err) { ev.riskCheckStatus='REPORT_DELIVERY_ERROR'; console.warn(`[TOKEN_RISK_ENRICHMENT_ERROR] mint=${short(mint)} ${err.message}`); }
-    }
-  }
-  // Creator history is post-alert enrichment. One verified report per creator wallet, never one per mint.
-  let reputationChecked=0;
-  const creators=new Map();
-  for(const [mint,ev] of Object.entries(state.events)) {
-    if(!ev.creator) continue;
-    const row=creators.get(ev.creator)||{tokens:[],events:[]};
-    row.tokens.push({mint,name:ev.name||'Unknown',symbol:ev.symbol||'UNKNOWN'}); row.events.push(ev); creators.set(ev.creator,row);
-  }
-  for(const [creator,row] of creators) {
-    if(reputationChecked>=CFG.maxDevChecksPerRun) break;
-    const cached=state.devCache?.[creator];
-    if(cached?.result?.verified) {
-      if(!state.creatorReports?.[creator]) {
-        const sent=await sendDeveloperEnrichment(creator,cached.result,row.tokens);
-        if(sent) state.creatorReports[creator]={sentAt:Date.now(),score:cached.result.score};
-      }
-      for(const ev of row.events) ev.devReputation=cached.result;
-      continue;
-    }
-    if(state.creatorReports?.[creator]) continue;
-    const lastAttempt=Number(state.creatorAttempts?.[creator]||0);
-    if(Date.now()-lastAttempt<6*60*60*1000) continue;
-    const dev=await getDeveloperRecord(creator,state,stats); reputationChecked++;
-    state.creatorAttempts ||= {}; state.creatorAttempts[creator]=Date.now();
-    for(const ev of row.events) ev.devReputation=dev;
-    if(dev.reason==='DAILY_OR_RUN_BUDGET') { stats.deferred++; continue; }
-    if(!dev.verified) {
-      console.log(`[DEV_ENRICHMENT_SKIPPED] creator=${short(creator)} reason=${dev.reason} — insufficient/invalid history; no Telegram message`);
-      continue;
-    }
-    try {
-      const sent=await sendDeveloperEnrichment(creator,dev,row.tokens);
-      if(sent) state.creatorReports[creator]={sentAt:Date.now(),score:dev.score};
-      console.log(`[DEV_ENRICHMENT] creator=${short(creator)} score=${dev.score}/35 launches=${dev.launches} sent=${sent}`);
-    } catch(err) { console.warn(`[DEV_ENRICHMENT_TELEGRAM_ERROR] creator=${short(creator)} ${err.message}`); }
-  }
+  // ALERTS-ONLY MODE: no follow-up TOKEN RISK REPORT or VERIFIED CREATOR HISTORY
+  // Telegram messages are generated. Keep the early-momentum alert path above intact.
+  // No post-alert RPC calls or creator-history lookups are performed.
   state.stats.runs=Number(state.stats.runs||0)+1;
   state.stats.earlyAlerts=Number(state.stats.earlyAlerts||0)+stats.earlyAlerts;
   state.stats.lastRun= new Date().toISOString(); state.lastRun=state.stats.lastRun;
