@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V2.4.0-CREATOR-REPUTATION-RPC-REPAIR';
+const VERSION = 'NOVARA-MEME-HUNTER-V2.4.1-CREATOR-RPC-REPAIR-FULL-ALERT-RESTORE';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -110,7 +110,7 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
     '',
     '💧 <b>وضعیت بازار</b>',
     `├ نقدینگی: <b>${money(p.liquidityUsd)}</b>`,
-    `├ قیمت: <b>${p.priceUsd==null?'نامشخص':`$${esc(p.priceUsd)}`}</b>`,
+    `├ قیمت بازار: <b>${p.priceUsd==null?'نامشخص':`$${esc(p.priceUsd)}`}</b>`,
     `└ حجم معاملات: <b>۵دقیقه ${money(p.volume5m)}  |  ۲۴ساعت ${money(p.volume24h)}</b>`,
     '',
     '📊 <b>جریان خرید و فروش</b>',
@@ -392,7 +392,7 @@ async function main() {
       const now=Date.now();
       const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,liquidityUsd:pool.liquidityUsd,volume5m:pool.volume5m,buys5m:pool.buys5m,sells5m:pool.sells5m},lastMomentum:{score:momentum.score,at:now}};
       if(!prior.earlyMomentumAlertedAt && momentum.eligible) {
-        const quality={score:momentum.score,devScore:prior.devReputation?.score??null,buys:momentum.buys,sells:momentum.sells};
+        const quality={score:momentum.score,devScore:prior.devReputation?.verified?prior.devReputation.score:null,devStatus:creatorStatusLabel(prior.devReputation),buys:momentum.buys,sells:momentum.sells};
         const msg=buildPool(pool,'NEW_DEX_POOL',quality).replace('NOVARA — NEW DEX POOL DETECTED','NOVARA — EARLY MOMENTUM DETECTED').replace('سابقه سازنده: ${quality.devScore ?? \'—\'}/35','سابقه سازنده: در حال بررسی / غیرمسدودکننده');
         const sent=await telegram(msg);
         if(sent){next.earlyMomentumAlertedAt=now;stats.earlyAlerts++;stats.poolAlerts++;}
@@ -465,9 +465,19 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   const sellPressure=scoreEarlyMomentum({liquidityUsd:5000,volume5m:3000,buys5m:10,sells5m:40,poolCreatedAt:Date.now()});
   assert.equal(sellPressure.eligible,false);
   assert.ok(birth.includes('هنوز وجود استخر DEX، قدرت خرید یا امکان فروش تأیید نشده است')); 
-  const pool=buildPool({name:'Test',symbol:'TST',mint:'mint',pool:'pool',source:'TEST',liquidityUsd:0});
+  const pool=buildPool({name:'Test',symbol:'TST',mint:'mint',pool:'pool',source:'TEST',dex:'PumpSwap',poolCreatedAt:Date.now()-240000,liquidityUsd:13200,priceUsd:0.00004054,volume5m:32206,volume24h:32206,buys5m:790,sells5m:572,buys24h:790,sells24h:572,priceChange5m:34.21,url:'https://dexscreener.com/solana/test'},'NEW_DEX_POOL',{score:82,devStatus:'بررسی سابقه پس از هشدار انجام می‌شود'});
   assert.ok(pool.includes('EARLY MOMENTUM ALERT'));
+  assert.ok(pool.includes('نقدینگی:'));
+  assert.ok(pool.includes('قیمت بازار:'));
+  assert.ok(pool.includes('حجم معاملات:'));
+  assert.ok(pool.includes('۵دقیقه'));
+  assert.ok(pool.includes('۲۴ساعت'));
+  assert.ok(pool.includes('سن استخر:'));
+  assert.ok(pool.includes('تغییر قیمت ۵دقیقه:'));
+  assert.ok(pool.includes('34.21%'));
   assert.ok(pool.includes('امتیاز مومنتوم'));
+  assert.ok(pool.includes('82/100'));
+  assert.ok(pool.includes('سابقه سازنده:'));
   assert.ok(pool.includes('تضمین فروش‌پذیری'));
   assert.equal(creatorStatusLabel({verified:false,reason:'NO_VERIFIABLE_HISTORY'}),'سابقه قابل‌تأیید یافت نشد');
   assert.equal(creatorStatusLabel({verified:false,reason:'API_UNAVAILABLE'}),'دریافت اطلاعات سابقه ناموفق بود');
