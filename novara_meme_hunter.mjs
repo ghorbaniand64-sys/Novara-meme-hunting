@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V2.4.1-CREATOR-RPC-REPAIR-FULL-ALERT-RESTORE';
+const VERSION = 'NOVARA-MEME-HUNTER-V2.5.0-RESTORED-MARKET-FILTERS-CREATOR-QUALITY';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -42,8 +42,8 @@ function formatVirtualSol(value) {
 }
 
 async function loadState() {
-  try { const s = JSON.parse(await fs.readFile(STATE_FILE, 'utf8')); return { seen: s.seen || {}, events: s.events || {}, stats: s.stats || {}, devCache: s.devCache || {}, devApi: s.devApi || {}, lastRun: s.lastRun || null }; }
-  catch { return { seen: {}, events: {}, stats: {}, lastRun: null }; }
+  try { const s = JSON.parse(await fs.readFile(STATE_FILE, 'utf8')); return { seen: s.seen || {}, events: s.events || {}, stats: s.stats || {}, devCache: s.devCache || {}, devApi: s.devApi || {}, creatorReports:s.creatorReports||{}, creatorAttempts:s.creatorAttempts||{}, lastRun: s.lastRun || null }; }
+  catch { return { seen: {}, events: {}, stats: {}, devCache:{}, devApi:{}, creatorReports:{}, creatorAttempts:{}, lastRun: null }; }
 }
 async function saveState(s) { await fs.mkdir(path.dirname(STATE_FILE), {recursive:true}); await fs.writeFile(STATE_FILE, JSON.stringify(s,null,2)+'\n'); }
 async function fetchJson(url, options={}, timeout=12000) {
@@ -88,11 +88,12 @@ function buildBirth(e, dev) {
 function creatorStatusLabel(dev) {
   if(!dev) return 'بررسی سابقه پس از هشدار انجام می‌شود';
   if(dev.verified) return `${dev.score}/35`;
-  const labels={NO_VERIFIABLE_HISTORY:'سابقه قابل‌تأیید یافت نشد',CREATOR_MISSING:'آدرس سازنده در داده منبع موجود نیست',API_UNAVAILABLE:'دریافت اطلاعات سابقه ناموفق بود',DAILY_OR_RUN_BUDGET:'بررسی به‌دلیل محدودیت درخواست به تعویق افتاد'};
+  const labels={INSUFFICIENT_HISTORY_DATA:'داده تاریخی کافی نیست؛ گزارشی ارسال نمی‌شود',INVALID_HISTORY_DATA:'ساختار داده تاریخی معتبر نیست؛ گزارشی ارسال نمی‌شود',NO_VERIFIABLE_HISTORY:'سابقه قابل‌تأیید یافت نشد',CREATOR_MISSING:'آدرس سازنده در داده منبع موجود نیست',API_UNAVAILABLE:'دریافت اطلاعات سابقه ناموفق بود',DAILY_OR_RUN_BUDGET:'بررسی به‌دلیل محدودیت درخواست به تعویق افتاد'};
   return labels[dev.reason] || 'وضعیت سابقه نامشخص';
 }
 function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
-  const age = p.poolCreatedAt ? `${Math.max(0,(Date.now()-p.poolCreatedAt)/60000).toFixed(1)} دقیقه (طبق زمان indexer)` : 'نامشخص';
+  const age = p.poolCreatedAt ? `${Math.max(0,(Date.now()-p.poolCreatedAt)/60000).toFixed(1)} دقیقه (Pool indexer)` : 'نامشخص';
+  const mintAge = p.mintCreatedAt ? `${Math.max(0,(Date.now()-p.mintCreatedAt)/60000).toFixed(1)} دقیقه (رویداد تولد)` : 'تأییدنشده';
   const money = v => v == null ? 'نامشخص' : `$${Number(v).toLocaleString('en-US',{maximumFractionDigits:0})}`;
   const count = v => v == null ? '—' : Number(v).toLocaleString('en-US');
   const pct = v => v == null ? 'نامشخص' : `${v}%`;
@@ -105,6 +106,7 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
     '📍 <b>مشخصات استخر</b>',
     `├ شبکه: <b>Solana</b>`,
     `├ DEX: <b>${esc(p.dex || 'نامشخص')}</b>`,
+    `├ سن واقعی Mint: <b>${mintAge}</b>`,
     `├ سن استخر: <b>${age}</b>`,
     `└ Pool: <code>${esc(p.pool || 'نامشخص')}</code>`,
     '',
@@ -116,7 +118,7 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
     '📊 <b>جریان خرید و فروش</b>',
     `├ ۵ دقیقه: 🟢 خرید ${count(p.buys5m)}  |  🔴 فروش ${count(p.sells5m)}`,
     `├ تغییر قیمت ۵دقیقه: <b>${pct(p.priceChange5m)}</b>`,
-    `└ ۲۴ ساعت: خرید ${count(p.buys24h)}  |  فروش ${count(p.sells24h)}`,
+    `└ ۲۴ ساعت: ${count(p.buys24h)} تراکنش خرید  |  ${count(p.sells24h)} تراکنش فروش`,
     '',
     '🎯 <b>ارزیابی NOVARA</b>',
     `├ امتیاز مومنتوم: <b>${quality.score ?? '—'}/100</b>`,
@@ -130,20 +132,29 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
   ].filter(Boolean).join('\n');
 }
 function scoreDeveloper(data) {
-  if(!data || typeof data!=='object' || (!data.record && !data.deployer && !data.last_90_days)) return {verified:false,score:0,launches:null,graduationRate:null,reason:'NO_VERIFIABLE_HISTORY'};
-  const r=data?.record||data?.deployer||{}, w=data?.last_90_days||{};
-  const launches=Number(r.launches ?? r.total_launches ?? 0), grads=Number(r.graduations ?? r.graduated ?? 0);
-  const measured=Number(w.launches_measured ?? 0);
-  if (!Number.isFinite(launches) || launches < 1 || !Number.isFinite(grads)) return {verified:false,score:0,launches,graduationRate:null,reason:'NO_VERIFIABLE_HISTORY'};
-  const rawRate=r.graduation_rate ?? r.graduationRate;
-  const rate=rawRate!==undefined && rawRate!==null && Number.isFinite(Number(rawRate)) ? Number(rawRate) : (launches ? grads/launches : 0);
-  const doubled=Number(w.doubled ?? 0), tenX=Number(w.ten_x ?? 0), held=Number(w.held_2x ?? 0), dead=Number(w.dead_next_day ?? 0);
-  const denom=Math.max(1,measured);
-  const performance=(Math.min(1,rate/0.35)*15) + (Math.min(1,(doubled+tenX)/denom/0.35)*8) + (Math.min(1,held/denom/0.12)*7);
+  if(!data || typeof data!=='object') return {verified:false,reason:'INSUFFICIENT_HISTORY_DATA'};
+  const r=data.record||data.deployer||data.creator||{};
+  const w=data.last_90_days||data.last90Days||data.performance_90d||{};
+  const pick=(obj,keys)=>{ for(const k of keys) if(obj[k]!==undefined&&obj[k]!==null&&obj[k]!==''&&Number.isFinite(Number(obj[k]))) return Number(obj[k]); return null; };
+  const launches=pick(r,['launches','total_launches','totalLaunches','tokens_launched']);
+  const grads=pick(r,['graduations','graduated','total_graduations','totalGraduations']);
+  const rawRate=pick(r,['graduation_rate','graduationRate','graduationRatePct']);
+  const measured=pick(w,['launches_measured','launchesMeasured','measured_launches','total']);
+  const doubled=pick(w,['doubled','tokens_doubled','double_count']);
+  const tenX=pick(w,['ten_x','tenX','tokens_10x']);
+  const held=pick(w,['held_2x','held2x','held_at_2x']);
+  const dead=pick(w,['dead_next_day','deadNextDay','dead']);
+  // Missing fields must remain unknown; never convert missing performance data into zero-performance history.
+  if(launches===null || launches<1 || (grads===null && rawRate===null) || measured===null || measured<1 || [doubled,tenX,held,dead].every(v=>v===null))
+    return {verified:false,reason:'INSUFFICIENT_HISTORY_DATA'};
+  const rate=rawRate!==null ? (rawRate>1?rawRate/100:rawRate) : grads/launches;
+  if(!Number.isFinite(rate)||rate<0||rate>1.0001) return {verified:false,reason:'INVALID_HISTORY_DATA'};
+  const d=doubled??0, x=tenX??0, h=held??0, deadN=dead??0, denom=Math.max(1,measured);
+  const performance=Math.min(1,rate/0.35)*15 + Math.min(1,(d+x)/denom/0.35)*8 + Math.min(1,h/denom/0.12)*7;
   const sample=Math.min(1,Math.log1p(measured)/Math.log1p(30))*5;
-  const deadPenalty=Math.min(10,(dead/denom)*12);
+  const deadPenalty=Math.min(10,(deadN/denom)*12);
   const score=Math.max(0,Math.min(35,Math.round(performance+sample-deadPenalty)));
-  return {verified:true,score,launches,graduations:grads,graduationRate:rate,measured,doubled,tenX,held,dead,asOf:data?.as_of||data?.data_as_of||null,reason:'HISTORICAL_DEPLOYER_RECORD'};
+  return {verified:true,score,launches,graduations:grads,graduationRate:rate,measured,doubled:d,tenX:x,held:h,dead:deadN,asOf:data.as_of||data.data_as_of||null,reason:'HISTORICAL_DEPLOYER_RECORD'};
 }
 async function getDeveloperRecord(address,state,stats) {
   if(!address) return {verified:false,score:0,reason:'CREATOR_MISSING'};
@@ -157,8 +168,8 @@ async function getDeveloperRecord(address,state,stats) {
     state.devApi.calls=Number(state.devApi.calls||0)+1; stats.devChecks=(stats.devChecks||0)+1;
     const data=await fetchJson(`https://pumpdata.fun/free/deployer/${encodeURIComponent(address)}`,{},10000);
     const result=scoreDeveloper(data);
-    state.devCache ||= {}; state.devCache[address]={checkedAt:now,result};
-    console.log(`[DEV_REPUTATION] creator=${short(address)} score=${result.score}/35 launches=${result.launches??'unknown'} graduationRate=${result.graduationRate??'unknown'} result=${result.reason}`);
+    if(result.verified) { state.devCache ||= {}; state.devCache[address]={checkedAt:now,result}; }
+    console.log(`[DEV_REPUTATION] creator=${short(address)} score=${result.verified?`${result.score}/35`:'NOT_REPORTED'} launches=${result.launches??'unknown'} graduationRate=${result.graduationRate??'unknown'} result=${result.reason}`);
     return result;
   } catch(e) {
     console.warn(`[DEV_REPUTATION_UNAVAILABLE] creator=${short(address)} ${e.message}`);
@@ -195,13 +206,15 @@ function scoreEarlyMomentum(pool, previous={}) {
     +(liqGrowth!==null&&liqGrowth>=0.15?5:liqGrowth!==null&&liqGrowth>=0.05?3:0);
   const ageMin=pool.poolCreatedAt?Math.max(0,(Date.now()-pool.poolCreatedAt)/60000):null;
   const earlyBonus=ageMin!==null&&ageMin<=15?5:ageMin!==null&&ageMin<=45?2:0;
-  const score=Math.min(100,liqPts+volPts+activityPts+flowPts+growthPts+earlyBonus);
+  const buys24=num(pool.buys24h), sells24=num(pool.sells24h), vol24=num(pool.volume24h);
+  const dailyPts=(vol24!==null&&vol24>=10000?3:0)+(buys24!==null&&sells24!==null&&buys24>sells24?4:0)+(buys24!==null&&buys24>=30?3:0);
+  const score=Math.min(100,liqPts+volPts+activityPts+flowPts+growthPts+earlyBonus+dailyPts);
   const enoughData=liq!==null&&liq>=CFG.minEarlyLiquidity&&vol5!==null&&vol5>=CFG.min5mVolume&&buys5!==null&&sells5!==null&&tx5>=CFG.min5mTx;
   const strongFlow=buyRatio>=1.2 && buys5>=5;
   const accelerated=deltaTx5!==null&&deltaTx5>=4 && deltaVol5!==null&&deltaVol5>=150;
   const sellDominated=buyRatio<0.85 || sells5>buys5*1.35;
   const eligible=enoughData&&!sellDominated&&score>=CFG.minPoolScore&&(strongFlow||accelerated);
-  return {score,eligible,liqPts,volPts,activityPts,flowPts,growthPts,earlyBonus,buys:buys5,sells:sells5,tx:tx5,buyRatio,deltaVol:deltaVol5,deltaTx:deltaTx5,liqGrowth,ageMin,enoughData,sellDominated,volume5m:vol5};
+  return {score,eligible,liqPts,volPts,activityPts,flowPts,growthPts,earlyBonus,dailyPts,buys:buys5,sells:sells5,tx:tx5,buyRatio,deltaVol:deltaVol5,deltaTx:deltaTx5,liqGrowth,ageMin,enoughData,sellDominated,volume5m:vol5,buys24,sells24,volume24h:vol24};
 }
 
 async function collectLaunchEvents() {
@@ -262,24 +275,23 @@ async function lookupPool(mint) {
     return {kind:'DEX_POOL',mint,name:token?.name||'Unknown',symbol:token?.symbol||'UNKNOWN',pool:p.pairAddress||null,dex:p.dexId||'Unknown',poolCreatedAt:num(p.pairCreatedAt),liquidityUsd:num(p.liquidity?.usd),priceUsd:num(p.priceUsd),volume24h:num(p.volume?.h24),buys24h:num(p.txns?.h24?.buys),sells24h:num(p.txns?.h24?.sells),volume5m:num(p.volume?.m5),buys5m:num(p.txns?.m5?.buys),sells5m:num(p.txns?.m5?.sells),volume1h:num(p.volume?.h1),buys1h:num(p.txns?.h1?.buys),sells1h:num(p.txns?.h1?.sells),priceChange5m:num(p.priceChange?.m5),source:'DEXSCREENER_TOKEN_PAIRS',url:p.url||''};
   } catch(e) { console.warn(`[PAIR_LOOKUP_ERROR] mint=${short(mint)} ${e.message}`); return null; }
 }
-async function sendDeveloperEnrichment(mint,name,symbol,creator,dev) {
-  const status=dev.verified ? '🟢 سابقه تاریخی دریافت شد' : dev.reason==='NO_VERIFIABLE_HISTORY' ? '⚪ سابقه قابل‌تأیید پیدا نشد' : dev.reason==='CREATOR_MISSING' ? '⚪ آدرس سازنده در منبع رویداد موجود نبود' : dev.reason==='DAILY_OR_RUN_BUDGET' ? '🕒 بررسی به‌دلیل محدودیت درخواست به تعویق افتاد' : '⚠️ دریافت سابقه از منبع ناموفق بود';
+async function sendDeveloperEnrichment(creator,dev,linkedTokens=[]) {
+  if(!dev?.verified || !Number.isFinite(dev.score) || !Number.isFinite(dev.launches) || !Number.isFinite(dev.graduationRate)) return false;
+  const tokenLines=linkedTokens.slice(0,8).map(t=>`• ${esc(t.name||'Unknown')} ($${esc(t.symbol||'UNKNOWN')}) — <code>${esc(t.mint)}</code>`);
   const body=[
-    '🧬 <b>NOVARA | CREATOR HISTORY REPORT</b>',
+    '🧬 <b>NOVARA | VERIFIED CREATOR HISTORY</b>',
     '━━━━━━━━━━━━━━━━━━━━',
-    `🪙 <b>${esc(name)} ($${esc(symbol)})</b>`,
-    `Mint: <code>${esc(mint)}</code>`,
     `Creator: <code>${esc(creator)}</code>`,
-    '', status,
-    `├ امتیاز سابقه: <b>${dev.verified?`${dev.score}/35`:'قابل محاسبه نیست'}</b>`,
-    `├ لانچ‌های ثبت‌شده: <b>${dev.launches??'نامشخص'}</b>`,
-    `├ Graduation: <b>${dev.graduationRate==null?'نامشخص':`${(dev.graduationRate*100).toFixed(1)}%`}</b>`,
-    `└ کد وضعیت: <code>${esc(dev.reason||'UNKNOWN')}</code>`,
-    '',
-    'ℹ️ نبود سابقه قابل‌تأیید به معنی کلاهبردار بودن سازنده نیست؛ فقط داده تاریخی کافی در منبع فعلی پیدا نشده است.',
+    `├ امتیاز سابقه: <b>${dev.score}/35</b>`,
+    `├ لانچ‌های ثبت‌شده: <b>${dev.launches}</b>`,
+    `├ Graduation: <b>${(dev.graduationRate*100).toFixed(1)}%</b>`,
+    `├ نمونه بررسی‌شده: <b>${dev.measured}</b>`,
+    `└ تاریخ داده: <b>${esc(dev.asOf||'در پاسخ API اعلام نشده')}</b>`,
+    '', '<b>توکن‌های مرتبط:</b>', ...(tokenLines.length?tokenLines:['• موردی در دفتر رویداد ثبت نشده']),
+    '', 'ℹ️ این گزارش فقط در صورت وجود داده تاریخی کافی ارسال می‌شود؛ داده ناقص یا ناموجود هیچ پیام جداگانه‌ای تولید نمی‌کند.',
     '━━━━━━━━━━━━━━━━━━━━'
   ].join('\n');
-  await telegram(body);
+  return await telegram(body);
 }
 
 async function inspectTokenRisk(mint) {
@@ -356,7 +368,7 @@ async function processEvent(e,state,stats) {
 }
 async function main() {
   const started=Date.now(),state=await loadState();
-  state.seen ||= {}; state.events ||= {}; state.stats ||= {}; state.devCache ||= {}; state.devApi ||= {};
+  state.seen ||= {}; state.events ||= {}; state.stats ||= {}; state.devCache ||= {}; state.devApi ||= {}; state.creatorReports ||= {}; state.creatorAttempts ||= {};
   const stats={birthAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,devRejected:0,poolRejected:0,deferred:0,errors:0};
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
   console.log(`[CONFIG] listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} fastLane=ON devGate=NON_BLOCKING`);
@@ -388,6 +400,7 @@ async function main() {
       const pool=found ? {...item,...found,liquidityUsd:found.liquidityUsd??item.liquidityUsd,volume24h:found.volume24h??item.volume24h,buys24h:found.buys24h??item.buys24h,sells24h:found.sells24h??item.sells24h,volume5m:found.volume5m,buys5m:found.buys5m,sells5m:found.sells5m,volume1h:found.volume1h,buys1h:found.buys1h,sells1h:found.sells1h,priceChange5m:found.priceChange5m,poolCreatedAt:found.poolCreatedAt??item.poolCreatedAt} : (item.kind==='DEX_POOL'?item:null);
       if(!pool?.pool) { stats.deferred++; console.log(`[FAST_LANE_PENDING] mint=${short(item.mint)} pool=NOT_YET_INDEXED — will recheck, no developer gate`); continue; }
       stats.poolsSeen++;
+      pool.mintCreatedAt=prior.firstEventAt||prior.migrationSeenAt||null;
       const momentum=scoreEarlyMomentum(pool,prior);
       const now=Date.now();
       const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,liquidityUsd:pool.liquidityUsd,volume5m:pool.volume5m,buys5m:pool.buys5m,sells5m:pool.sells5m},lastMomentum:{score:momentum.score,at:now}};
@@ -416,24 +429,41 @@ async function main() {
       catch(err) { ev.riskCheckStatus='REPORT_DELIVERY_ERROR'; console.warn(`[TOKEN_RISK_ENRICHMENT_ERROR] mint=${short(mint)} ${err.message}`); }
     }
   }
-  // Creator history is checked after the fast-lane alert; its result is also sent as a separate Telegram report.
+  // Creator history is post-alert enrichment. One verified report per creator wallet, never one per mint.
   let reputationChecked=0;
+  const creators=new Map();
   for(const [mint,ev] of Object.entries(state.events)) {
-    if(reputationChecked>=CFG.maxDevChecksPerRun) break;
     if(!ev.creator) continue;
-    if(ev.creatorReportAt && ev.devReputation?.reason!=='API_UNAVAILABLE') continue;
-    if(ev.creatorRetryAt && Date.now()<Number(ev.creatorRetryAt)) continue;
-    const dev=await getDeveloperRecord(ev.creator,state,stats); reputationChecked++;
-    if(dev.reason!=='DAILY_OR_RUN_BUDGET') ev.devReputation=dev;
+    const row=creators.get(ev.creator)||{tokens:[],events:[]};
+    row.tokens.push({mint,name:ev.name||'Unknown',symbol:ev.symbol||'UNKNOWN'}); row.events.push(ev); creators.set(ev.creator,row);
+  }
+  for(const [creator,row] of creators) {
+    if(reputationChecked>=CFG.maxDevChecksPerRun) break;
+    const cached=state.devCache?.[creator];
+    if(cached?.result?.verified) {
+      if(!state.creatorReports?.[creator]) {
+        const sent=await sendDeveloperEnrichment(creator,cached.result,row.tokens);
+        if(sent) state.creatorReports[creator]={sentAt:Date.now(),score:cached.result.score};
+      }
+      for(const ev of row.events) ev.devReputation=cached.result;
+      continue;
+    }
+    if(state.creatorReports?.[creator]) continue;
+    const lastAttempt=Number(state.creatorAttempts?.[creator]||0);
+    if(Date.now()-lastAttempt<6*60*60*1000) continue;
+    const dev=await getDeveloperRecord(creator,state,stats); reputationChecked++;
+    state.creatorAttempts ||= {}; state.creatorAttempts[creator]=Date.now();
+    for(const ev of row.events) ev.devReputation=dev;
     if(dev.reason==='DAILY_OR_RUN_BUDGET') { stats.deferred++; continue; }
+    if(!dev.verified) {
+      console.log(`[DEV_ENRICHMENT_SKIPPED] creator=${short(creator)} reason=${dev.reason} — insufficient/invalid history; no Telegram message`);
+      continue;
+    }
     try {
-      await sendDeveloperEnrichment(mint,ev.name||'Unknown',ev.symbol||'UNKNOWN',ev.creator,dev);
-      ev.creatorReportAt=Date.now();
-      if(dev.reason==='API_UNAVAILABLE') ev.creatorRetryAt=Date.now()+6*60*60*1000;
-      else ev.creatorRetryAt=null;
-    } catch(err) { console.warn(`[DEV_ENRICHMENT_TELEGRAM_ERROR] mint=${short(mint)} ${err.message}`); }
-    if(dev.verified) console.log(`[DEV_ENRICHMENT] mint=${short(mint)} score=${dev.score}/35 launches=${dev.launches} — report sent`);
-    else console.log(`[DEV_ENRICHMENT] mint=${short(mint)} status=${dev.reason} — report sent`);
+      const sent=await sendDeveloperEnrichment(creator,dev,row.tokens);
+      if(sent) state.creatorReports[creator]={sentAt:Date.now(),score:dev.score};
+      console.log(`[DEV_ENRICHMENT] creator=${short(creator)} score=${dev.score}/35 launches=${dev.launches} sent=${sent}`);
+    } catch(err) { console.warn(`[DEV_ENRICHMENT_TELEGRAM_ERROR] creator=${short(creator)} ${err.message}`); }
   }
   state.stats.runs=Number(state.stats.runs||0)+1;
   state.stats.earlyAlerts=Number(state.stats.earlyAlerts||0)+stats.earlyAlerts;
@@ -454,6 +484,9 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.ok(birth.includes('اعتبار سازنده'));
   const dev=scoreDeveloper({record:{launches:10,graduations:4,graduation_rate:0.4},last_90_days:{launches_measured:10,doubled:4,ten_x:1,held_2x:2,dead_next_day:1}});
   assert.ok(dev.verified && dev.score>0 && dev.score<=35);
+  assert.equal(scoreDeveloper({record:{launches:72,graduations:0}}).reason,'INSUFFICIENT_HISTORY_DATA');
+  assert.equal(scoreDeveloper({record:{launches:72,graduations:0},last_90_days:{launches_measured:0}}).verified,false);
+  assert.equal(scoreDeveloper({record:{launches:72,graduations:0},last_90_days:{launches_measured:20}}).reason,'INSUFFICIENT_HISTORY_DATA');
   const q=scorePoolQuality({liquidityUsd:12000,volume24h:25000,buys24h:150,sells24h:40},25);
   assert.ok(q.score>=70);
   const early=scoreEarlyMomentum({liquidityUsd:3000,volume5m:2500,buys5m:35,sells5m:12,poolCreatedAt:Date.now()},{snapshot:{volume5m:1000,buys5m:10,sells5m:5,liquidityUsd:2500}});
