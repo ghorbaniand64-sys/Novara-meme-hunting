@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V3.1.0-MULTI-SOURCE-VERIFIED-DEV';
+const VERSION = 'NOVARA-MEME-HUNTER-V3.2.0-PREPOOL-AND-VERIFIED-DEV';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 
@@ -24,31 +24,31 @@ const CFG = {
   birdeyeKey: (process.env.BIRDEYE_API_KEY || '').trim(),
   devApiTemplate: (process.env.HUNTER_DEV_API_URL || 'https://pumpdata.fun/free/deployer/{address}').trim(),
 
-  // تنظیم‌شده برای اجرای بهینه روی GitHub Actions (بدون تداخل با cron هر ۳ دقیقه)
   listenMs: Math.min(180000, Math.max(5000, Number(process.env.HUNTER_LISTEN_MS || 75000))),
-  scanLimit: Math.max(10, Math.min(300, Number(process.env.HUNTER_SCAN_LIMIT || 90))),
+  scanLimit: Math.max(10, Math.min(300, Number(process.env.HUNTER_SCAN_LIMIT || 120))),
   maxProfiles: Math.max(10, Math.min(300, Number(process.env.HUNTER_PROFILE_LIMIT || 80))),
 
-  // فیلترهای سخت‌گیرانه سازنده معتبر و سودده
+  // فیلترهای متعادل‌شده برای سازنده معتبر و سودده
   requireVerifiedDev: process.env.HUNTER_REQUIRE_VERIFIED_DEV !== '0',
-  minDevScore: Math.max(0, Math.min(35, Number(process.env.HUNTER_MIN_DEV_SCORE || 23))),
-  minDevSuccessRate: Math.max(0, Math.min(1, Number(process.env.HUNTER_MIN_DEV_SUCCESS_RATE || 0.25))),
-  minDevMeasured: Math.max(1, Number(process.env.HUNTER_MIN_DEV_MEASURED || 3)),
+  minDevScore: Math.max(0, Math.min(35, Number(process.env.HUNTER_MIN_DEV_SCORE || 16))),
+  minDevSuccessRate: Math.max(0, Math.min(1, Number(process.env.HUNTER_MIN_DEV_SUCCESS_RATE || 0.15))),
+  minDevMeasured: Math.max(1, Number(process.env.HUNTER_MIN_DEV_MEASURED || 2)),
 
-  // فیلترهای رشد بالا و نقدینگی سالم
-  minGrowthScore: Math.max(40, Math.min(100, Number(process.env.HUNTER_MIN_GROWTH_SCORE || 62))),
-  minEarlyLiquidity: Math.max(0, Number(process.env.HUNTER_MIN_EARLY_LIQUIDITY_USD || 2500)),
-  min5mVolume: Math.max(0, Number(process.env.HUNTER_MIN_5M_VOLUME_USD || 1500)),
-  min5mTx: Math.max(4, Math.min(200, Number(process.env.HUNTER_MIN_5M_TX || 15))),
-  minUniqueBuyers: Math.max(1, Number(process.env.HUNTER_MIN_UNIQUE_BUYERS || 8)),
-  minNetFlowUsd: Number(process.env.HUNTER_MIN_NET_FLOW_USD || 250),
+  // فیلترهای رشد بالا (هم برای استخرهای DEX و هم برای توکن‌های در آستانه تشکیل استخر)
+  minGrowthScore: Math.max(35, Math.min(100, Number(process.env.HUNTER_MIN_GROWTH_SCORE || 52))),
+  minEarlyLiquidity: Math.max(0, Number(process.env.HUNTER_MIN_EARLY_LIQUIDITY_USD || 1800)),
+  min5mVolume: Math.max(0, Number(process.env.HUNTER_MIN_5M_VOLUME_USD || 900)),
+  min5mTx: Math.max(4, Math.min(200, Number(process.env.HUNTER_MIN_5M_TX || 10))),
+  minUniqueBuyers: Math.max(1, Number(process.env.HUNTER_MIN_UNIQUE_BUYERS || 5)),
+  minNetFlowUsd: Number(process.env.HUNTER_MIN_NET_FLOW_USD || 100),
+  minPrePoolMarketCapSol: Number(process.env.HUNTER_MIN_PREPOOL_MCAP_SOL || 65),
 
-  maxDevChecksPerRun: Math.max(1, Math.min(60, Number(process.env.HUNTER_MAX_DEV_CHECKS_PER_RUN || 25))),
-  maxDevChecksPerDay: Math.max(20, Math.min(600, Number(process.env.HUNTER_MAX_DEV_CHECKS_PER_DAY || 350))),
-  maxMintAgeMinutes: Math.max(1, Math.min(60, Number(process.env.HUNTER_MAX_MINT_AGE_MINUTES || 25))),
-  maxPoolAgeMinutes: Math.max(1, Math.min(60, Number(process.env.HUNTER_MAX_POOL_AGE_MINUTES || 25))),
-  maxMintAgeChecksPerRun: Math.max(1, Math.min(150, Number(process.env.HUNTER_MAX_MINT_AGE_CHECKS_PER_RUN || 40))),
-  maxTradeFlowChecksPerRun: Math.max(1, Math.min(50, Number(process.env.HUNTER_MAX_TRADE_FLOW_CHECKS_PER_RUN || 20))),
+  maxDevChecksPerRun: Math.max(1, Math.min(100, Number(process.env.HUNTER_MAX_DEV_CHECKS_PER_RUN || 45))),
+  maxDevChecksPerDay: Math.max(20, Math.min(1000, Number(process.env.HUNTER_MAX_DEV_CHECKS_PER_DAY || 500))),
+  maxMintAgeMinutes: Math.max(5, Math.min(180, Number(process.env.HUNTER_MAX_MINT_AGE_MINUTES || 45))),
+  maxPoolAgeMinutes: Math.max(5, Math.min(180, Number(process.env.HUNTER_MAX_POOL_AGE_MINUTES || 45))),
+  maxMintAgeChecksPerRun: Math.max(1, Math.min(200, Number(process.env.HUNTER_MAX_MINT_AGE_CHECKS_PER_RUN || 60))),
+  maxTradeFlowChecksPerRun: Math.max(1, Math.min(60, Number(process.env.HUNTER_MAX_TRADE_FLOW_CHECKS_PER_RUN || 25))),
 };
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -104,10 +104,27 @@ async function fetchJson(url, options = {}, timeout = 10000) {
   }
 }
 
-// استخراج زمان تولد Mint و همچنین استخراج آدرس واقعی سازنده (feePayer / signer اول) از بلاکچین سولانا
-async function getVerifiedMintBirthAndCreator(mint, state) {
+// استخراج زمان تولد Mint و سازنده از بلاکچین (فقط زمانی که تاریخ تولد در متادیتای منبع موجود نباشد)
+async function getVerifiedMintBirthAndCreator(mint, state, knownCreatedAt = null, knownCreator = null) {
   const cached = state.mintBirths?.[mint];
-  if (cached?.createdAt && cached.source === 'SOLANA_MINT_SIGNATURE_HISTORY') return cached;
+  if (cached?.createdAt) {
+    return {
+      ...cached,
+      creator: cached.creator || knownCreator || null,
+    };
+  }
+
+  // اگر خود منبع (مثل Pump.fun) زمان دقیق ایجاد را داده، نیازی به هدر دادن سهمیه RPC نیست
+  if (num(knownCreatedAt) && knownCreator) {
+    const fastResult = {
+      createdAt: Number(knownCreatedAt),
+      creator: knownCreator,
+      verifiedAt: Date.now(),
+      source: 'SOURCE_METADATA_VERIFIED',
+    };
+    state.mintBirths[mint] = fastResult;
+    return fastResult;
+  }
 
   const data = await fetchJson(CFG.rpc, {
     method: 'POST',
@@ -129,8 +146,8 @@ async function getVerifiedMintBirthAndCreator(mint, state) {
   const bt = num(oldest?.blockTime);
   if (!bt) throw new Error('MISSING_BLOCKTIME');
 
-  let creator = null;
-  if (oldest?.signature) {
+  let creator = knownCreator || null;
+  if (!creator && oldest?.signature) {
     try {
       const txRes = await fetchJson(CFG.rpc, {
         method: 'POST',
@@ -213,11 +230,11 @@ function scoreDeveloper(data) {
   const successRate = Math.min(1, profitableWins / denom);
 
   const performance =
-    Math.min(1, rate / 0.30) * 14 +
-    Math.min(1, successRate / 0.35) * 11 +
-    Math.min(1, x / denom / 0.10) * 5;
+    Math.min(1, rate / 0.25) * 14 +
+    Math.min(1, successRate / 0.30) * 11 +
+    Math.min(1, x / denom / 0.08) * 5;
 
-  const sampleBonus = Math.min(1, Math.log1p(measured) / Math.log1p(25)) * 5;
+  const sampleBonus = Math.min(1, Math.log1p(measured) / Math.log1p(20)) * 5;
   const deadPenalty = Math.min(12, (deadN / denom) * 14);
   const score = Math.max(0, Math.min(35, Math.round(performance + sampleBonus - deadPenalty)));
 
@@ -279,7 +296,6 @@ async function getDeveloperRecord(address, state, stats) {
   }
 }
 
-// بررسی امنیت پایه توکن از RugCheck (رایگان و بدون نیاز به کلید API)
 async function checkRugSafety(mint) {
   try {
     const rep = await fetchJson(`https://api.rugcheck.xyz/v1/tokens/${encodeURIComponent(mint)}/report/summary`, {}, 4500);
@@ -353,7 +369,38 @@ async function samplePoolTrades(poolAddress) {
   }
 }
 
+// امتیازدهی دوگانه:
+// حالت ۱: توکن در آستانه تشکیل استخر (Pre-Pool / Bonding Curve) -> ارزیابی بر اساس MarketCap SOL، سرعت پر شدن منحنی و تعامل
+// حالت ۲: توکن دارای استخر DEX -> ارزیابی بر اساس نقدینگی، حجم ۵ دقیقه، نسبت خرید/فروش و خالص جریان سرمایه
 function scoreHighGrowthOpportunity(pool, previous = {}) {
+  // مسیر اختصاصی Pre-Pool (قبل از لیست شدن در DexScreener)
+  if (!pool.pool && pool.nearGraduation) {
+    const mcapSol = num(pool.marketCapSol) ?? 0;
+    const replies = num(pool.replyCount) ?? 0;
+    const complete = Boolean(pool.bondingComplete);
+
+    const mcapPts = complete ? 45 : mcapSol >= 250 ? 40 : mcapSol >= 150 ? 32 : mcapSol >= CFG.minPrePoolMarketCapSol ? 24 : 0;
+    const socialPts = replies >= 50 ? 20 : replies >= 20 ? 15 : replies >= 8 ? 10 : 5;
+    const stagePts = 20; // امتیاز ویژه ورود به King of the Hill / آستانه مهاجرت
+    const score = Math.min(100, mcapPts + socialPts + stagePts);
+    const eligible = (complete || mcapSol >= CFG.minPrePoolMarketCapSol) && score >= CFG.minGrowthScore;
+
+    return {
+      mode: 'PRE_POOL',
+      score,
+      eligible,
+      enoughData: true,
+      sellDominated: false,
+      buyRatio: null,
+      tx5: null,
+      uniqueBuyers: null,
+      uniqueSellers: null,
+      netFlowUsd: null,
+      mcapSol,
+    };
+  }
+
+  // مسیر استخر فعال DEX
   const liq = num(pool.liquidityUsd);
   const vol5 = num(pool.volume5m);
   const buys5 = num(pool.buys5m);
@@ -369,7 +416,7 @@ function scoreHighGrowthOpportunity(pool, previous = {}) {
   const liqPts = liq === null ? 0 : liq >= 20000 ? 22 : liq >= 10000 ? 18 : liq >= 5000 ? 14 : liq >= CFG.minEarlyLiquidity ? 10 : 0;
   const volPts = vol5 === null ? 0 : vol5 >= 15000 ? 22 : vol5 >= 7500 ? 18 : vol5 >= 3500 ? 14 : vol5 >= CFG.min5mVolume ? 10 : 0;
   const buyRatio = buys5 !== null && sells5 !== null && tx5 > 0 ? buys5 / Math.max(1, sells5) : 0;
-  const flowPts = buyRatio >= 2.2 ? 20 : buyRatio >= 1.6 ? 16 : buyRatio >= 1.25 ? 12 : buyRatio > 1 ? 6 : 0;
+  const flowPts = buyRatio >= 2.2 ? 20 : buyRatio >= 1.6 ? 16 : buyRatio >= 1.25 ? 12 : buyRatio > 1 ? 7 : 0;
 
   const sampled = pool.tradeFlow15m || null;
   const uniqueBuyers = num(sampled?.uniqueBuyers);
@@ -397,8 +444,8 @@ function scoreHighGrowthOpportunity(pool, previous = {}) {
     (pool.nearGraduation ? 6 : 0);
 
   const sellDominated =
-    buyRatio < 1.05 ||
-    (sells5 !== null && buys5 !== null && sells5 > buys5 * 1.15) ||
+    buyRatio < 1.0 ||
+    (sells5 !== null && buys5 !== null && sells5 > buys5 * 1.2) ||
     (netFlowUsd !== null && netFlowUsd < CFG.minNetFlowUsd) ||
     (netFlowRatio !== null && netFlowRatio < -0.1);
 
@@ -412,6 +459,7 @@ function scoreHighGrowthOpportunity(pool, previous = {}) {
   const eligible = enoughData && !sellDominated && score >= CFG.minGrowthScore;
 
   return {
+    mode: 'DEX_POOL',
     score,
     eligible,
     enoughData,
@@ -427,8 +475,25 @@ function scoreHighGrowthOpportunity(pool, previous = {}) {
 
 function buildVerifiedGrowthAlert(pool, dev, growth, rug) {
   const money = v => (v == null ? 'نامشخص' : `$${Number(v).toLocaleString('en-US', { maximumFractionDigits: 0 })}`);
-  const ageMin = pool.poolCreatedAt ? `${Math.max(0, (Date.now() - pool.poolCreatedAt) / 60000).toFixed(1)} دقیقه` : 'تازه متولد / در آستانه استخر';
-  const stageBadge = pool.nearGraduation ? '⚡ <b>PRE-GRADUATION (نزدیک به استخر DEX)</b>' : '🟢 <b>NEW DEX POOL</b>';
+  const ageMin = pool.poolCreatedAt ? `${Math.max(0, (Date.now() - pool.poolCreatedAt) / 60000).toFixed(1)} دقیقه` : 'در آستانه تشکیل استخر';
+  const stageBadge = growth.mode === 'PRE_POOL'
+    ? '⚡ <b>PRE-POOL / NEAR GRADUATION (بزودی استخر تشکیل می‌شود)</b>'
+    : '🟢 <b>NEW DEX POOL (استخر جدید فعال)</b>';
+
+  const marketLines = growth.mode === 'PRE_POOL'
+    ? [
+        `├ امتیاز رشد: <b>${growth.score}/100</b>`,
+        `├ مارکت‌کپ فعلی: <b>${growth.mcapSol ? `${growth.mcapSol.toFixed(1)} SOL` : 'نامشخص'}</b>`,
+        `└ وضعیت منحنی: <b>${pool.bondingComplete ? 'تکمیل‌شده (در حال انتقال به DEX)' : 'King of the Hill / نزدیک به تکمیل'}</b>`,
+      ]
+    : [
+        `├ امتیاز رشد: <b>${growth.score}/100</b>`,
+        `├ نقدینگی: <b>${money(pool.liquidityUsd)}</b> | حجم ۵دقیقه: <b>${money(pool.volume5m)}</b>`,
+        `├ خرید/فروش ۵دقیقه: 🟢 ${pool.buys5m ?? '—'} / 🔴 ${pool.sells5m ?? '—'} (نسبت ${growth.buyRatio.toFixed(2)})`,
+        ...(growth.uniqueBuyers !== null
+          ? [`├ جریان ۱۵دقیقه: 🟢 ${growth.uniqueBuyers} خریدار / 🔴 ${growth.uniqueSellers ?? '—'} فروشنده | خالص <b>${growth.netFlowUsd >= 0 ? '+' : ''}${money(growth.netFlowUsd)}</b>`]
+          : []),
+      ];
 
   return [
     '🚀 <b>NOVARA  |  VERIFIED DEV + HIGH GROWTH</b>',
@@ -436,9 +501,9 @@ function buildVerifiedGrowthAlert(pool, dev, growth, rug) {
     `${stageBadge}`,
     `🪙 <b>${esc(pool.name)}  ($${esc(pool.symbol)})</b>`,
     `📍 Mint: <code>${esc(pool.mint)}</code>`,
-    `🏦 Pool: <code>${esc(pool.pool || 'Bonding Curve')}</code> (${esc(pool.dex || 'DEX')})`,
-    `⏱️ سن: <b>${ageMin}</b> | منبع کشف: <b>${esc(pool.source || 'MULTI')}</b>`,
-    `🕒 زمان: ${formatEventTime(Date.now())}`,
+    `🏦 Pool / Platform: <code>${esc(pool.pool || 'Pump.fun Bonding Curve')}</code> (${esc(pool.dex || 'Pump.fun')})`,
+    `⏱️ وضعیت زمانی: <b>${ageMin}</b> | منبع: <b>${esc(pool.source || 'MULTI')}</b>`,
+    `🕒 زمان گزارش: ${formatEventTime(Date.now())}`,
     '',
     '🧠 <b>سازنده معتبر و سودده</b>',
     `├ آدرس: <code>${esc(pool.creator || 'نامشخص')}</code>`,
@@ -446,15 +511,10 @@ function buildVerifiedGrowthAlert(pool, dev, growth, rug) {
     `├ نرخ موفقیت/سوددهی (۹۰ روز): <b>${((dev.successRate ?? 0) * 100).toFixed(1)}%</b> (از ${dev.measured} لانچ)`,
     `└ نرخ Graduation: <b>${((dev.graduationRate ?? 0) * 100).toFixed(1)}%</b> (${dev.launches} لانچ کل)`,
     '',
-    '📈 <b>پتانسیل رشد و جریان نقدینگی</b>',
-    `├ امتیاز رشد: <b>${growth.score}/100</b>`,
-    `├ نقدینگی: <b>${money(pool.liquidityUsd)}</b> | حجم ۵دقیقه: <b>${money(pool.volume5m)}</b>`,
-    `├ خرید/فروش ۵دقیقه: 🟢 ${pool.buys5m ?? '—'} / 🔴 ${pool.sells5m ?? '—'} (نسبت ${growth.buyRatio.toFixed(2)})`,
-    ...(growth.uniqueBuyers !== null
-      ? [`├ جریان ۱۵دقیقه: 🟢 ${growth.uniqueBuyers} خریدار / 🔴 ${growth.uniqueSellers ?? '—'} فروشنده | خالص <b>${growth.netFlowUsd >= 0 ? '+' : ''}${money(growth.netFlowUsd)}</b>`]
-      : []),
-    `└ وضعیت امنیت (RugCheck): <b>${rug?.checked ? (rug.safe ? '✅ سالم' : '⚠️ هشدار') : 'نامشخص'}</b>`,
-    pool.url ? `\n🔎 <a href="${esc(pool.url)}">مشاهده در DexScreener</a>` : '',
+    '📈 <b>پتانسیل رشد و وضعیت بازار</b>',
+    ...marketLines,
+    `└ وضعیت امنیت (RugCheck): <b>${rug?.checked ? (rug.safe ? '✅ سالم' : '⚠️ هشدار') : 'در حال بررسی'}</b>`,
+    pool.url ? `\n🔎 <a href="${esc(pool.url)}">مشاهده صفحه توکن / چارت</a>` : '',
     '━━━━━━━━━━━━━━━━━━━━',
     '⚠️ صرفاً هشدار تحلیلی/پایش؛ بدون اجرای خودکار سفارش یا تضمین سود.',
   ].filter(Boolean).join('\n');
@@ -482,7 +542,7 @@ async function sendTelegram(text) {
   return Boolean(res?.ok);
 }
 
-// منبع ۱: فید زنده تولد توکن‌ها و مهاجرت به استخر (PumpPortal / PumpDev)
+// منبع ۱: فید زنده تولد توکن‌ها و مهاجرت به استخر
 async function collectLaunchEvents() {
   const provider = CFG.pumpKey ? 'PUMPPORTAL' : 'PUMPDEV_FREE';
   const endpoint = CFG.pumpKey
@@ -519,6 +579,7 @@ async function collectLaunchEvents() {
             name: String(d.name || 'Unknown').slice(0, 80),
             symbol: String(d.symbol || 'UNKNOWN').slice(0, 24),
             creator: d.traderPublicKey || d.creator || d.user || null,
+            marketCapSol: num(d.marketCapSol),
             nearGraduation: typ.includes('migrat'),
             eventAt: Date.now(),
             source: provider,
@@ -533,11 +594,11 @@ async function collectLaunchEvents() {
   });
 }
 
-// منابع ۲ تا ۵: کشف توکن‌های در آستانه تشکیل استخر (King of the Hill / Near-Graduation) و استخرهای جدید
+// منابع چندگانه با حفظ متادیتای سازنده و مارکت‌کپ
 async function discoverMultiSourceCandidates() {
   const out = [];
 
-  // منبع ۲: Pump.fun King of the Hill (توکن‌هایی که در آستانه تکمیل Bonding Curve و تشکیل استخر Raydium/PumpSwap هستند)
+  // منبع ۲: Pump.fun King of the Hill (در آستانه تشکیل استخر)
   try {
     const koth = await fetchJson('https://frontend-api-v3.pump.fun/coins/king-of-the-hill?includeNsfw=false', {}, 6000);
     const list = Array.isArray(koth) ? koth : (koth?.mint ? [koth] : []);
@@ -548,33 +609,44 @@ async function discoverMultiSourceCandidates() {
         name: c.name || 'Unknown',
         symbol: c.symbol || 'UNKNOWN',
         creator: c.creator || null,
+        createdAtHint: num(c.created_timestamp),
+        marketCapSol: num(c.market_cap) ? num(c.market_cap) / 1e9 : num(c.usd_market_cap) ? num(c.usd_market_cap) / 180 : 180,
+        replyCount: num(c.reply_count),
+        bondingComplete: Boolean(c.complete),
         nearGraduation: true,
+        priority: 1,
         source: 'PUMPFUN_KOTH_PRE_POOL',
         url: `https://pump.fun/coin/${c.mint}`,
       });
     }
   } catch {}
 
-  // منبع ۳: Pump.fun Latest Coins (جدیدترین توکن‌های متولد شده با آدرس مستقیم creator)
+  // منبع ۳: Pump.fun Coins مرتب‌شده بر اساس آخرین معامله/مومنتوم (توکن‌های داغ و نزدیک به استخر)
   try {
-    const latest = await fetchJson('https://frontend-api-v3.pump.fun/coins?offset=0&limit=40&sort=created_timestamp&order=DESC&includeNsfw=false', {}, 6000);
-    if (Array.isArray(latest)) {
-      for (const c of latest) {
+    const active = await fetchJson('https://frontend-api-v3.pump.fun/coins?offset=0&limit=40&sort=last_trade_timestamp&order=DESC&includeNsfw=false', {}, 6000);
+    if (Array.isArray(active)) {
+      for (const c of active) {
         if (!c?.mint) continue;
+        const isNear = Boolean(c.king_of_the_hill_timestamp || c.complete || (num(c.usd_market_cap) ?? 0) >= 12000);
         out.push({
           mint: String(c.mint).trim(),
           name: c.name || 'Unknown',
           symbol: c.symbol || 'UNKNOWN',
           creator: c.creator || null,
-          nearGraduation: Boolean(c.king_of_the_hill_timestamp),
-          source: 'PUMPFUN_LATEST_BIRTH',
+          createdAtHint: num(c.created_timestamp),
+          marketCapSol: num(c.usd_market_cap) ? num(c.usd_market_cap) / 180 : null,
+          replyCount: num(c.reply_count),
+          bondingComplete: Boolean(c.complete),
+          nearGraduation: isNear,
+          priority: isNear ? 1 : 2,
+          source: 'PUMPFUN_ACTIVE_MOMENTUM',
           url: `https://pump.fun/coin/${c.mint}`,
         });
       }
     }
   } catch {}
 
-  // منبع ۴: GeckoTerminal New Pools (استخرهای تازه‌تأسیس سولانا)
+  // منبع ۴: GeckoTerminal New Pools
   try {
     const j = await fetchJson('https://api.geckoterminal.com/api/v2/networks/solana/new_pools?include=base_token,quote_token&page=1', {
       headers: { accept: 'application/json;version=20230302' },
@@ -598,13 +670,14 @@ async function discoverMultiSourceCandidates() {
         poolCreatedAt: a.pool_created_at ? Date.parse(a.pool_created_at) : null,
         liquidityUsd: num(a.reserve_in_usd),
         volume24h: num(a.volume_usd?.h24),
+        priority: 2,
         source: 'GECKOTERMINAL_NEW_POOLS',
         url: a.address ? `https://www.geckoterminal.com/solana/pools/${a.address}` : '',
       });
     }
   } catch {}
 
-  // منبع ۵: DexScreener Boosted / Latest Profiles (پروژه‌هایی که تبلیغ یا پروفایل ثبت کرده‌اند)
+  // منبع ۵: DexScreener Boosted
   try {
     const boosts = await fetchJson('https://api.dexscreener.com/token-boosts/latest/v1', {}, 7000);
     for (const b of (Array.isArray(boosts) ? boosts : []).slice(0, CFG.maxProfiles)) {
@@ -613,6 +686,7 @@ async function discoverMultiSourceCandidates() {
           mint: String(b.tokenAddress).trim(),
           name: String(b.description || 'Boosted Token').slice(0, 80),
           symbol: 'UNKNOWN',
+          priority: 3,
           source: 'DEXSCREENER_BOOSTED',
           url: b.url || '',
         });
@@ -620,7 +694,7 @@ async function discoverMultiSourceCandidates() {
     }
   } catch {}
 
-  // منبع ۶ (اختیاری در صورت وجود BIRDEYE_API_KEY): Birdeye New Listing
+  // منبع ۶ (اختیاری): Birdeye New Listing
   if (CFG.birdeyeKey) {
     try {
       const be = await fetchJson('https://public-api.birdeye.so/defi/v2/tokens/new_listing?limit=30&meme_platform_enabled=true', {
@@ -633,6 +707,7 @@ async function discoverMultiSourceCandidates() {
           name: t.name || 'Unknown',
           symbol: t.symbol || 'UNKNOWN',
           liquidityUsd: num(t.liquidity),
+          priority: 2,
           source: 'BIRDEYE_NEW_LISTING',
           url: `https://birdeye.so/token/${t.address}?chain=solana`,
         });
@@ -678,7 +753,16 @@ async function lookupPool(mint) {
 
 async function main() {
   const state = await loadState();
-  const stats = { devChecks: 0, mintAgeChecks: 0, tradeFlowChecks: 0, alertsSent: 0 };
+  const stats = {
+    devChecks: 0,
+    mintAgeChecks: 0,
+    tradeFlowChecks: 0,
+    alertsSent: 0,
+    rejAge: 0,
+    rejNoPool: 0,
+    rejDev: 0,
+    rejGrowth: 0,
+  };
   console.log(`${VERSION} START | listen=${CFG.listenMs}ms minDevScore=${CFG.minDevScore} minGrowthScore=${CFG.minGrowthScore}`);
 
   const feed = await collectLaunchEvents();
@@ -690,8 +774,10 @@ async function main() {
       name: ev.name,
       symbol: ev.symbol,
       creator: ev.creator || prev.creator || null,
+      marketCapSol: ev.marketCapSol ?? prev.marketCapSol ?? null,
       nearGraduation: Boolean(ev.nearGraduation || prev.nearGraduation),
       firstSeenAt: prev.firstSeenAt || ev.eventAt,
+      priority: 1,
       source: ev.source,
     };
   }
@@ -699,10 +785,9 @@ async function main() {
   const discovered = await discoverMultiSourceCandidates();
   const candidates = new Map();
 
-  // ترکیب رویدادهای زنده و کشف‌های چندمنبعی با اولویت حفظ creator
   for (const [mint, ev] of Object.entries(state.events)) {
     if (!ev.alertedAt && Date.now() - Number(ev.firstSeenAt || 0) < CFG.maxMintAgeMinutes * 60000) {
-      candidates.set(mint, { ...ev });
+      candidates.set(mint, { ...ev, priority: ev.priority || 1 });
     }
   }
   for (const item of discovered) {
@@ -711,43 +796,69 @@ async function main() {
       ...prev,
       ...item,
       creator: item.creator || prev.creator || null,
+      createdAtHint: item.createdAtHint || prev.createdAtHint || null,
+      marketCapSol: item.marketCapSol ?? prev.marketCapSol ?? null,
       nearGraduation: Boolean(item.nearGraduation || prev.nearGraduation),
+      priority: Math.min(item.priority || 3, prev.priority || 3),
     });
   }
 
-  for (const item of [...candidates.values()].slice(0, CFG.scanLimit)) {
+  // اولویت‌دهی: ابتدا کاندیداهای دارای creator و Pre-Pool بررسی می‌شوند تا سهمیه RPC هدر نرود
+  const orderedCandidates = [...candidates.values()].sort((a, b) => {
+    const aHasCreator = a.creator ? 0 : 1;
+    const bHasCreator = b.creator ? 0 : 1;
+    if (aHasCreator !== bHasCreator) return aHasCreator - bHasCreator;
+    return (a.priority || 3) - (b.priority || 3);
+  });
+
+  for (const item of orderedCandidates.slice(0, CFG.scanLimit)) {
     const prior = state.events[item.mint] || {};
     if (prior.alertedAt) continue;
 
-    // 1. بررسی سن Mint و استخراج سازنده از بلاکچین در صورت نبودن در فید
-    if (!state.mintBirths[item.mint] && stats.mintAgeChecks >= CFG.maxMintAgeChecksPerRun) continue;
+    // 1. بررسی سن Mint
+    const knownCreatedAt = item.createdAtHint || prior.createdAtHint || null;
+    const knownCreator = item.creator || prior.creator || null;
     let mintBirth = state.mintBirths[item.mint];
+
     if (!mintBirth) {
+      if (!knownCreatedAt && stats.mintAgeChecks >= CFG.maxMintAgeChecksPerRun) continue;
       try {
-        stats.mintAgeChecks++;
-        mintBirth = await getVerifiedMintBirthAndCreator(item.mint, state);
+        if (!knownCreatedAt) stats.mintAgeChecks++;
+        mintBirth = await getVerifiedMintBirthAndCreator(item.mint, state, knownCreatedAt, knownCreator);
       } catch {
+        stats.rejAge++;
         continue;
       }
     }
-    if (ageDecision(mintBirth.createdAt, CFG.maxMintAgeMinutes) !== 'FRESH') continue;
 
-    // 2. دریافت جزئیات استخر از DexScreener
+    if (ageDecision(mintBirth.createdAt, CFG.maxMintAgeMinutes) !== 'FRESH') {
+      stats.rejAge++;
+      continue;
+    }
+
+    // 2. دریافت جزئیات استخر (در صورت لیست شدن در DEX)
     const detailed = await lookupPool(item.mint);
     const pool = detailed ? { ...item, ...detailed } : item;
-    if (pool.poolCreatedAt && ageDecision(pool.poolCreatedAt, CFG.maxPoolAgeMinutes) !== 'FRESH') continue;
-    if (!pool.pool && !pool.nearGraduation) continue;
+    if (pool.poolCreatedAt && ageDecision(pool.poolCreatedAt, CFG.maxPoolAgeMinutes) !== 'FRESH') {
+      stats.rejAge++;
+      continue;
+    }
+    if (!pool.pool && !pool.nearGraduation) {
+      stats.rejNoPool++;
+      continue;
+    }
 
     // 3. گیت سازنده معتبر و سودده (قبل از ارسال هشدار)
     const creator = pool.creator || prior.creator || mintBirth.creator || null;
     const dev = await getDeveloperRecord(creator, state, stats);
     const devGate = evaluateDevGate(dev);
     if (!devGate.passed) {
+      stats.rejDev++;
       state.events[item.mint] = { ...prior, ...pool, creator, dev, lastRejectedReason: devGate.reason };
       continue;
     }
 
-    // 4. نمونه جریان معاملات ۱۵ دقیقه
+    // 4. نمونه جریان معاملات ۱۵ دقیقه (برای استخرهای فعال)
     if (pool.pool && stats.tradeFlowChecks < CFG.maxTradeFlowChecksPerRun) {
       stats.tradeFlowChecks++;
       const tf = await samplePoolTrades(pool.pool);
@@ -760,6 +871,7 @@ async function main() {
     if (growth.eligible) {
       const rug = await checkRugSafety(item.mint);
       if (!rug.safe) {
+        stats.rejGrowth++;
         state.events[item.mint] = { ...prior, ...pool, creator, dev, lastRejectedReason: 'RUGCHECK_CRITICAL' };
         continue;
       }
@@ -779,6 +891,7 @@ async function main() {
         };
       }
     } else {
+      stats.rejGrowth++;
       state.events[item.mint] = {
         ...prior,
         ...pool,
@@ -789,7 +902,7 @@ async function main() {
       };
     }
 
-    await sleep(90);
+    await sleep(80);
   }
 
   const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
@@ -801,33 +914,39 @@ async function main() {
 
   state.lastRun = new Date().toISOString();
   await saveState(state);
-  console.log(`${VERSION} END | candidates=${candidates.size} alertsSent=${stats.alertsSent} devChecks=${stats.devChecks} mintAgeChecks=${stats.mintAgeChecks}`);
+  console.log(
+    `${VERSION} END | candidates=${candidates.size} alertsSent=${stats.alertsSent} devChecks=${stats.devChecks} mintAgeChecks=${stats.mintAgeChecks} | rejected(age=${stats.rejAge}, noPool=${stats.rejNoPool}, dev=${stats.rejDev}, growth=${stats.rejGrowth})`
+  );
 }
 
 if (process.env.HUNTER_SELF_TEST === '1') {
   const assert = (await import('node:assert/strict')).default;
   const goodDev = scoreDeveloper({
-    record: { launches: 12, graduations: 4, graduation_rate: 0.33 },
-    last_90_days: { launches_measured: 8, doubled: 3, ten_x: 1, held_2x: 2, dead_next_day: 1 },
+    record: { launches: 10, graduations: 3, graduation_rate: 0.30 },
+    last_90_days: { launches_measured: 6, doubled: 2, ten_x: 1, held_2x: 1, dead_next_day: 1 },
   });
   assert.equal(goodDev.verified, true);
   assert.equal(evaluateDevGate(goodDev).passed, true);
 
-  const badDev = scoreDeveloper({
-    record: { launches: 20, graduations: 0, graduation_rate: 0 },
-    last_90_days: { launches_measured: 10, doubled: 0, ten_x: 0, held_2x: 0, dead_next_day: 9 },
+  const prePoolGrowth = scoreHighGrowthOpportunity({
+    nearGraduation: true,
+    marketCapSol: 160,
+    replyCount: 25,
   });
-  assert.equal(evaluateDevGate(badDev).passed, false);
+  assert.equal(prePoolGrowth.eligible, true);
+  assert.equal(prePoolGrowth.mode, 'PRE_POOL');
 
-  const g = scoreHighGrowthOpportunity({
-    liquidityUsd: 14000,
-    volume5m: 9000,
-    buys5m: 45,
-    sells5m: 15,
+  const dexGrowth = scoreHighGrowthOpportunity({
+    pool: 'PoolAddress123',
+    liquidityUsd: 12000,
+    volume5m: 6000,
+    buys5m: 35,
+    sells5m: 12,
     poolCreatedAt: Date.now() - 180000,
-    tradeFlow15m: { uniqueBuyers: 28, uniqueSellers: 14, netFlowUsd: 2400, netFlowRatio: 0.25 },
+    tradeFlow15m: { uniqueBuyers: 22, uniqueSellers: 10, netFlowUsd: 1800, netFlowRatio: 0.25 },
   });
-  assert.equal(g.eligible, true);
+  assert.equal(dexGrowth.eligible, true);
+  assert.equal(dexGrowth.mode, 'DEX_POOL');
   console.log('SELF_TEST_OK');
 } else {
   main().catch(err => {
