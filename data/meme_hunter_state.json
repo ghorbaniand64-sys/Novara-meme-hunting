@@ -26,14 +26,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969883000,
       "snapshot": {
-        "at": 1795970140045,
-        "volume24h": 93.76,
-        "buys24h": 10,
-        "sells24h": 6
+        "at": 1795972059790,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 25,
-        "at": 1795970140045
+        "score": 2,
+        "at": 1795972059790
       },
       "devReputation": {
         "verified": true,
@@ -77,14 +77,15 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970039000,
       "snapshot": {
-        "at": 1795970131223,
-        "volume24h": 8491.09,
-        "buys24h": 242,
-        "sells24h": 183
+        "at": 1795972059939,
+        "liquidityUsd": 1477.66,
+        "volume5m": 5239.41,
+        "buys5m": 13,
+        "sells5m": 412
       },
       "lastMomentum": {
-        "score": 71,
-        "at": 1795970131223
+        "score": 52,
+        "at": 1795972059939
       },
       "earlyMomentumAlertedAt": 1795970131223,
       "devReputation": {
@@ -100,7 +101,8 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "riskCheckAt": 1795972091557
     },
     "5DgbrZQUMj8rTwPy3QcpDWtYfL8TDsrU9bPVcnwDpump": {
       "mint": "5DgbrZQUMj8rTwPy3QcpDWtYfL8TDsrU9bPVcnwDpump",
@@ -127,14 +129,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969885000,
       "snapshot": {
-        "at": 1795970140190,
-        "volume24h": 91.2,
-        "buys24h": 4,
-        "sells24h": 3
+        "at": 1795972060168,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 14,
-        "at": 1795970140190
+        "score": 2,
+        "at": 1795972060168
       },
       "devReputation": {
         "verified": true,
@@ -176,14 +178,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969888000,
       "snapshot": {
-        "at": 1795970140296,
-        "volume24h": 1654.81,
-        "buys24h": 47,
-        "sells24h": 46
+        "at": 1795972060362,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 36,
-        "at": 1795970140296
+        "score": 2,
+        "at": 1795972060362
       },
       "devReputation": {
         "verified": true,
@@ -225,14 +227,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969888000,
       "snapshot": {
-        "at": 1795970140407,
-        "volume24h": 72.57,
-        "buys24h": 6,
-        "sells24h": 2
+        "at": 1795972060689,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970140407
+        "score": 2,
+        "at": 1795972060689
       },
       "devReputation": {
         "verified": true,
@@ -274,14 +276,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969888000,
       "snapshot": {
-        "at": 1795970140526,
-        "volume24h": 318.68,
-        "buys24h": 25,
-        "sells24h": 27
+        "at": 1795972060964,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 24,
-        "at": 1795970140526
+        "score": 2,
+        "at": 1795972060964
       },
       "devReputation": {
         "verified": true,
@@ -323,14 +325,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969889000,
       "snapshot": {
-        "at": 1795970140641,
-        "volume24h": 1602.41,
-        "buys24h": 39,
-        "sells24h": 36
+        "at": 1795972061159,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 32,
-        "at": 1795970140641
+        "score": 2,
+        "at": 1795972061159
       },
       "devReputation": {
         "verified": true,
@@ -372,14 +374,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969894000,
       "snapshot": {
-        "at": 1795970140757,
-        "volume24h": 31.89,
-        "buys24h": 4,
-        "sells24h": 2
+        "at": 1795972061368,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970140757
+        "score": 2,
+        "at": 1795972061368
       },
       "devReputation": {
         "verified": true,
@@ -421,13 +423,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969895000,
       "snapshot": {
-        "at": 1795970140888,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972061556,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970140888
+        "score": 2,
+        "at": 1795972061556
       },
       "devReputation": {
         "verified": true,
@@ -469,13 +472,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969896000,
       "snapshot": {
-        "at": 1795970141000,
-        "buys24h": 2,
-        "sells24h": 2
+        "at": 1795972061758,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 1
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970141000
+        "score": 2,
+        "at": 1795972061758
       },
       "devReputation": {
         "verified": true,
@@ -517,13 +521,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969896000,
       "snapshot": {
-        "at": 1795970141156,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972062117,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970141156
+        "score": 2,
+        "at": 1795972062117
       },
       "devReputation": {
         "verified": true,
@@ -567,21 +572,25 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969974000,
       "snapshot": {
-        "at": 1795970141271,
-        "volume24h": 37905.68,
-        "buys24h": 1084,
-        "sells24h": 637
+        "at": 1795972062220,
+        "liquidityUsd": 1549.14,
+        "volume5m": 0.22,
+        "buys5m": 0,
+        "sells5m": 1
       },
       "lastMomentum": {
-        "score": 77,
-        "at": 1795970141271
+        "score": 16,
+        "at": 1795972062220
       },
       "earlyMomentumAlertedAt": 1795970141271,
       "devReputation": {
         "verified": false,
         "score": 0,
-        "reason": "API_UNAVAILABLE"
-      }
+        "launches": 0,
+        "graduationRate": null,
+        "reason": "NO_VERIFIABLE_HISTORY"
+      },
+      "riskCheckAt": 1795972091781
     },
     "Eot5SFFV9xY98kDuNpcCZvQN6ZS2gj2rmvA2CkZsehy9": {
       "mint": "Eot5SFFV9xY98kDuNpcCZvQN6ZS2gj2rmvA2CkZsehy9",
@@ -608,13 +617,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969899000,
       "snapshot": {
-        "at": 1795970141581,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972062412,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970141581
+        "score": 2,
+        "at": 1795972062412
       },
       "devReputation": {
         "verified": true,
@@ -656,13 +666,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969900000,
       "snapshot": {
-        "at": 1795970141690,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972062599,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970141690
+        "score": 2,
+        "at": 1795972062599
       },
       "devReputation": {
         "verified": true,
@@ -704,19 +715,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969901000,
       "snapshot": {
-        "at": 1795970141800,
-        "volume24h": 2086.74,
-        "buys24h": 167,
-        "sells24h": 138
+        "at": 1795972062835,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 43,
-        "at": 1795970141800
+        "score": 2,
+        "at": 1795972062835
       },
       "devReputation": {
-        "verified": false,
+        "verified": true,
         "score": 0,
-        "reason": "API_UNAVAILABLE"
+        "launches": 1747,
+        "graduations": 42,
+        "graduationRate": 0.024,
+        "measured": 642,
+        "doubled": 9,
+        "tenX": 1,
+        "held": 2,
+        "dead": 555,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "Dk6Jwy7iL2MtYGPgRZQYkL3qxggCcQ3LZWZeDrhtmxqy": {
@@ -744,13 +764,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969902000,
       "snapshot": {
-        "at": 1795970141912,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972063034,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970141912
+        "score": 2,
+        "at": 1795972063034
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 72,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "7P8D3gJLoccbey9qfZy51S4MKNDZZi97eU1QYFuZpump": {
@@ -778,14 +813,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969903000,
       "snapshot": {
-        "at": 1795970142024,
-        "volume24h": 278.07,
-        "buys24h": 67,
-        "sells24h": 61
+        "at": 1795972063285,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 33,
-        "at": 1795970142024
+        "score": 2,
+        "at": 1795972063285
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 5,
+        "launches": 60,
+        "graduations": 1,
+        "graduationRate": 0.0167,
+        "measured": 4,
+        "doubled": 2,
+        "tenX": 0,
+        "held": 0,
+        "dead": 2,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "7SEHVVCA2Xfq4zeXQ6DFjoUbgaADLT8fS8wHNukTpump": {
@@ -813,14 +862,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969908000,
       "snapshot": {
-        "at": 1795970142168,
-        "volume24h": 15.64,
-        "buys24h": 2,
-        "sells24h": 1
+        "at": 1795972063547,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970142168
+        "score": 2,
+        "at": 1795972063547
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 2,
+        "launches": 12,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 3,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "HnS3Eowg2hov93EPaNmtNVMiqYchRcaJHko8eiStgY4J": {
@@ -848,13 +911,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969909000,
       "snapshot": {
-        "at": 1795970142291,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972063720,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970142291
+        "score": 2,
+        "at": 1795972063720
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 72,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "EwpCp4bzQWhXxc8jDc6C6C2Godk1KE8qbZJmwGf2pump": {
@@ -882,14 +960,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969910000,
       "snapshot": {
-        "at": 1795970142396,
-        "volume24h": 57.78,
-        "buys24h": 17,
-        "sells24h": 17
+        "at": 1795972063998,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 17,
-        "at": 1795970142396
+        "score": 2,
+        "at": 1795972063998
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 399,
+        "graduations": 7,
+        "graduationRate": 0.0175,
+        "measured": 82,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 68,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "r1AtoVgPsqUQTnWUrUoTAMntj72SQFPZRBHcnJGpump": {
@@ -917,14 +1009,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969912000,
       "snapshot": {
-        "at": 1795970142505,
-        "volume24h": 586.32,
-        "buys24h": 107,
-        "sells24h": 105
+        "at": 1795972064111,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 33,
-        "at": 1795970142505
+        "score": 2,
+        "at": 1795972064111
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 1546,
+        "graduations": 22,
+        "graduationRate": 0.0142,
+        "measured": 557,
+        "doubled": 3,
+        "tenX": 0,
+        "held": 0,
+        "dead": 490,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "9tt7PSKkWPQEaRxZrjKy6uSAzdwf7bQTwhouvMGjpump": {
@@ -952,14 +1058,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969913000,
       "snapshot": {
-        "at": 1795970142642,
-        "volume24h": 286.85,
-        "buys24h": 14,
-        "sells24h": 20
+        "at": 1795972064334,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970142642
+        "score": 2,
+        "at": 1795972064334
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 646,
+        "graduations": 1,
+        "graduationRate": 0.0015,
+        "measured": 253,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 231,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "AJmoar9HkreuqciYMZjW9PrQWNeUJ815XJUnXXxDpump": {
@@ -987,14 +1107,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969915000,
       "snapshot": {
-        "at": 1795970142783,
-        "volume24h": 57.1,
-        "buys24h": 12,
-        "sells24h": 3
+        "at": 1795972064534,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 28,
-        "at": 1795970142783
+        "score": 2,
+        "at": 1795972064534
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 151,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "Ba8HVoRzUjuq2bEifg9AKjngtvd6Levdh3ftULabpump": {
@@ -1022,14 +1156,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969916000,
       "snapshot": {
-        "at": 1795970142895,
-        "volume24h": 849.17,
-        "buys24h": 27,
-        "sells24h": 16
+        "at": 1795972064647,
+        "volume5m": 118.46,
+        "buys5m": 0,
+        "sells5m": 4
       },
       "lastMomentum": {
-        "score": 39,
-        "at": 1795970142895
+        "score": 2,
+        "at": 1795972064647
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 1,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "DwPwCn9FE7XXxYXw3j5cnTYw3zuYWAfxVBtPmWmfpump": {
@@ -1057,14 +1205,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969918000,
       "snapshot": {
-        "at": 1795970143009,
-        "volume24h": 473.64,
-        "buys24h": 4,
-        "sells24h": 4
+        "at": 1795972064834,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 8,
-        "at": 1795970143009
+        "score": 2,
+        "at": 1795972064834
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 3,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "9BJ47L58WVtvDcREkq6pMVZ6fXqs3y6pMoMheiQrpump": {
@@ -1092,14 +1254,19 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969920000,
       "snapshot": {
-        "at": 1795970143126,
-        "volume24h": 1790.99,
-        "buys24h": 181,
-        "sells24h": 141
+        "at": 1795972064947,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 40,
-        "at": 1795970143126
+        "score": 2,
+        "at": 1795972064947
+      },
+      "devReputation": {
+        "verified": false,
+        "score": 0,
+        "reason": "API_UNAVAILABLE"
       }
     },
     "364F3TU6DSndrhLtTLbnQbFiXtfU5pee4YuhvsiHpump": {
@@ -1127,14 +1294,19 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969921000,
       "snapshot": {
-        "at": 1795970143244,
-        "volume24h": 158.31,
-        "buys24h": 1,
-        "sells24h": 1
+        "at": 1795972065145,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970143244
+        "score": 2,
+        "at": 1795972065145
+      },
+      "devReputation": {
+        "verified": false,
+        "score": 0,
+        "reason": "API_UNAVAILABLE"
       }
     },
     "5Kk2rZKppYyocxBaFfg4x95eLTwP1i3marCS8W88g3jj": {
@@ -1162,13 +1334,28 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969927000,
       "snapshot": {
-        "at": 1795970143361,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972065335,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970143361
+        "score": 2,
+        "at": 1795972065335
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 72,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
     },
     "93gPCntzBSCXYZtoUP9FajrRteBg3itX3BRXGq5hXWqQ": {
@@ -1196,13 +1383,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969928000,
       "snapshot": {
-        "at": 1795970143474,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972065535,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970143474
+        "score": 2,
+        "at": 1795972065535
       }
     },
     "HuEjSrZiPhSSPq7xji6qqyCc7QFbXyWszLUAryTHEnEv": {
@@ -1230,13 +1418,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969928000,
       "snapshot": {
-        "at": 1795970143587,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972065742,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970143587
+        "score": 2,
+        "at": 1795972065742
       }
     },
     "DKDZYyjd2vibXnE2JuQjCKGPnoFJBZHUo8FEy9hhYo4s": {
@@ -1264,14 +1453,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969932000,
       "snapshot": {
-        "at": 1795970143706,
-        "volume24h": 3.6,
-        "buys24h": 1,
-        "sells24h": 0
+        "at": 1795972065946,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970143706
+        "score": 2,
+        "at": 1795972065946
       }
     },
     "7nLEykwV5migKDJYR7yQhHtvoZ2as7VojN8g4NMbwEX9": {
@@ -1299,13 +1488,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969934000,
       "snapshot": {
-        "at": 1795970143823,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972066238,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970143823
+        "score": 2,
+        "at": 1795972066238
       }
     },
     "EWMuf287WPw7d846Vfivos1YYYSk9gCMzDAAVdhpump": {
@@ -1333,14 +1523,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969934000,
       "snapshot": {
-        "at": 1795970143935,
-        "volume24h": 549.12,
-        "buys24h": 32,
-        "sells24h": 31
+        "at": 1795972066403,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 29,
-        "at": 1795970143935
+        "score": 2,
+        "at": 1795972066403
       }
     },
     "Gz4NGGBuT47Umrsa8aVJyD7GhB8u1dN7E3sVUWdKXiDB": {
@@ -1368,13 +1558,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969935000,
       "snapshot": {
-        "at": 1795970144053,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972066612,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970144053
+        "score": 2,
+        "at": 1795972066612
       }
     },
     "3R2AJZfYampXEj6Ytw2RamEMfGnPc1oJxmakhfWrpump": {
@@ -1402,14 +1593,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969937000,
       "snapshot": {
-        "at": 1795970144327,
-        "volume24h": 21.43,
-        "buys24h": 1,
-        "sells24h": 1
+        "at": 1795972066809,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970144327
+        "score": 2,
+        "at": 1795972066809
       }
     },
     "EMNwK8wWudr5c3vNHGFRCD6Qfq5di1PRsroeq4xSpump": {
@@ -1437,14 +1628,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969937000,
       "snapshot": {
-        "at": 1795970144455,
-        "volume24h": 28.29,
-        "buys24h": 3,
-        "sells24h": 0
+        "at": 1795972067008,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970144455
+        "score": 2,
+        "at": 1795972067008
       }
     },
     "Dd3fvVrT2xSv5eop6LYkviHrKJLpVVNEsByzSKSCHgfi": {
@@ -1472,13 +1663,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969938000,
       "snapshot": {
-        "at": 1795970144571,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972067224,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970144571
+        "score": 2,
+        "at": 1795972067224
       }
     },
     "4kUVQw4YdotyhhbimedPQZbQbBsSwMT9r3meECsMpump": {
@@ -1506,14 +1698,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969938000,
       "snapshot": {
-        "at": 1795970144685,
-        "volume24h": 1765,
-        "buys24h": 38,
-        "sells24h": 36
+        "at": 1795972067342,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 32,
-        "at": 1795970144685
+        "score": 2,
+        "at": 1795972067342
       }
     },
     "hwcW8YFaCbaCbFrgdc7CHZcmYmKnLEF8BpSiJacmmT7": {
@@ -1541,14 +1733,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969943000,
       "snapshot": {
-        "at": 1795970144870,
-        "volume24h": 2175.99,
-        "buys24h": 12,
-        "sells24h": 16
+        "at": 1795972067536,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 26,
-        "at": 1795970144870
+        "score": 2,
+        "at": 1795972067536
       }
     },
     "5bDti3oZejUuS42WQthQKngBfAaGbvfJp1khtUXDpump": {
@@ -1576,14 +1768,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969943000,
       "snapshot": {
-        "at": 1795970145074,
-        "volume24h": 170.73,
-        "buys24h": 52,
-        "sells24h": 47
+        "at": 1795972067727,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 30,
-        "at": 1795970145074
+        "score": 2,
+        "at": 1795972067727
       }
     },
     "VTDm9CUNeLBFtgVkdBgRAFC2RG4rQaRj9U1oMhKpump": {
@@ -1611,14 +1803,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969944000,
       "snapshot": {
-        "at": 1795970145185,
-        "volume24h": 16.19,
-        "buys24h": 2,
-        "sells24h": 1
+        "at": 1795972068016,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970145185
+        "score": 2,
+        "at": 1795972068016
       }
     },
     "6VrDd3gNn4Y8m4MLrUYry57PjrT123KxGAkkzuSrpump": {
@@ -1646,14 +1838,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969945000,
       "snapshot": {
-        "at": 1795970145291,
-        "volume24h": 4456.49,
-        "buys24h": 34,
-        "sells24h": 41
+        "at": 1795972068118,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 30,
-        "at": 1795970145291
+        "score": 2,
+        "at": 1795972068118
       }
     },
     "1Z6vjTfwREKudEk38hftFh6SiBK83d718qqGXzFpump": {
@@ -1681,14 +1873,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969947000,
       "snapshot": {
-        "at": 1795970145408,
-        "volume24h": 142.49,
-        "buys24h": 1,
-        "sells24h": 1
+        "at": 1795972068300,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970145408
+        "score": 2,
+        "at": 1795972068300
       }
     },
     "9LeJfDW6Bk3PjJTMSkk137pLyCUZ8fVgjkuFTYu6pump": {
@@ -1716,14 +1908,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969948000,
       "snapshot": {
-        "at": 1795970145563,
-        "volume24h": 37.74,
-        "buys24h": 13,
-        "sells24h": 10
+        "at": 1795972068531,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 26,
-        "at": 1795970145563
+        "score": 2,
+        "at": 1795972068531
       }
     },
     "J3fYZ2VspJ7GVT1oeayyVjmuLubtBwQhbNrD7UcMpump": {
@@ -1751,14 +1943,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969950000,
       "snapshot": {
-        "at": 1795970145692,
-        "volume24h": 240.05,
-        "buys24h": 6,
-        "sells24h": 2
+        "at": 1795972068726,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970145692
+        "score": 2,
+        "at": 1795972068726
       }
     },
     "7Wxftpo3apHCkN56DxhTt29HNfbxR9hp3QQsTXecGBEn": {
@@ -1786,13 +1978,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969953000,
       "snapshot": {
-        "at": 1795970145804,
-        "buys24h": 12,
-        "sells24h": 13
+        "at": 1795972068909,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 17,
-        "at": 1795970145804
+        "score": 2,
+        "at": 1795972068909
       }
     },
     "2XHSdHGiRNAVk3LforqsRAKcvZCcRTJDsijzNAJfpump": {
@@ -1820,14 +2013,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969956000,
       "snapshot": {
-        "at": 1795970145925,
-        "volume24h": 6.44,
-        "buys24h": 2,
-        "sells24h": 0
+        "at": 1795972069136,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970145925
+        "score": 2,
+        "at": 1795972069136
       }
     },
     "7mF9Zj3BLUPGBSzXwXUR6fSxyJAGyZE7pAvT4wedBFnx": {
@@ -1855,13 +2048,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969958000,
       "snapshot": {
-        "at": 1795970146041,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972069360,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970146041
+        "score": 2,
+        "at": 1795972069360
       }
     },
     "3giHQAEGHbxirMBLkEqDC9Vrp6P1ehWJwnbcYY1wpump": {
@@ -1889,14 +2083,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969962000,
       "snapshot": {
-        "at": 1795970146158,
-        "volume24h": 176.59,
-        "buys24h": 20,
-        "sells24h": 13
+        "at": 1795972069564,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 29,
-        "at": 1795970146158
+        "score": 2,
+        "at": 1795972069564
       }
     },
     "CHqHC7YLKfHygkXJ6zSzRyw33BAmFVaeDETPjkbkt6ay": {
@@ -1924,14 +2118,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969965000,
       "snapshot": {
-        "at": 1795970146280,
-        "volume24h": 0.07,
-        "buys24h": 1,
-        "sells24h": 0
+        "at": 1795972069797,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970146280
+        "score": 2,
+        "at": 1795972069797
       }
     },
     "3nighpb56h93MXBeaVZ1m1ejok8j55fZ7NZhzNCTeg2J": {
@@ -1959,14 +2153,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969965000,
       "snapshot": {
-        "at": 1795970146395,
-        "volume24h": 0.07,
-        "buys24h": 1,
-        "sells24h": 0
+        "at": 1795972069970,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970146395
+        "score": 2,
+        "at": 1795972069970
       }
     },
     "F5xp9NV8hLLnGui9fN1wdoen9XTt1SeZjUcjG31pn2bF": {
@@ -1994,14 +2188,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969966000,
       "snapshot": {
-        "at": 1795970146502,
-        "volume24h": 0.07,
-        "buys24h": 1,
-        "sells24h": 0
+        "at": 1795972070169,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970146502
+        "score": 2,
+        "at": 1795972070169
       }
     },
     "7E2VKxXo4x3YufbBEY7FxsT4JuzW4RQeAmaD9ba4ehV3": {
@@ -2029,14 +2223,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969968000,
       "snapshot": {
-        "at": 1795970146624,
-        "volume24h": 70.52,
-        "buys24h": 0,
-        "sells24h": 1
+        "at": 1795972070444,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970146624
+        "score": 2,
+        "at": 1795972070444
       }
     },
     "CHbz7iJ7WQ7baQZ98vcUYEucoTZBLJqUuE4zZG7Wpump": {
@@ -2064,14 +2258,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969969000,
       "snapshot": {
-        "at": 1795970146731,
-        "volume24h": 94.46,
-        "buys24h": 17,
-        "sells24h": 20
+        "at": 1795972070622,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 17,
-        "at": 1795970146731
+        "score": 2,
+        "at": 1795972070622
       }
     },
     "AdmSwdmUKxZXVsJs7nUCFDvTmbh7yoDLcRhGWf65pump": {
@@ -2099,14 +2293,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969971000,
       "snapshot": {
-        "at": 1795970146851,
-        "volume24h": 53.48,
-        "buys24h": 17,
-        "sells24h": 10
+        "at": 1795972070868,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 29,
-        "at": 1795970146851
+        "score": 2,
+        "at": 1795972070868
       }
     },
     "58SYgzSAvCyxHK56TauBToKFB3r2Pnur2XRFwBDopump": {
@@ -2134,14 +2328,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969973000,
       "snapshot": {
-        "at": 1795970146961,
-        "volume24h": 3.4,
-        "buys24h": 1,
-        "sells24h": 1
+        "at": 1795972071077,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970146961
+        "score": 2,
+        "at": 1795972071077
       }
     },
     "72AoPFroNF6NaYJHLAbjKeoqS4kaVyEC72E8VD4Tpump": {
@@ -2169,14 +2363,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969976000,
       "snapshot": {
-        "at": 1795970147077,
-        "volume24h": 251.88,
-        "buys24h": 7,
-        "sells24h": 2
+        "at": 1795972071273,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 23,
-        "at": 1795970147077
+        "score": 2,
+        "at": 1795972071273
       }
     },
     "EUr2BSHracwF5VUMwGXMNP9FrgaUMMWExEqLUYPWpump": {
@@ -2204,14 +2398,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969978000,
       "snapshot": {
-        "at": 1795970147189,
-        "volume24h": 343,
-        "buys24h": 32,
-        "sells24h": 21
+        "at": 1795972071374,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 36,
-        "at": 1795970147189
+        "score": 2,
+        "at": 1795972071374
       }
     },
     "BYgydKtwfJNeEUCm5mv2aUippHsyRBgTTkgzUmjdpump": {
@@ -2239,14 +2433,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969978000,
       "snapshot": {
-        "at": 1795970147343,
-        "volume24h": 68.23,
-        "buys24h": 39,
-        "sells24h": 40
+        "at": 1795972071806,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 21,
-        "at": 1795970147343
+        "score": 2,
+        "at": 1795972071806
       }
     },
     "HV9JGj1UYnBEjjXJLRbG2uTrvZSYhr4p6eJEN5sdpump": {
@@ -2274,14 +2468,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969978000,
       "snapshot": {
-        "at": 1795970147694,
-        "volume24h": 16.04,
-        "buys24h": 3,
-        "sells24h": 6
+        "at": 1795972071999,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970147694
+        "score": 2,
+        "at": 1795972071999
       }
     },
     "5V21KLSxZb7DPhPkob4eTea4S1DdeYzAXXbUuMiSpump": {
@@ -2309,14 +2503,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969978000,
       "snapshot": {
-        "at": 1795970147802,
-        "volume24h": 276.3,
-        "buys24h": 23,
-        "sells24h": 16
+        "at": 1795972072116,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 29,
-        "at": 1795970147802
+        "score": 2,
+        "at": 1795972072116
       }
     },
     "7jR4zLXaCoPsMuzzmX7K4s1r2NMneBHpZYsXMNkmpump": {
@@ -2344,14 +2538,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970147970,
-        "volume24h": 103.07,
-        "buys24h": 13,
-        "sells24h": 7
+        "at": 1795972072321,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 29,
-        "at": 1795970147970
+        "score": 2,
+        "at": 1795972072321
       }
     },
     "5WuNCnpeqwDuSVkDSF4nNfQqfsta43ogyKPVXXXfpump": {
@@ -2379,13 +2573,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970148112,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972072535,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970148112
+        "score": 2,
+        "at": 1795972072535
       }
     },
     "GSuf17uiHVyqQyUXaKx3ntgLgM3YFe1GXyqe73QSpump": {
@@ -2413,13 +2608,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970148224,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972072735,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970148224
+        "score": 2,
+        "at": 1795972072735
       }
     },
     "GPJvtiLBZuea2XbpnUbMM2Hh9Nu63yWyZfYF8nSgpump": {
@@ -2447,13 +2643,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970148363,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972073195,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970148363
+        "score": 2,
+        "at": 1795972073195
       }
     },
     "n7QG6hibEzuWsg75pkUb8yfnLEdJmEV5yRGUMTjpump": {
@@ -2481,13 +2678,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970148566,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972073435,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970148566
+        "score": 2,
+        "at": 1795972073435
       }
     },
     "5ErCut7JpMxZvJMkSh1NbM5CHABK1MvfoNo3TFsDpump": {
@@ -2515,13 +2713,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970148724,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972073634,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970148724
+        "score": 2,
+        "at": 1795972073634
       }
     },
     "EK3Gdx3Ea4cSRvm4qkqyPvTKFBZiMFksccK8hfJppump": {
@@ -2549,13 +2748,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969984000,
       "snapshot": {
-        "at": 1795970148983,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972073864,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970148983
+        "score": 2,
+        "at": 1795972073864
       }
     },
     "6jK3B6kbB9ayoUSeXfKTrioNp3YwgasmnUTbgnq3pump": {
@@ -2583,13 +2783,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969985000,
       "snapshot": {
-        "at": 1795970149104,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972074032,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970149104
+        "score": 2,
+        "at": 1795972074032
       }
     },
     "AqqYvsCT28JUPbZotx9gXBudkVtPyt1krvMWFkMvpump": {
@@ -2617,13 +2818,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969985000,
       "snapshot": {
-        "at": 1795970149213,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972074232,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970149213
+        "score": 2,
+        "at": 1795972074232
       }
     },
     "4iDFLaE4ZKcCHP7JdWxS8RJF9fHjCUV2KGyQ2zE6pump": {
@@ -2651,13 +2853,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969985000,
       "snapshot": {
-        "at": 1795970149330,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972074457,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970149330
+        "score": 2,
+        "at": 1795972074457
       }
     },
     "AVWZ7vTUJQeF4KnP6qgWmeC6cEUFi2syWV4RV7wdpump": {
@@ -2685,14 +2888,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969985000,
       "snapshot": {
-        "at": 1795970149448,
-        "volume24h": 2321.98,
-        "buys24h": 51,
-        "sells24h": 45
+        "at": 1795972074629,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 39,
-        "at": 1795970149448
+        "score": 2,
+        "at": 1795972074629
       }
     },
     "DqJMQzK3RSawoNPSh97u17me4SZd8M9f6pXn8rfipump": {
@@ -2720,13 +2923,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969986000,
       "snapshot": {
-        "at": 1795970149556,
-        "buys24h": 140,
-        "sells24h": 138
+        "at": 1795972074852,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 30,
-        "at": 1795970149556
+        "score": 2,
+        "at": 1795972074852
       }
     },
     "GVzWJkVA9KfgMmJ3LC9F5brDiXjSbyHxZNhbJVdf91Da": {
@@ -2754,13 +2958,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969987000,
       "snapshot": {
-        "at": 1795970149668,
-        "buys24h": 1,
-        "sells24h": 1
+        "at": 1795972075154,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970149668
+        "score": 2,
+        "at": 1795972075154
       }
     },
     "GiPhmHEcVxDE4jaoFrjnR7Jd6ZTJvN7TGtzNawB4pump": {
@@ -2788,14 +2993,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969994000,
       "snapshot": {
-        "at": 1795970149786,
-        "volume24h": 254.87,
-        "buys24h": 64,
-        "sells24h": 62
+        "at": 1795972075440,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 33,
-        "at": 1795970149786
+        "score": 2,
+        "at": 1795972075440
       }
     },
     "GNY99Gz7XhYyH3CqqRwpQKLCqdfLiq3FjCiGsyPFVMHq": {
@@ -2823,14 +3028,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795969999000,
       "snapshot": {
-        "at": 1795970149895,
-        "volume24h": 0.07,
-        "buys24h": 1,
-        "sells24h": 0
+        "at": 1795972075650,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970149895
+        "score": 2,
+        "at": 1795972075650
       }
     },
     "2ubQUGHphqRezw4Qo9WMmD1jx78hmM2eSbtsBUp5Fbao": {
@@ -2858,14 +3063,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970002000,
       "snapshot": {
-        "at": 1795970150011,
-        "volume24h": 9044.05,
-        "buys24h": 89,
-        "sells24h": 72
+        "at": 1795972075752,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 46,
-        "at": 1795970150011
+        "score": 2,
+        "at": 1795972075752
       }
     },
     "AwQM6xi76Jgw7qW3UaGW7QZeZDubrAAaF6m1Z53epump": {
@@ -2893,14 +3098,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970004000,
       "snapshot": {
-        "at": 1795970150118,
-        "volume24h": 7620.58,
-        "buys24h": 72,
-        "sells24h": 102
+        "at": 1795972075867,
+        "volume5m": 64.44,
+        "buys5m": 0,
+        "sells5m": 2
       },
       "lastMomentum": {
-        "score": 37,
-        "at": 1795970150118
+        "score": 2,
+        "at": 1795972075867
       }
     },
     "4y1oki748EsPPfmBP8EfHbncRLPjotGsSxgpDJdhpump": {
@@ -2928,14 +3133,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970004000,
       "snapshot": {
-        "at": 1795970150227,
-        "volume24h": 83.63,
-        "buys24h": 34,
-        "sells24h": 15
+        "at": 1795972076059,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 36,
-        "at": 1795970150227
+        "score": 2,
+        "at": 1795972076059
       }
     },
     "AqegkH5svDeTrbS3QweC6dtUP2DKqYXcGwmocUxFf7E9": {
@@ -2963,14 +3168,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970005000,
       "snapshot": {
-        "at": 1795970150346,
-        "volume24h": 0.28,
-        "buys24h": 2,
-        "sells24h": 0
+        "at": 1795972076234,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970150346
+        "score": 2,
+        "at": 1795972076234
       }
     },
     "B8A5Vxs19jqi9vRz9BW7Q232BdvVw3qbZEzdUsNtmvoD": {
@@ -2998,14 +3203,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970005000,
       "snapshot": {
-        "at": 1795970150463,
-        "volume24h": 0.07,
-        "buys24h": 1,
-        "sells24h": 0
+        "at": 1795972076504,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970150463
+        "score": 2,
+        "at": 1795972076504
       }
     },
     "G91sgTDq6zHeE5VtDSEG3N9JgBHohe6c1xMgHQGpump": {
@@ -3033,16 +3238,17 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970011000,
       "snapshot": {
-        "at": 1795970133683,
-        "volume24h": 414.69,
-        "buys24h": 72,
-        "sells24h": 55
+        "at": 1795972076723,
+        "volume5m": 0.59,
+        "buys5m": 0,
+        "sells5m": 1
       },
       "lastMomentum": {
-        "score": 58,
-        "at": 1795970133683
+        "score": 2,
+        "at": 1795972076723
       },
-      "earlyMomentumAlertedAt": 1795970133683
+      "earlyMomentumAlertedAt": 1795970133683,
+      "riskCheckAt": 1795972092320
     },
     "4z2gb9CknNajYpgBPCfNfkY1tm1sTbpFGgK7KTUSpump": {
       "mint": "4z2gb9CknNajYpgBPCfNfkY1tm1sTbpFGgK7KTUSpump",
@@ -3069,14 +3275,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970016000,
       "snapshot": {
-        "at": 1795970133570,
-        "volume24h": 14.25,
-        "buys24h": 2,
-        "sells24h": 1
+        "at": 1795972076954,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 37,
-        "at": 1795970133570
+        "score": 2,
+        "at": 1795972076954
       }
     },
     "babeN7bCHiUAabK9icEac3i2YJyj5bCit4ttUNWxUbR": {
@@ -3104,14 +3310,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970016000,
       "snapshot": {
-        "at": 1795970133462,
-        "volume24h": 1493.5025194911,
-        "buys24h": 11,
-        "sells24h": 10
+        "at": 1795972077242,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 49,
-        "at": 1795970133462
+        "score": 2,
+        "at": 1795972077242
       }
     },
     "3uqBB9CRF864LASvmm3WNWQFeyDiEDApjbVwVkx3pump": {
@@ -3139,14 +3345,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970018000,
       "snapshot": {
-        "at": 1795970133349,
-        "volume24h": 18.73,
-        "buys24h": 3,
-        "sells24h": 2
+        "at": 1795972077473,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 34,
-        "at": 1795970133349
+        "score": 2,
+        "at": 1795972077473
       }
     },
     "5jNWRGfS1AUHhJrM6QGbE9oZgV65Ga589Z8c7Vpnpump": {
@@ -3176,14 +3382,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970025000,
       "snapshot": {
-        "at": 1795970133229,
-        "volume24h": 8927.1348367424,
-        "buys24h": 127,
-        "sells24h": 76
+        "at": 1795972077617,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 49,
-        "at": 1795970133229
+        "score": 2,
+        "at": 1795972077617
       }
     },
     "F8Eh4mn21ugEuwbVeQF69sJHEXVjjvXkEkrtXGSqpump": {
@@ -3211,14 +3417,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970023000,
       "snapshot": {
-        "at": 1795970133004,
-        "volume24h": 1.42,
-        "buys24h": 1,
-        "sells24h": 1
+        "at": 1795972077834,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 22,
-        "at": 1795970133004
+        "score": 2,
+        "at": 1795972077834
       }
     },
     "28KYMQVPRaSQ2ku6h2gUAJxeodRYvJQRKgEPGXSopump": {
@@ -3246,14 +3452,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970025000,
       "snapshot": {
-        "at": 1795970132262,
-        "volume24h": 140.14,
-        "buys24h": 17,
-        "sells24h": 11
+        "at": 1795972078139,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 46,
-        "at": 1795970132262
+        "score": 2,
+        "at": 1795972078139
       }
     },
     "HwjeiTvieFPVPZu2NzxD7PaX82j4FbmfBij3TfEEpump": {
@@ -3281,14 +3487,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970026000,
       "snapshot": {
-        "at": 1795970132151,
-        "volume24h": 273.72,
-        "buys24h": 19,
-        "sells24h": 21
+        "at": 1795972078346,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 24,
-        "at": 1795970132151
+        "score": 2,
+        "at": 1795972078346
       }
     },
     "6Mg3rH3n3Qc8bmeZWLME3yjVB7AqL4EZykVS3EBmpump": {
@@ -3316,14 +3522,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970029000,
       "snapshot": {
-        "at": 1795970132038,
-        "volume24h": 184.9,
-        "buys24h": 32,
-        "sells24h": 27
+        "at": 1795972078640,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 26,
-        "at": 1795970132038
+        "score": 2,
+        "at": 1795972078640
       }
     },
     "6XAJSQFwVdSWcqWvTxFqV9QzHNjt4AkBYFzN79dxpump": {
@@ -3351,14 +3557,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970036000,
       "snapshot": {
-        "at": 1795970131923,
-        "volume24h": 121.54,
-        "buys24h": 17,
-        "sells24h": 26
+        "at": 1795972078847,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 21,
-        "at": 1795970131923
+        "score": 2,
+        "at": 1795972078847
       }
     },
     "EzoCR1cvdMG73rYCpK5yMjJfv6iDfi3wBGfr1nYfpump": {
@@ -3386,14 +3592,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970040000,
       "snapshot": {
-        "at": 1795970131098,
-        "volume24h": 84.42,
-        "buys24h": 22,
-        "sells24h": 16
+        "at": 1795972079053,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 39,
-        "at": 1795970131098
+        "score": 2,
+        "at": 1795972079053
       }
     },
     "5KZZvga4MZfuvzXsFJRa4x35W2rxHXxZxXZLroj8pump": {
@@ -3421,14 +3627,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970041000,
       "snapshot": {
-        "at": 1795970130987,
-        "volume24h": 587.35,
-        "buys24h": 5,
-        "sells24h": 3
+        "at": 1795972079254,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 37,
-        "at": 1795970130987
+        "score": 2,
+        "at": 1795972079254
       }
     },
     "GqFvfrFLVGU234KmStod5xM7SbNZhyJn6RVX7Hkapump": {
@@ -3456,14 +3662,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970044000,
       "snapshot": {
-        "at": 1795970130873,
-        "volume24h": 1049.97,
-        "buys24h": 35,
-        "sells24h": 30
+        "at": 1795972079460,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 32,
-        "at": 1795970130873
+        "score": 2,
+        "at": 1795972079460
       }
     },
     "75HH1HbHjixRDr4biBT48vYSk88rwCZHcQEcxyHZpump": {
@@ -3491,14 +3697,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970049000,
       "snapshot": {
-        "at": 1795970130766,
-        "volume24h": 97.46,
-        "buys24h": 2,
-        "sells24h": 0
+        "at": 1795972079628,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 37,
-        "at": 1795970130766
+        "score": 2,
+        "at": 1795972079628
       }
     },
     "DxD7hQ2G69pt9MYM7o36dS1qjdrqUA6UwrTwYe3kpump": {
@@ -3526,14 +3732,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970057000,
       "snapshot": {
-        "at": 1795970130644,
-        "volume24h": 562,
-        "buys24h": 31,
-        "sells24h": 24
+        "at": 1795972079827,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 42,
-        "at": 1795970130644
+        "score": 2,
+        "at": 1795972079827
       }
     },
     "B53UucvTMxyppQxnvMCpTugUnTqUEMdWt1mrhv4Ypump": {
@@ -3561,14 +3767,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970063000,
       "snapshot": {
-        "at": 1795970150579,
-        "volume24h": 203.27,
-        "buys24h": 34,
-        "sells24h": 30
+        "at": 1795972080049,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 26,
-        "at": 1795970150579
+        "score": 2,
+        "at": 1795972080049
       }
     },
     "3DhVPq7UVSZD6NRLHkYc5yeXH4kbLmtmUbXLxonjpump": {
@@ -3596,14 +3802,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970065000,
       "snapshot": {
-        "at": 1795970150696,
-        "volume24h": 6967.03,
-        "buys24h": 73,
-        "sells24h": 81
+        "at": 1795972080217,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 37,
-        "at": 1795970150696
+        "score": 2,
+        "at": 1795972080217
       }
     },
     "BLhQsfBcBGxuTuYWF76Pgi42yy5zQyW9znBMa4aqpump": {
@@ -3631,14 +3837,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970065000,
       "snapshot": {
-        "at": 1795970150807,
-        "volume24h": 18.53,
-        "buys24h": 2,
-        "sells24h": 1
+        "at": 1795972080433,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970150807
+        "score": 2,
+        "at": 1795972080433
       }
     },
     "vQGL4HnGteEGLVic78c3JZdjaW2kfykd5ziUVyepump": {
@@ -3666,14 +3872,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970066000,
       "snapshot": {
-        "at": 1795970150920,
-        "volume24h": 514.16,
-        "buys24h": 8,
-        "sells24h": 2
+        "at": 1795972080663,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 31,
-        "at": 1795970150920
+        "score": 2,
+        "at": 1795972080663
       }
     },
     "BYJYUeWSteR5Xjrqk1T9UKQ8FmN9H9RreCDFY37Upump": {
@@ -3701,14 +3907,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970071000,
       "snapshot": {
-        "at": 1795970151032,
-        "volume24h": 17.74,
-        "buys24h": 7,
-        "sells24h": 6
+        "at": 1795972080861,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 18,
-        "at": 1795970151032
+        "score": 2,
+        "at": 1795972080861
       }
     },
     "F4qrrhkw8CaENn3pWvHkTJXCzgnbU5gVWtdKTsJRkWT8": {
@@ -3736,14 +3942,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970071000,
       "snapshot": {
-        "at": 1795970151150,
-        "volume24h": 6638.68,
-        "buys24h": 80,
-        "sells24h": 54
+        "at": 1795972081254,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 46,
-        "at": 1795970151150
+        "score": 2,
+        "at": 1795972081254
       }
     },
     "ETHqa3AAVDB3vn8NQ4pxNNemEMAcdGMHDPZTtckwR89T": {
@@ -3771,14 +3977,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970078000,
       "snapshot": {
-        "at": 1795970151263,
-        "volume24h": 1982.06,
-        "buys24h": 12,
-        "sells24h": 11
+        "at": 1795972081465,
+        "volume5m": 0.74,
+        "buys5m": 0,
+        "sells5m": 1
       },
       "lastMomentum": {
-        "score": 28,
-        "at": 1795970151263
+        "score": 2,
+        "at": 1795972081465
       }
     },
     "FGZX273sAZyK2fnFBS5fGDLBSn4wxiW9cWqEaeV7pump": {
@@ -3806,14 +4012,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970079000,
       "snapshot": {
-        "at": 1795970151377,
-        "volume24h": 165.09,
-        "buys24h": 18,
-        "sells24h": 23
+        "at": 1795972081642,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 21,
-        "at": 1795970151377
+        "score": 2,
+        "at": 1795972081642
       }
     },
     "GkNyJY27UTP6pYG4iM8jhGnmKirDo1CPbRaPEG1Mpump": {
@@ -3841,14 +4047,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970080000,
       "snapshot": {
-        "at": 1795970151496,
-        "volume24h": 18.19,
-        "buys24h": 5,
-        "sells24h": 2
+        "at": 1795972081897,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970151496
+        "score": 2,
+        "at": 1795972081897
       }
     },
     "6TjS81qR8cC9E5x6gj862RFdRgN3Autj2PfLbpzLpump": {
@@ -3876,14 +4082,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970081000,
       "snapshot": {
-        "at": 1795970151606,
-        "volume24h": 45.28,
-        "buys24h": 18,
-        "sells24h": 16
+        "at": 1795972082065,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 22,
-        "at": 1795970151606
+        "score": 2,
+        "at": 1795972082065
       }
     },
     "GBySBpMpC3mR4k8dFZhi138d8XCg5xtg3pGL55tupump": {
@@ -3911,14 +4117,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970082000,
       "snapshot": {
-        "at": 1795970151724,
-        "volume24h": 40.6,
-        "buys24h": 13,
-        "sells24h": 15
+        "at": 1795972082346,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 17,
-        "at": 1795970151724
+        "score": 2,
+        "at": 1795972082346
       }
     },
     "ApnAV1HvrwYQfqmKfckASCX7VJjw83dAq2sGvdsYpump": {
@@ -3946,14 +4152,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970083000,
       "snapshot": {
-        "at": 1795970151836,
-        "volume24h": 10.8,
-        "buys24h": 2,
-        "sells24h": 1
+        "at": 1795972082556,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970151836
+        "score": 2,
+        "at": 1795972082556
       }
     },
     "9VhLoHeJTmyqkezWTxNkwSBB38orUPnMwogCAM4xpump": {
@@ -3981,14 +4187,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970092000,
       "snapshot": {
-        "at": 1795970151947,
-        "volume24h": 1075.56,
-        "buys24h": 26,
-        "sells24h": 5
+        "at": 1795972082792,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 38,
-        "at": 1795970151947
+        "score": 2,
+        "at": 1795972082792
       }
     },
     "CWf7iVq2GoZody11ZRfifczueRPe6G1EuQnbjTKmpump": {
@@ -4016,14 +4222,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970093000,
       "snapshot": {
-        "at": 1795970152061,
-        "volume24h": 815.18,
-        "buys24h": 3,
-        "sells24h": 0
+        "at": 1795972082989,
+        "volume5m": 14.25,
+        "buys5m": 0,
+        "sells5m": 1
       },
       "lastMomentum": {
-        "score": 26,
-        "at": 1795970152061
+        "score": 2,
+        "at": 1795972082989
       }
     },
     "EAGjQeAEmgqByrUuRjx9Tb1b8zFUQQmBH6vyEquipump": {
@@ -4046,6 +4252,19 @@
         "source": "PUMPDEV_FREE",
         "eventAt": 1795970095756,
         "reportedPool": null
+      },
+      "pool": "ErdFCk3BPZGrGEKRukJkNgzPQMsiaAEhwysWtyEQwQag",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795970095000,
+      "snapshot": {
+        "at": 1795972083219,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 2,
+        "at": 1795972083219
       }
     },
     "Ce9ZK1F2T7kKNBwvqdVq9HFDQQFpeu1wP2CKSzzkpump": {
@@ -4073,14 +4292,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970098000,
       "snapshot": {
-        "at": 1795970152207,
-        "volume24h": 100.91,
-        "buys24h": 2,
-        "sells24h": 2
+        "at": 1795972083417,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970152207
+        "score": 2,
+        "at": 1795972083417
       }
     },
     "HERrZQN4GWaRurosECQowDB3wFygBd9T7rrebVAtpump": {
@@ -4108,14 +4327,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970100000,
       "snapshot": {
-        "at": 1795970152312,
-        "volume24h": 7.61,
-        "buys24h": 3,
-        "sells24h": 1
+        "at": 1795972083723,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970152312
+        "score": 2,
+        "at": 1795972083723
       }
     },
     "2frzMGQwR4pbGeZrtDgm8jR7Lp4oTGqg8SD2zWoD5QVR": {
@@ -4138,6 +4357,19 @@
         "source": "PUMPDEV_FREE",
         "eventAt": 1795970101338,
         "reportedPool": null
+      },
+      "pool": "FQFCdAkDphetpL7UFvKZdt83fmNPWiqqbeoGKtrXaWh1",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795970101000,
+      "snapshot": {
+        "at": 1795972083923,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 2,
+        "at": 1795972083923
       }
     },
     "8GSZQNhSxPgTkW5wuvDhJ5gJzq8N5QDTppf9BTavpump": {
@@ -4160,6 +4392,19 @@
         "source": "PUMPDEV_FREE",
         "eventAt": 1795970104704,
         "reportedPool": null
+      },
+      "pool": "5jFHCRiprszr8aBEexzEDyib5qPyPZ5wWpQkWV79z332",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795970104000,
+      "snapshot": {
+        "at": 1795972084130,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 2,
+        "at": 1795972084130
       }
     },
     "Hybq6EY2wzoqYnpWR5Xt6afE1HeJaBdoxW9f1vaqpump": {
@@ -4187,14 +4432,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970106000,
       "snapshot": {
-        "at": 1795970152498,
-        "volume24h": 119.79,
-        "buys24h": 10,
-        "sells24h": 2
+        "at": 1795972084389,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 28,
-        "at": 1795970152498
+        "score": 2,
+        "at": 1795972084389
       }
     },
     "DbDaTjnLdx4CbptT4kqjbqS9RksSn9BDA8Eoviikpump": {
@@ -4217,6 +4462,19 @@
         "source": "PUMPDEV_FREE",
         "eventAt": 1795970106655,
         "reportedPool": null
+      },
+      "pool": "DSG8nDRupALC5phZ2WkCXAU8mz2dDKG7PMVE8Quctpuv",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795970106000,
+      "snapshot": {
+        "at": 1795972084617,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 2,
+        "at": 1795972084617
       }
     },
     "2fmrmkwvLtbQXEf7U3YUwUvu6yazfn9RmySoguvjuHkE": {
@@ -4244,13 +4502,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970107000,
       "snapshot": {
-        "at": 1795970152648,
-        "buys24h": 0,
-        "sells24h": 0
+        "at": 1795972084818,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 5,
-        "at": 1795970152648
+        "score": 2,
+        "at": 1795972084818
       }
     },
     "C2ptDtZxF1D6eYBYaA9vNEvnJG1ywTJ8LcNmrhkApump": {
@@ -4278,14 +4537,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970112000,
       "snapshot": {
-        "at": 1795970152796,
-        "volume24h": 33.38,
-        "buys24h": 4,
-        "sells24h": 3
+        "at": 1795972084998,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 14,
-        "at": 1795970152796
+        "score": 2,
+        "at": 1795972084998
       }
     },
     "8W8VZheV5nxRwKomL1RdgVnEKC8iuNYhTBcAdNiPpump": {
@@ -4313,14 +4572,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970115000,
       "snapshot": {
-        "at": 1795970152911,
-        "volume24h": 13.4,
-        "buys24h": 3,
-        "sells24h": 1
+        "at": 1795972085327,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 20,
-        "at": 1795970152911
+        "score": 2,
+        "at": 1795972085327
       }
     },
     "Eqyb9dsfiMEr7RXSviWvCyq9FbWRTLzUMhKiELXApump": {
@@ -4348,14 +4607,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970116000,
       "snapshot": {
-        "at": 1795970153023,
-        "volume24h": 880.8,
-        "buys24h": 4,
-        "sells24h": 1
+        "at": 1795972085448,
+        "volume5m": 1283.54,
+        "buys5m": 44,
+        "sells5m": 44
       },
       "lastMomentum": {
-        "score": 26,
-        "at": 1795970153023
+        "score": 36,
+        "at": 1795972085448
       }
     },
     "wXmk6JYBo6ADPqjxm8nas5AB6nTYuiK4AiBvs2Anrm6": {
@@ -4383,14 +4642,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970119000,
       "snapshot": {
-        "at": 1795970153137,
-        "volume24h": 8934.43,
-        "buys24h": 83,
-        "sells24h": 33
+        "at": 1795972085795,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 52,
-        "at": 1795970153137
+        "score": 2,
+        "at": 1795972085795
       }
     },
     "Fq7mHQ3brWCRS3qeBWJg8X3c3yWxNUK7gbcfprS3pump": {
@@ -4418,14 +4677,14 @@
       "poolSource": "DEXSCREENER_TOKEN_PAIRS",
       "poolCreatedAt": 1795970119000,
       "snapshot": {
-        "at": 1795970153253,
-        "volume24h": 2086.22,
-        "buys24h": 8,
-        "sells24h": 6
+        "at": 1795972086022,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
       },
       "lastMomentum": {
-        "score": 31,
-        "at": 1795970153253
+        "score": 2,
+        "at": 1795972086022
       }
     },
     "FBr7ZJeG6bgsKDBsps3UymVDf6oetH6TXQ86RDsrpump": {
@@ -4448,6 +4707,19 @@
         "source": "PUMPDEV_FREE",
         "eventAt": 1795970122095,
         "reportedPool": null
+      },
+      "pool": "ABHtyeX4JhHvcchbuYJkYibBiqadGsy2ZHQ3fA5ng9g3",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795970122000,
+      "snapshot": {
+        "at": 1795972086218,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 2,
+        "at": 1795972086218
       }
     },
     "CKkMTpueyeYLc12aYMWP8hN9v6TSpj8mH34ydgdbpump": {
@@ -4470,6 +4742,19 @@
         "source": "PUMPDEV_FREE",
         "eventAt": 1795970125706,
         "reportedPool": null
+      },
+      "pool": "43NkHcU1QAbPZ5PxxnbcxvrZ3tCKLoJTcMGc762Gg28B",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795970125000,
+      "snapshot": {
+        "at": 1795972086390,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 2,
+        "at": 1795972086390
       }
     },
     "AWRMVfMBj5aguYPEQK6CD53AguA7sMoWbwVQpE1YNbJa": {
@@ -4489,7 +4774,8 @@
         "score": 71,
         "at": 1795970132372
       },
-      "earlyMomentumAlertedAt": 1795970132372
+      "earlyMomentumAlertedAt": 1795970132372,
+      "riskCheckAt": 1795972092559
     },
     "5xDPt5TUHVVhRSqF4tbSb2yZ7PchzXg48ijzKfQRFjnm": {
       "mint": "5xDPt5TUHVVhRSqF4tbSb2yZ7PchzXg48ijzKfQRFjnm",
@@ -4585,14 +4871,726 @@
         "at": 1795970138592
       },
       "earlyMomentumAlertedAt": 1795970138592
+    },
+    "B5VxjNrBPHAFSeJMJWVQeN3N8BJW8AW9PhZtUHHbpump": {
+      "mint": "B5VxjNrBPHAFSeJMJWVQeN3N8BJW8AW9PhZtUHHbpump",
+      "name": "Kurocoin",
+      "symbol": "KURO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL",
+      "pool": "4Cn9ikzyGwbgcy7Q169DNwPTLpkqDhv3gy3sVeKVFTSy",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971838000,
+      "snapshot": {
+        "at": 1795972086484,
+        "liquidityUsd": 13198.11,
+        "volume5m": 32205.82,
+        "buys5m": 790,
+        "sells5m": 572
+      },
+      "lastMomentum": {
+        "score": 82,
+        "at": 1795972086484
+      },
+      "earlyMomentumAlertedAt": 1795972086484
+    },
+    "DtnHrw6GNu6vUWtEqqBq4ePvdhEA2wq8hCJ4Lds6urZy": {
+      "mint": "DtnHrw6GNu6vUWtEqqBq4ePvdhEA2wq8hCJ4Lds6urZy",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "552TnGdtHNHMnCY69JJzn3ejYvcokYvw2Ky2CKEzzJvu",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971838000,
+      "snapshot": {
+        "at": 1795972087198,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972087198
+      }
+    },
+    "7dtaqnXE5ciBmL8wyzbn1cmtJgbmzB2ZF4Qgfy5RDt1d": {
+      "mint": "7dtaqnXE5ciBmL8wyzbn1cmtJgbmzB2ZF4Qgfy5RDt1d",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "6NGcPSspggiwvrZeHuhREtPHEEv2rHgjyXKiDhfUUdaH",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971840000,
+      "snapshot": {
+        "at": 1795972087376,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972087376
+      }
+    },
+    "DjYQQBFWyfdXmaMi4tU6g7q9t1FtqGKT2MgWMVL7YM3j": {
+      "mint": "DjYQQBFWyfdXmaMi4tU6g7q9t1FtqGKT2MgWMVL7YM3j",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "Dgk1MJDL8H7xy1v1y6uwk8wZ71qDCAM13GgsC9GLctPs",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971841000,
+      "snapshot": {
+        "at": 1795972087524,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972087524
+      }
+    },
+    "5WUuc2KMcD5vuhLhpk8FsHYmUWjvwNc3K12X28e5B2Yd": {
+      "mint": "5WUuc2KMcD5vuhLhpk8FsHYmUWjvwNc3K12X28e5B2Yd",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "7PUgDxzzPJhyvQXH7GJFaGd822RrZ4w6XhtUezR1r6yf",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971842000,
+      "snapshot": {
+        "at": 1795972087707,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972087707
+      }
+    },
+    "5sX9hnVnHBiquFLwg3d2nw5ZwsT13KWjAHAGGq2bKkSt": {
+      "mint": "5sX9hnVnHBiquFLwg3d2nw5ZwsT13KWjAHAGGq2bKkSt",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "BZNfduusg7SbwfKrxyy8CQmB7gNPpfLZSrRfvH6bTQhm",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971843000,
+      "snapshot": {
+        "at": 1795972087831,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972087831
+      }
+    },
+    "DEXBdeRSg7vZSbah6pXvJiUaUStVtHdMTzEDDwLRa7zq": {
+      "mint": "DEXBdeRSg7vZSbah6pXvJiUaUStVtHdMTzEDDwLRa7zq",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "Dx1tYpdia8SCigPz1WGjk9FScovFJy9VQ1FRaKTToUC1",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971844000,
+      "snapshot": {
+        "at": 1795972087953,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972087953
+      }
+    },
+    "Egfk5Wz2NfH49KFxQs2GE6RbiWJiCV32qF3MzDHPpump": {
+      "mint": "Egfk5Wz2NfH49KFxQs2GE6RbiWJiCV32qF3MzDHPpump",
+      "name": "pumpCrypto",
+      "symbol": "PUMP",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "87n2aDhUMhuFYK8Uv8AxDQ5D2wGZwMQXx92ojTsqBEYx",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971845000,
+      "snapshot": {
+        "at": 1795972088057,
+        "volume5m": 1.6,
+        "buys5m": 2,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 25,
+        "at": 1795972088057
+      }
+    },
+    "vJEaXt2nuQFya4vFa4Frd5LWLgWVPYQwDmCFbzopump": {
+      "mint": "vJEaXt2nuQFya4vFa4Frd5LWLgWVPYQwDmCFbzopump",
+      "name": "U Scam And I Donate",
+      "symbol": "USAID",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "2xNxSwcSpyBDwwerYQKs5bY6oMgDWXMjiD8sVap31f6C",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971850000,
+      "snapshot": {
+        "at": 1795972088239,
+        "volume5m": 391.65,
+        "buys5m": 43,
+        "sells5m": 47
+      },
+      "lastMomentum": {
+        "score": 31,
+        "at": 1795972088239
+      }
+    },
+    "Ht5MvqjRUKqNvMxDk8po8yBSUZiLFtyBGYtqH7jcpump": {
+      "mint": "Ht5MvqjRUKqNvMxDk8po8yBSUZiLFtyBGYtqH7jcpump",
+      "name": "Smol Spot",
+      "symbol": "SMOLSPOT",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "GiGUjsUCZhZEkrLzvHLGtzFK7oJHRiS193bDR4mvKUdC",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971852000,
+      "snapshot": {
+        "at": 1795972088425,
+        "volume5m": 1239.73,
+        "buys5m": 6,
+        "sells5m": 14
+      },
+      "lastMomentum": {
+        "score": 32,
+        "at": 1795972088425
+      }
+    },
+    "DLawXchDUyyjRnk8RWUM7csPKmoVdMLrgV3XXqsWahP7": {
+      "mint": "DLawXchDUyyjRnk8RWUM7csPKmoVdMLrgV3XXqsWahP7",
+      "name": "Reptilian Proxy Vessel",
+      "symbol": "RPV",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "7YRhPBZEKxcchVh3WQG1SbymMdFx82ypvmE14ntMbCGN",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971852000,
+      "snapshot": {
+        "at": 1795972088601,
+        "volume5m": 3.56,
+        "buys5m": 1,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972088601
+      }
+    },
+    "ASqgkrm1u1eynXJ5hUuk4RteV4bCvTNmk8zVwgxJqYwS": {
+      "mint": "ASqgkrm1u1eynXJ5hUuk4RteV4bCvTNmk8zVwgxJqYwS",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "HXr8uSCsMCZJ2Rks52f121ZUxpznQAbNjQz1fhFcM4dn",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971853000,
+      "snapshot": {
+        "at": 1795972089019,
+        "volume5m": 3.53,
+        "buys5m": 2,
+        "sells5m": 1
+      },
+      "lastMomentum": {
+        "score": 25,
+        "at": 1795972089019
+      }
+    },
+    "8imoY2HLkbuv6Q8RCyw7kxGrw6Uj8EoDHKi92hUWmWFr": {
+      "mint": "8imoY2HLkbuv6Q8RCyw7kxGrw6Uj8EoDHKi92hUWmWFr",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "6WLxLX9tzqbS9k4wFXoiBcmkYVTzBsRf1kTZo1M9TvK9",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971863000,
+      "snapshot": {
+        "at": 1795972089187,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972089187
+      }
+    },
+    "XJUuNxe9eUiqG4dAe2fu4sve7cRqDR4KbP2tkDqpump": {
+      "mint": "XJUuNxe9eUiqG4dAe2fu4sve7cRqDR4KbP2tkDqpump",
+      "name": "Anthropic | Official Team",
+      "symbol": "Anthropic",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL",
+      "pool": "8xiMfbrwnQkvgt2zJJpb4shB4dVxg8HN5MXRoDPtGvu3",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971903000,
+      "snapshot": {
+        "at": 1795972089288,
+        "liquidityUsd": 11995.87,
+        "volume5m": 1281.54,
+        "buys5m": 1005,
+        "sells5m": 743
+      },
+      "lastMomentum": {
+        "score": 76,
+        "at": 1795972089288
+      },
+      "earlyMomentumAlertedAt": 1795972089288
+    },
+    "9iSYygwNuGMB2TYLvgbJDAqkm1fQh84wBUh4cVgYpump": {
+      "mint": "9iSYygwNuGMB2TYLvgbJDAqkm1fQh84wBUh4cVgYpump",
+      "name": "Wallahi im finished",
+      "symbol": "WIF",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "CYKC5b4QCPRfcQpxJp9ZcARpknqsCzAeSQGSzC1dbQkA",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971864000,
+      "snapshot": {
+        "at": 1795972089678,
+        "volume5m": 142.49,
+        "buys5m": 1,
+        "sells5m": 1
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972089678
+      }
+    },
+    "7K9Q6THKAR84E2WTeX2mS2QvDWRnUfzaWZXR52JMpump": {
+      "mint": "7K9Q6THKAR84E2WTeX2mS2QvDWRnUfzaWZXR52JMpump",
+      "name": "Keepdraft",
+      "symbol": "KEEPDRAFT",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "34SfH1bCsmJoQoYTUpwSye8SszjFvBC5GzbwijjWrXCk",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971869000,
+      "snapshot": {
+        "at": 1795972089923,
+        "volume5m": 0.07,
+        "buys5m": 1,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972089923
+      }
+    },
+    "BNp9nVHnRU573XYSMxe96DWqbQ4tvB2aVZcf2bfrpump": {
+      "mint": "BNp9nVHnRU573XYSMxe96DWqbQ4tvB2aVZcf2bfrpump",
+      "name": "Waifu Pad",
+      "symbol": "WAIFU",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "75cgifgnvfNsQLfhKUUM38i8zbDarqDE2U3mTDu5xq5J",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971881000,
+      "snapshot": {
+        "at": 1795972090112,
+        "volume5m": 9365.45,
+        "buys5m": 71,
+        "sells5m": 127
+      },
+      "lastMomentum": {
+        "score": 45,
+        "at": 1795972090112
+      }
+    },
+    "3G86HAEVqqYMNSyhW9f7U4LMVaXAnUa1GbcCCjpREqQV": {
+      "mint": "3G86HAEVqqYMNSyhW9f7U4LMVaXAnUa1GbcCCjpREqQV",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "Hh8FkJxgTyjiZQRfWAyt9BXPWNuBDQd7jfsvqDQ6bVen",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971897000,
+      "snapshot": {
+        "at": 1795972090293,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972090293
+      }
+    },
+    "6mBGeLtjd4Rbg4qbGqLehzP9NUYaVqz91JhtFJyVKRNr": {
+      "mint": "6mBGeLtjd4Rbg4qbGqLehzP9NUYaVqz91JhtFJyVKRNr",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "4gmk4D1142NpDoAXjhmS6m916uwmcmSMuWS5VeaNPNm2",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971901000,
+      "snapshot": {
+        "at": 1795972090446,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972090446
+      }
+    },
+    "3uHZtyrRidKNkxh27s4DVEYmXRLiu7Xst9E7faCJLuUm": {
+      "mint": "3uHZtyrRidKNkxh27s4DVEYmXRLiu7Xst9E7faCJLuUm",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "2qhtxv2p8wpUDdnZFgRXBcKYVzm48wHbd9tvsLTWpruP",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971904000,
+      "snapshot": {
+        "at": 1795972090626,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972090626
+      }
+    },
+    "44QM1pubdwRziig8NatxFroFPq87UHDHYA1vjM7Q7dLp": {
+      "mint": "44QM1pubdwRziig8NatxFroFPq87UHDHYA1vjM7Q7dLp",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "BygbtCXZZiqMHYwmHebNJYycfnY3ss7YyaMzM8b3dBo1",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971907000,
+      "snapshot": {
+        "at": 1795972090774,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972090774
+      }
+    },
+    "D1HMGKwnNYek5Z4HKFbm2gRRcUSMKzdDCp1cxP6kmN8L": {
+      "mint": "D1HMGKwnNYek5Z4HKFbm2gRRcUSMKzdDCp1cxP6kmN8L",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "Gtxkr8MxrP6PZppXTjHjnKqDRXYjk8TW7asxoSComC7i",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971912000,
+      "snapshot": {
+        "at": 1795972090929,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972090929
+      }
+    },
+    "67ZGvEg3ksTUqQwRR4cxMLKedCTuafWLzM178jRUZ6TN": {
+      "mint": "67ZGvEg3ksTUqQwRR4cxMLKedCTuafWLzM178jRUZ6TN",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "DeqtuermxpJJE6W9fT8mA7nVaDtprqF1Mn3nAesXR9LA",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971913000,
+      "snapshot": {
+        "at": 1795972091106,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795972091106
+      }
+    },
+    "kAiF2RipGqr8oogV8Sxztus1XZ3zyrkZkzLfZpZpump": {
+      "mint": "kAiF2RipGqr8oogV8Sxztus1XZ3zyrkZkzLfZpZpump",
+      "name": "Kill Your Criminal",
+      "symbol": "KYC",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "Bth5qRgzsiHX38EWm6DmA47ndUgCkQfDLRyr7Nb4eiwB",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971913000,
+      "snapshot": {
+        "at": 1795972091288,
+        "volume5m": 4187.51,
+        "buys5m": 50,
+        "sells5m": 60
+      },
+      "lastMomentum": {
+        "score": 42,
+        "at": 1795972091288
+      }
+    },
+    "HaL7GzGvzYmxg9Cp1cfbD9LZhroLG5VD8PzmWRRNpump": {
+      "mint": "HaL7GzGvzYmxg9Cp1cfbD9LZhroLG5VD8PzmWRRNpump",
+      "name": "Poland",
+      "symbol": "BLP",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "BGQaWFGnJTBzHQUhPPP8WnJJWEiyi77ZWT1oHtHpfHbM",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795971916000,
+      "snapshot": {
+        "at": 1795972091476,
+        "volume5m": 528.24,
+        "buys5m": 66,
+        "sells5m": 62
+      },
+      "lastMomentum": {
+        "score": 41,
+        "at": 1795972091476
+      }
+    },
+    "2E49Kpy72Z4yftqebum5q7iGWpudgamHzpMrMmWkYA2p": {
+      "mint": "2E49Kpy72Z4yftqebum5q7iGWpudgamHzpMrMmWkYA2p",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "DEZNPoZeR61PXqoaRqhG1k5gZKCnTn2pVbpzy3Hptmmk": {
+      "mint": "DEZNPoZeR61PXqoaRqhG1k5gZKCnTn2pVbpzy3Hptmmk",
+      "name": "HE CLAIMED",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4ameBG6whPWv3yid2nzHEn2L2TVjBfY8JrZg8jRGpump": {
+      "mint": "4ameBG6whPWv3yid2nzHEn2L2TVjBfY8JrZg8jRGpump",
+      "name": "Worlds First Memecoin",
+      "symbol": "lolcoin",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "3QDMohKgGyJcrpesagWSJ7KhXQ7vFTNZAXLjm8AFpump": {
+      "mint": "3QDMohKgGyJcrpesagWSJ7KhXQ7vFTNZAXLjm8AFpump",
+      "name": "Kurocoin",
+      "symbol": "Kurocoin",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "DvVEyTLLMvZV5shVGWAV2j67orTUbFGvHCpqeXJBv8Zf": {
+      "mint": "DvVEyTLLMvZV5shVGWAV2j67orTUbFGvHCpqeXJBv8Zf",
+      "name": "Daggers",
+      "symbol": "DAGGERS",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "Bq2XHpquMznY9z3bsHnk1n1wh156SzWZ9CTUpzA75Ns2": {
+      "mint": "Bq2XHpquMznY9z3bsHnk1n1wh156SzWZ9CTUpzA75Ns2",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "DGTfFcm8UtUbSPUZHFAxK38xqPKdMr476PhTDsHkYoBv": {
+      "mint": "DGTfFcm8UtUbSPUZHFAxK38xqPKdMr476PhTDsHkYoBv",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5mwuVqxtRVzDTuDd8idFQn9cjB4QCdyM1xLzDpX7jvkm": {
+      "mint": "5mwuVqxtRVzDTuDd8idFQn9cjB4QCdyM1xLzDpX7jvkm",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "F1LCzpacLkAMsUnXX3nkv5UU8bYjxVHBhbkTDnpWv9aM": {
+      "mint": "F1LCzpacLkAMsUnXX3nkv5UU8bYjxVHBhbkTDnpWv9aM",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Hze6Evvs8Ux48LCas3FZfWTpVxDhGUxshUjLZNUkpump": {
+      "mint": "Hze6Evvs8Ux48LCas3FZfWTpVxDhGUxshUjLZNUkpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "aykZvj1ngENKjgcYasA3mPAz3nhUrzZK66HEhDniPJ4": {
+      "mint": "aykZvj1ngENKjgcYasA3mPAz3nhUrzZK66HEhDniPJ4",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "7fQcUo277XpNVGPqrod1GEqPz1rezttFkqUxg55VbXKs": {
+      "mint": "7fQcUo277XpNVGPqrod1GEqPz1rezttFkqUxg55VbXKs",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AJwE9EXZxFsx2TDhpLnUVLUPYdYvtwLDxsGmu4CsVfD8": {
+      "mint": "AJwE9EXZxFsx2TDhpLnUVLUPYdYvtwLDxsGmu4CsVfD8",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059599,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "GAbqijexVLzQwy1nrxJTdW7kTS6Zu4r2RnL4yVSDvt22": {
+      "mint": "GAbqijexVLzQwy1nrxJTdW7kTS6Zu4r2RnL4yVSDvt22",
+      "name": "This goes 100k",
+      "symbol": "YO",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "nmJxu7K2wt9eQWrMKFQfnghZwLfE9o1fsiaBb8dpump": {
+      "mint": "nmJxu7K2wt9eQWrMKFQfnghZwLfE9o1fsiaBb8dpump",
+      "name": "Kurocoin",
+      "symbol": "Kurocoin",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AP1MuZ6AiehZJ71WzfdNhfYLh4tqaaRmeERUUwpKpump": {
+      "mint": "AP1MuZ6AiehZJ71WzfdNhfYLh4tqaaRmeERUUwpKpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4QzaTZdwqCsTVfEY9AeaPctBTjEWa1fNsdxuSxMSpump": {
+      "mint": "4QzaTZdwqCsTVfEY9AeaPctBTjEWa1fNsdxuSxMSpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AjoxCmQomWiKC6dQDbk919fxnemhSgExAJQ63XgnEe3F": {
+      "mint": "AjoxCmQomWiKC6dQDbk919fxnemhSgExAJQ63XgnEe3F",
+      "name": "tesl",
+      "symbol": "TESL",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Ai99MVq3Bgwa41nY1HfJzm7MLgSNiQU5SATRLPkTZyZ4": {
+      "mint": "Ai99MVq3Bgwa41nY1HfJzm7MLgSNiQU5SATRLPkTZyZ4",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "6PoU1jnrktYuyXGh8BxENcuFUkpyoLv6C9Fe75ZLmJsX": {
+      "mint": "6PoU1jnrktYuyXGh8BxENcuFUkpyoLv6C9Fe75ZLmJsX",
+      "name": "Tiger Loaf 2.0",
+      "symbol": "TIGER2",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8eSX6kCjKU221qQUpgqirRo3zNfe5fuc3Uy5SBXBpump": {
+      "mint": "8eSX6kCjKU221qQUpgqirRo3zNfe5fuc3Uy5SBXBpump",
+      "name": "Kurocoin",
+      "symbol": "Kurocoin",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "CjeWBmSTdu1X9maYHn1hFFFLjWBE71dajWMWpZEQKyMd": {
+      "mint": "CjeWBmSTdu1X9maYHn1hFFFLjWBE71dajWMWpZEQKyMd",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "BEmVZVQbZ1SGT7CheKQKApiAP1WPLjtwqNZFzdEvpump": {
+      "mint": "BEmVZVQbZ1SGT7CheKQKApiAP1WPLjtwqNZFzdEvpump",
+      "name": "Holdtoad",
+      "symbol": "HOLDTOAD",
+      "migrationSeenAt": 1795972059600,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
     }
   },
   "stats": {
-    "runs": 1,
-    "earlyAlerts": 9,
-    "lastRun": "2026-11-29T16:35:54.379Z"
+    "runs": 2,
+    "earlyAlerts": 11,
+    "lastRun": "2026-11-29T17:08:13.587Z"
   },
-  "lastRun": "2026-11-29T16:35:54.379Z",
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
       "checkedAt": 1795970153425,
@@ -4763,10 +5761,174 @@
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
+    },
+    "KNRT6nmrns7pD2tgQKkDHvA3BHhK2mEGXAAuvgb2LdM": {
+      "checkedAt": 1795972092814,
+      "result": {
+        "verified": false,
+        "score": 0,
+        "launches": 0,
+        "graduationRate": null,
+        "reason": "NO_VERIFIABLE_HISTORY"
+      }
+    },
+    "BuSVfzErsPNWrZ9uZ7CnnVKmHxPQTcnQFex27SuYfshg": {
+      "checkedAt": 1795972092927,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 1747,
+        "graduations": 42,
+        "graduationRate": 0.024,
+        "measured": 642,
+        "doubled": 9,
+        "tenX": 1,
+        "held": 2,
+        "dead": 555,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "BDcBkLcyJrsJENBsQLvqroeuuUTYpDGSASM2cYNMwSU": {
+      "checkedAt": 1795972092992,
+      "result": {
+        "verified": true,
+        "score": 5,
+        "launches": 60,
+        "graduations": 1,
+        "graduationRate": 0.0167,
+        "measured": 4,
+        "doubled": 2,
+        "tenX": 0,
+        "held": 0,
+        "dead": 2,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "5R7MVp2B4wWgDb3PeHc1LosGKS68KPLPfaP8Tx2RDjHw": {
+      "checkedAt": 1795972093045,
+      "result": {
+        "verified": true,
+        "score": 2,
+        "launches": 12,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 3,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "7iUfpXDbQaswJ22ufJmhCBNP7AUMoEubNSF1VdXrLg6L": {
+      "checkedAt": 1795972093160,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 399,
+        "graduations": 7,
+        "graduationRate": 0.0175,
+        "measured": 82,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 68,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "HbzCsx6CMt7qLnWrp3PAHJrXEK3dMy7b134nF2eQpQzi": {
+      "checkedAt": 1795972093212,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 1546,
+        "graduations": 22,
+        "graduationRate": 0.0142,
+        "measured": 557,
+        "doubled": 3,
+        "tenX": 0,
+        "held": 0,
+        "dead": 490,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "3PiHKJtysYkSk6RZnTJqK7awiTTrzh9iSMXJteC7jTiJ": {
+      "checkedAt": 1795972093263,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 646,
+        "graduations": 1,
+        "graduationRate": 0.0015,
+        "measured": 253,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 231,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "8rPGt4uh1Di8KuDQPEai5dgipU155rTNDx437tzGfNPV": {
+      "checkedAt": 1795972093365,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 151,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "4opWr7Lmm4tDoaWJitpGk9swpPaiLxdtkPfNSNbsXAU2": {
+      "checkedAt": 1795972093426,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 1,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "7Y7EDAV76nqizdo3guAWz5TMsDUnhe1EDkTmkN5UQxZn": {
+      "checkedAt": 1795972093477,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 3,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
     }
   },
   "devApi": {
     "day": "2026-11-29",
-    "calls": 12
-  }
+    "calls": 24
+  },
+  "lastRun": "2026-11-29T17:08:13.587Z"
 }
