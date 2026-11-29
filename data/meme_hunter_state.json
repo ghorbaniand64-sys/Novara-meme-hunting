@@ -7056,12 +7056,506 @@
         "at": 1795983585105
       },
       "earlyMomentumAlertedAt": 1795983585105
+    },
+    "98j97HoegDqyH6XBnihCyKjiGXCK5GjEJQUQVtHvpump": {
+      "mint": "98j97HoegDqyH6XBnihCyKjiGXCK5GjEJQUQVtHvpump",
+      "name": "NOTHING",
+      "symbol": "NOTHING",
+      "creator": "4Uw9FzXasRHk5JRQAuPQttCtn1UmiRJ6NxN2nMg5qX5H",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "57DtmKDciyEG8xxnAESu4AjGwqmR9DtgD4bfLhLgpump": {
+      "mint": "57DtmKDciyEG8xxnAESu4AjGwqmR9DtgD4bfLhLgpump",
+      "name": "3124214124",
+      "symbol": "1412412412",
+      "creator": "G1BTsNBaVVC9FMhsFPTpXugBR2Q5piRD2WpXijj4yEik",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "EiyzF7QJsbYypdZSFd1gF65x9sgsCYfFVZxN3U21pump": {
+      "mint": "EiyzF7QJsbYypdZSFd1gF65x9sgsCYfFVZxN3U21pump",
+      "name": "Lumefish",
+      "symbol": "LUME",
+      "creator": "CroTrrfAtjzDtAQL29fquhLP8HH8UTN7wZgP9hfZZeHd",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "9ZYaR98tPvWXLPKNEpwtoMn7Ln89xrtZBmqAooGspump": {
+      "mint": "9ZYaR98tPvWXLPKNEpwtoMn7Ln89xrtZBmqAooGspump",
+      "name": "NOVEMBER BEAR",
+      "symbol": "$NOVBEAR",
+      "creator": "5MaWr43oMzohmJZhCaAPxCj9EaZRF8qcvgyesSsGAdMn",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AHQNdBedQyaGCRYU9P9XVT4fQinN4xiR5XPmjwvJpump": {
+      "mint": "AHQNdBedQyaGCRYU9P9XVT4fQinN4xiR5XPmjwvJpump",
+      "name": "HugeWIN",
+      "symbol": "HugeWIN",
+      "creator": "Cy8zmA5d7CBWv4aNtUMSc8gZNP4ZR2X5uz2dGiLM4ZQB",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "14Y6F1kn69id8rxVkbpQk8rnTZFMkPBx91HAWz9upump": {
+      "mint": "14Y6F1kn69id8rxVkbpQk8rnTZFMkPBx91HAWz9upump",
+      "name": "Google | Official Team",
+      "symbol": "Gemini",
+      "creator": "BeWurwdXAfvyUqU86BTFibSupwRY1FbAfhMTBb9RFMzG",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5SFatqTFiB2qcPqKPu9Sida9jg1LrskGb4pTaSZ6pump": {
+      "mint": "5SFatqTFiB2qcPqKPu9Sida9jg1LrskGb4pTaSZ6pump",
+      "name": "Hoseknot",
+      "symbol": "HOSEKNOT",
+      "creator": "5c9psdHRqiPfWHPVGmiT1fiuGYRPMthQAk8kMoWVvVCr",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Ek9uBNbx33eaYCqy8VL2qGySS4q4g94KQYEFKYyUpump": {
+      "mint": "Ek9uBNbx33eaYCqy8VL2qGySS4q4g94KQYEFKYyUpump",
+      "name": "nut",
+      "symbol": "Nut",
+      "creator": "GP6WxV4i8LMWJsh5ARd5fedkhLuonpmWKbEEPkLj98DR",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5V2eKsjwu939mKjTNnv6HKe9mqr2DrxLgyr6Azcgpump": {
+      "mint": "5V2eKsjwu939mKjTNnv6HKe9mqr2DrxLgyr6Azcgpump",
+      "name": "SnøwMan",
+      "symbol": "SNØW",
+      "creator": "J1b2jQfQ8XxaWChKVy3HPpBeTpgEB7BsW9j9TSz2z2Pq",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FKK44AWcDch519KyL5XeBXWdSjbmpehZjmaTis7BnddX": {
+      "mint": "FKK44AWcDch519KyL5XeBXWdSjbmpehZjmaTis7BnddX",
+      "name": "Slop Inu",
+      "symbol": "Sl",
+      "creator": "99woJmr2n9BbjnunU8NMek83bWAsWbXvQPwW1qfmCxKJ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "7WbRYtF4UMiSLpwu1FQtQhrneWcnHa4sda1pz1M5KayR": {
+      "mint": "7WbRYtF4UMiSLpwu1FQtQhrneWcnHa4sda1pz1M5KayR",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "rfjWcTMdsCL54Wy9wpu6Gm17NcQHx4EiA95RyU6pump": {
+      "mint": "rfjWcTMdsCL54Wy9wpu6Gm17NcQHx4EiA95RyU6pump",
+      "name": "Benz",
+      "symbol": "Mercedes",
+      "creator": "cFTrpYiz4EA3ogwvsR9Hd3jYzTQag5FzUUcfCjATYMR",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "CHWp3G6uFmYJUMKC1FtvA2drdFhfQSTQQTN4tpF9pump": {
+      "mint": "CHWp3G6uFmYJUMKC1FtvA2drdFhfQSTQQTN4tpF9pump",
+      "name": "Slopcoin",
+      "symbol": "SLOP",
+      "creator": "GToUcSqVyNWPrdesikcv1r4teUbvfdJ32GEj7zpjAhiB",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8Ztr6UggmaKCqNqouLsNdC6W4R2uFx1fY7R3xFchpump": {
+      "mint": "8Ztr6UggmaKCqNqouLsNdC6W4R2uFx1fY7R3xFchpump",
+      "name": "Life Before AI",
+      "symbol": "LBAI",
+      "creator": "FBhMX2gyzsHXib2CSSSqk2Cm7R3eKaiEkAybzJ7JKzEL",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "CF26MPfoJKZ5QtiywrQmgSSLwAjZXg8fm29Eux8g2r2A": {
+      "mint": "CF26MPfoJKZ5QtiywrQmgSSLwAjZXg8fm29Eux8g2r2A",
+      "name": "The Lord of the Watts",
+      "symbol": "ELON",
+      "creator": "EpASNSTxYRdnT2K48apKjFP3rmqevNLztLbUhHhT5cus",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "DEc8Ho1bT78tC9XDe6NEnct6MDTKMsmnsWZnY6gwpump": {
+      "mint": "DEc8Ho1bT78tC9XDe6NEnct6MDTKMsmnsWZnY6gwpump",
+      "name": "Slop INU",
+      "symbol": "SLOPINU",
+      "creator": "CunzDiPLHWPQLQCSdyFjW6a6Bq9JDgUvouSYfiNKkNrw",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "VfcVi7ThSJi9HvxgrW8Z5uoYbAp2nQd92A4ettLpump": {
+      "mint": "VfcVi7ThSJi9HvxgrW8Z5uoYbAp2nQd92A4ettLpump",
+      "name": "Meta | Official Team",
+      "symbol": "Meta",
+      "creator": "8sXrkYA8qeUufTzk2zYrMHY2GsTaobirLRoF5n3rzhMG",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "zUwXA7sLLrhrGPbJdaY9WMuyP2f2hbEUcmBZrPcpump": {
+      "mint": "zUwXA7sLLrhrGPbJdaY9WMuyP2f2hbEUcmBZrPcpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "H8SyhFwBUHAnhHspy9ooipR1Gxi3iXS6AXiyLrtxpump": {
+      "mint": "H8SyhFwBUHAnhHspy9ooipR1Gxi3iXS6AXiyLrtxpump",
+      "name": "Cicero",
+      "symbol": "CICERO",
+      "creator": "8UAm58KM8s6ZbY39kXX57jQpqmLonfNJJGXduPktsrf1",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8XnNSBFpwWAKrTPtNGZ4pPQ58e52Rz9kBr7aTZbvpump": {
+      "mint": "8XnNSBFpwWAKrTPtNGZ4pPQ58e52Rz9kBr7aTZbvpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "3Bcsn9oid46TnmeNBKVMH274wMWmYKLxaDZuW35U5uG6": {
+      "mint": "3Bcsn9oid46TnmeNBKVMH274wMWmYKLxaDZuW35U5uG6",
+      "name": "Cicero",
+      "symbol": "CICERO",
+      "creator": "dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4o8anL5mxkLv6iFKKjvmzWrHis7vK26SKmZySdmZpump": {
+      "mint": "4o8anL5mxkLv6iFKKjvmzWrHis7vK26SKmZySdmZpump",
+      "name": "Cyber Security Inu",
+      "symbol": "CSI⭐",
+      "creator": "FNey1DdSCCQFt98UXoKyxjkSWrHu2EBsA7btrG26ThAQ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "J4pUiDc2iYrGdGgXJQ1R9XgSU37o89qVxZfzS4fi2M6D": {
+      "mint": "J4pUiDc2iYrGdGgXJQ1R9XgSU37o89qVxZfzS4fi2M6D",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "EpASNSTxYRdnT2K48apKjFP3rmqevNLztLbUhHhT5cus",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5BR2eEbqcSWHNxtYQAsL9gSNSsqC5xviijxcmge3pump": {
+      "mint": "5BR2eEbqcSWHNxtYQAsL9gSNSsqC5xviijxcmge3pump",
+      "name": "3124214124",
+      "symbol": "1412412412",
+      "creator": "G1BTsNBaVVC9FMhsFPTpXugBR2Q5piRD2WpXijj4yEik",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AF2gPSKTXsnJJE5oBPAgWwA17Tn1xy4LtFUfyWjAQGqA": {
+      "mint": "AF2gPSKTXsnJJE5oBPAgWwA17Tn1xy4LtFUfyWjAQGqA",
+      "name": "Ciceran Elon",
+      "symbol": "ELON",
+      "creator": "EpASNSTxYRdnT2K48apKjFP3rmqevNLztLbUhHhT5cus",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "7WVhvUyQnskLMQgU8Q4rGUzKarXExHNfZCop9dkQpump": {
+      "mint": "7WVhvUyQnskLMQgU8Q4rGUzKarXExHNfZCop9dkQpump",
+      "name": "Gnesi",
+      "symbol": "Gnesi",
+      "creator": "5yM7gqMNuohBHdikACBdeAmUNJNTYDY8S5YecE2TWTWm",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BmmNq1QExGu1pcQqWJXUsaaD41tiq6zYkzNrmHVqpump": {
+      "mint": "BmmNq1QExGu1pcQqWJXUsaaD41tiq6zYkzNrmHVqpump",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "YKqZMh7fkK5u7N4RmpN7AAYfeMQ8au5NPRgXonQdJb1",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BnMgz1ZxKcAYDSv6DF2NnNg3P4oCRbTQiLVGKKB1pump": {
+      "mint": "BnMgz1ZxKcAYDSv6DF2NnNg3P4oCRbTQiLVGKKB1pump",
+      "name": "even",
+      "symbol": "even",
+      "creator": "J9oBa2n4fpnYFTPZ3TKhakFdXZ428hTpjg4U1vFogiZZ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "RY9orNgNYBVnfxL9s2mAjyEiNusLcPm1iwLyBdhLqkZ": {
+      "mint": "RY9orNgNYBVnfxL9s2mAjyEiNusLcPm1iwLyBdhLqkZ",
+      "name": "The Lord of the Watts",
+      "symbol": "Elon",
+      "creator": "99woJmr2n9BbjnunU8NMek83bWAsWbXvQPwW1qfmCxKJ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "FsptCEtQKEefuPXt78Pe7L2xXLdeB2YuCeiJxWh3pump": {
+      "mint": "FsptCEtQKEefuPXt78Pe7L2xXLdeB2YuCeiJxWh3pump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "3LwFNei4nE2RGqiSWy4bSez2GbqdxZvcTgB95Jfepump": {
+      "mint": "3LwFNei4nE2RGqiSWy4bSez2GbqdxZvcTgB95Jfepump",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "KKXYttCNfZSnhfC1vpm18dALfdmPywanxsUADku6HAE",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BDAuyxauLZJs1UMyM7k2MRcMBGUqrtDaQpcjniVpump": {
+      "mint": "BDAuyxauLZJs1UMyM7k2MRcMBGUqrtDaQpcjniVpump",
+      "name": "MrBeast",
+      "symbol": "MRBEAST",
+      "creator": "2Eb1z1k6zj24eRXLMfMaE1nEcaLuhQyX2JwU8ETu89R8",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "7mCyKitibkFKFSRZB35E6adLw4tdgAn3QQh2fYnd9wFa": {
+      "mint": "7mCyKitibkFKFSRZB35E6adLw4tdgAn3QQh2fYnd9wFa",
+      "name": "Ciceroean Elon",
+      "symbol": "ELON",
+      "creator": "EpASNSTxYRdnT2K48apKjFP3rmqevNLztLbUhHhT5cus",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "HbV4xbpq8oXYHBwUNdtkH5aptYzoFGB8M6WGLNBWpump": {
+      "mint": "HbV4xbpq8oXYHBwUNdtkH5aptYzoFGB8M6WGLNBWpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "BbJJQYPFXjTfu7UdKNs6RkGS1Sfir1ntM6fDLibZpump": {
+      "mint": "BbJJQYPFXjTfu7UdKNs6RkGS1Sfir1ntM6fDLibZpump",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "6zTuXxtJDUFM24jqiV2kMujqcGXc5bdAyzorGNShURj3",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "66SDbX4m5DsgSyk7q6Mo4TRQZvxK8krQUKCsT8mStrGu": {
+      "mint": "66SDbX4m5DsgSyk7q6Mo4TRQZvxK8krQUKCsT8mStrGu",
+      "name": "Castle Of Thrown Stones",
+      "symbol": "STONEKEEP",
+      "creator": "6Ns6Ci2pGU61oygDJwH8ps4SsbChpNsKYbEkyPKD86jQ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "EsAz33QXjButGTb2SZqCqZdiMx47AbWnXKkHoEpLw2zA": {
+      "mint": "EsAz33QXjButGTb2SZqCqZdiMx47AbWnXKkHoEpLw2zA",
+      "name": "Wattcoin",
+      "symbol": "W",
+      "creator": "Dfv8M6RUAeDVefkRDEi6nY4pTpBTXTW22yUX9QQeAUJG",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2qSty49f5qhsYwSFhgaP9ZyXNBRoCANqzRDcVAg65Lsd": {
+      "mint": "2qSty49f5qhsYwSFhgaP9ZyXNBRoCANqzRDcVAg65Lsd",
+      "name": "Beastmas",
+      "symbol": "BEASTMAS",
+      "creator": "dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Zow87FaCsoFypA77XkSBsePej8C19ovyRm65gxepump": {
+      "mint": "Zow87FaCsoFypA77XkSBsePej8C19ovyRm65gxepump",
+      "name": "Beastmas",
+      "symbol": "BEASTMAS",
+      "creator": "DoaCaaUamQZk7SepPH65Bh842qbF52n5AskK7yQwjSMG",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "D2SDuTtYNpC7Ga6Q8e74AnqnfYxsjR9qBTbnzYkCpump": {
+      "mint": "D2SDuTtYNpC7Ga6Q8e74AnqnfYxsjR9qBTbnzYkCpump",
+      "name": "Stamped",
+      "symbol": "Stamped",
+      "creator": "BnrTBpwDeU42HJdo9suSohpRSMyxAATWF38Vy5b1yYoe",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "J42WwQvJQsNe2WMLHeGgf2MQ9NWUZ6DGce5JQfFvpump": {
+      "mint": "J42WwQvJQsNe2WMLHeGgf2MQ9NWUZ6DGce5JQfFvpump",
+      "name": "used to pray for times like this",
+      "symbol": "pray",
+      "creator": "9Th9nk355QpPrNuLPKzHpzUuXm8V628mDArJDRfUcZ5f",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "E64jgogVoDRDbPbsYBz933dRFzvb2vgbQ5nvA53d3prd",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795984719000,
+      "snapshot": {
+        "at": 1795984769288,
+        "liquidityUsd": 386.2678,
+        "volume5m": 26.65,
+        "buys5m": 5,
+        "sells5m": 3
+      },
+      "lastMomentum": {
+        "score": 34,
+        "at": 1795984769288
+      }
+    },
+    "Cstyk5N5vBXg96bBNKNM6eXR5xV1yFT7HnXq3r8upump": {
+      "mint": "Cstyk5N5vBXg96bBNKNM6eXR5xV1yFT7HnXq3r8upump",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "EnQWnB8dPXicsAXB1iEp69sGPBDG8wmUzZ4sLgN4bokc",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "DTrhGgrqppcZG1guJ8MgwSM5LbX9JaKkmXTD2PRJjcpf",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795984724000,
+      "snapshot": {
+        "at": 1795984767155,
+        "liquidityUsd": 4492.5844,
+        "volume5m": 2971.79,
+        "buys5m": 52,
+        "sells5m": 19
+      },
+      "lastMomentum": {
+        "score": 87,
+        "at": 1795984767155
+      },
+      "earlyMomentumAlertedAt": 1795984767155,
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "H7YTU7cREcrTURiAX8PYiWM7RVPh4GCdmUCGj9SnrCJy": {
+      "mint": "H7YTU7cREcrTURiAX8PYiWM7RVPh4GCdmUCGj9SnrCJy",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "99woJmr2n9BbjnunU8NMek83bWAsWbXvQPwW1qfmCxKJ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL",
+      "pool": "6SPHvPB9S6X324LyaUiGntHMkd6TaoV6ZoCU4cSEWUoi",
+      "poolSource": "GECKOTERMINAL_NEW_POOLS",
+      "poolCreatedAt": 1795984735000,
+      "snapshot": {
+        "at": 1795984765144,
+        "liquidityUsd": 20641.1799426986
+      },
+      "lastMomentum": {
+        "score": 30,
+        "at": 1795984765144
+      }
+    },
+    "EV9aPjrfXGAzLu5UcTQ2Y3UrFhz5h4UugDVrW6bgpump": {
+      "mint": "EV9aPjrfXGAzLu5UcTQ2Y3UrFhz5h4UugDVrW6bgpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "9f3mtnJjw34WDpwbuEAm5sRQQ3jsnynD8PxkLEBqpump": {
+      "mint": "9f3mtnJjw34WDpwbuEAm5sRQQ3jsnynD8PxkLEBqpump",
+      "name": "3124214124",
+      "symbol": "1412412412",
+      "creator": "G1BTsNBaVVC9FMhsFPTpXugBR2Q5piRD2WpXijj4yEik",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8LLAxWVNCzpBtbDPeM6GuKsxaZe8NwqovXFZLKL2Wbqf": {
+      "mint": "8LLAxWVNCzpBtbDPeM6GuKsxaZe8NwqovXFZLKL2Wbqf",
+      "name": "Don't Say Anything",
+      "symbol": "SAYNOTHING",
+      "creator": "6Ns6Ci2pGU61oygDJwH8ps4SsbChpNsKYbEkyPKD86jQ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BerEVK2r4S3bMv7tPxB9tpFHBKFs8cNpLYf4fg88pump": {
+      "mint": "BerEVK2r4S3bMv7tPxB9tpFHBKFs8cNpLYf4fg88pump",
+      "name": "Cicero Maximus",
+      "symbol": "Cicero",
+      "creator": "68saHQwdbtsEsWYUf1Xhg56wwYnThUgmgpThA3Nx2KnU",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BmLnp54MsUZByiaWUdE5BbTruyeJmkxuxb6f51ao4arp": {
+      "mint": "BmLnp54MsUZByiaWUdE5BbTruyeJmkxuxb6f51ao4arp",
+      "name": "Tokenization",
+      "symbol": "Token",
+      "creator": "8puhFQhui3eSccTcYaW2BYPpobtw5CntDthpSUck1vZJ",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6wc2sJfWGLbogfw48z16T6HQf99nmf42cuTS8o9Lpump": {
+      "mint": "6wc2sJfWGLbogfw48z16T6HQf99nmf42cuTS8o9Lpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "DoihdWMRsLPd6ZpsWQ4udkzbtKakMHa4A2ekYA76qpBG": {
+      "mint": "DoihdWMRsLPd6ZpsWQ4udkzbtKakMHa4A2ekYA76qpBG",
+      "name": "watt",
+      "symbol": "watt",
+      "creator": "EpASNSTxYRdnT2K48apKjFP3rmqevNLztLbUhHhT5cus",
+      "migrationSeenAt": 1795984763806,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
     }
   },
   "stats": {
-    "runs": 5,
-    "earlyAlerts": 24,
-    "lastRun": "2026-11-29T20:19:46.262Z"
+    "runs": 6,
+    "earlyAlerts": 25,
+    "lastRun": "2026-11-29T20:39:34.084Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -7434,9 +7928,53 @@
   },
   "devApi": {
     "day": "2026-11-29",
-    "calls": 26
+    "calls": 27
+  },
+  "mintBirths": {
+    "EV9aPjrfXGAzLu5UcTQ2Y3UrFhz5h4UugDVrW6bgpump": {
+      "createdAt": 1795584365000,
+      "signature": "5Vz75ypE2hTxNdHdnZrrowadgiPRv1sa6WBgjPYVN3gN3t55o5U6xZiEHTNG9SHNFcQwZK341TWKwZSvARD3g5dR",
+      "verifiedAt": 1795984764403,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "H7YTU7cREcrTURiAX8PYiWM7RVPh4GCdmUCGj9SnrCJy": {
+      "createdAt": 1795984735000,
+      "signature": "4YSbSMk4c3Mu6PCztbD7PnT8EXXXwvgibbZukZbfJheKK43oaBRK2ef8NRgpo4Sdba2V1vAXeMNTMWXHdtJqoQQ6",
+      "verifiedAt": 1795984765129,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "BkDVEL9BBpAbY9hUjn2J9N3PoTxmYoNQZ824Mb1Fpump": {
+      "createdAt": 1795984728000,
+      "signature": "3fwxtyppSeciqtXbLsNT6m8k5LYMPCrPaL343BNxwAyvQZefnd9RqtbEEe3csU6zFXfNnRfXivjhf7WhwiPSveXp",
+      "verifiedAt": 1795984765989,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "7iJyVRHLBK6Qpwx54cC7X9yjHS1uswTTA5J3BJsXpump": {
+      "createdAt": 1795984725000,
+      "signature": "2THYtaE6KL4DrAFzDeXrgoc2aU1rKnM7vKZn17tyfuF5w8Fh4AK963HbuWWuA2yaXjAbhdbRsYtHAaLJLnzuYTq7",
+      "verifiedAt": 1795984766701,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "Cstyk5N5vBXg96bBNKNM6eXR5xV1yFT7HnXq3r8upump": {
+      "createdAt": 1795984724000,
+      "signature": "54wVvFpni2ACdTUxpwr62U43ShLC1L7HSbkDPggPJYnpZrh7anYzH4pLJvkYAUiC5FNARCan7z36Ydh5aZF2nTcP",
+      "verifiedAt": 1795984767141,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "73UUtf5pZAs8VTqo2Nyz4TogYF8W4YPswCELjhEkpump": {
+      "createdAt": 1795984722000,
+      "signature": "2ysLsFHTGaZfNzLTL41a6eUXNSCZxvGtLsAYHLZJAX1cGuxstwbUve4HFAoDr95X9qiYc7rbxzVjgP6NWQPSoJ4z",
+      "verifiedAt": 1795984768519,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "J42WwQvJQsNe2WMLHeGgf2MQ9NWUZ6DGce5JQfFvpump": {
+      "createdAt": 1795984719000,
+      "signature": "3xZkVQRALRLjdCB9QgcH7odrYWMgcMeNsPu2RuLNjE3Y15SBeok9827pECgf2MYq4aPXdADvawz9zEoPHkPx7R8q",
+      "verifiedAt": 1795984769244,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    }
   },
   "creatorReports": {},
   "creatorAttempts": {},
-  "lastRun": "2026-11-29T20:19:46.262Z"
+  "lastRun": "2026-11-29T20:39:34.084Z"
 }
