@@ -405,7 +405,7 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   const assert=(await import('node:assert/strict')).default;
   assert.equal(num(null),null); assert.equal(num('12.5'),12.5); assert.equal(num('bad'),null);
   const birth=buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'},{score:25,launches:5,graduationRate:0.4});
-  assert.ok(birth.includes('TOKEN BIRTH / EARLY WATCH'));
+  assert.ok(birth.includes('TOKEN BIRTH WATCH'));
   assert.ok(birth.includes('Europe/Berlin'));
   assert.equal(formatVirtualSol(30000000000), '30.00 SOL');
   assert.ok(birth.includes('اعتبار سازنده'));
@@ -421,9 +421,9 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.equal(fake24hOnly.eligible,false);
   const sellPressure=scoreEarlyMomentum({liquidityUsd:5000,volume5m:3000,buys5m:10,sells5m:40,poolCreatedAt:Date.now()});
   assert.equal(sellPressure.eligible,false);
-  assert.ok(birth.includes('تضمین‌کننده رشد نیست')); 
+  assert.ok(birth.includes('هنوز وجود استخر DEX، قدرت خرید یا امکان فروش تأیید نشده است')); 
   const pool=buildPool({name:'Test',symbol:'TST',mint:'mint',pool:'pool',source:'TEST',liquidityUsd:0});
-  assert.ok(pool.includes('NEW DEX POOL DETECTED'));
+  assert.ok(pool.includes('EARLY MOMENTUM ALERT'));
   assert.ok(pool.includes('امتیاز مومنتوم'));
   assert.ok(pool.includes('تضمین فروش‌پذیری')); 
   console.log('SELF_TEST_OK');
