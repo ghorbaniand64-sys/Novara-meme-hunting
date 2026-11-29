@@ -7873,12 +7873,304 @@
         "at": 1795985302117
       },
       "earlyMomentumAlertedAt": 1795985302117
+    },
+    "B62P8CSQKewRBbCQ3CSoDjqsqKjhPrHJH6yUMBpepump": {
+      "mint": "B62P8CSQKewRBbCQ3CSoDjqsqKjhPrHJH6yUMBpepump",
+      "name": "Moon Boys",
+      "symbol": "MOONBOYS",
+      "creator": "4811yqbXtNexWijcFa8mBeJNzHP3C5fATjg9yaWH49eH",
+      "migrationSeenAt": 1795986480358,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "9TXtbcwWkS1VEfMmhhMyzxCWaXg3E8Qef9kB69uHpump": {
+      "mint": "9TXtbcwWkS1VEfMmhhMyzxCWaXg3E8Qef9kB69uHpump",
+      "name": "pengi.xyz",
+      "symbol": "Pengi",
+      "creator": "5Er5YoxFNntYGeYdX6se9wL4wzV323zDSGZgsBCGm2Sh",
+      "migrationSeenAt": 1795986480358,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "3WW8eQQJLpXjmPxAgRikusbTMUw46frf9T98Yf3Dpump": {
+      "mint": "3WW8eQQJLpXjmPxAgRikusbTMUw46frf9T98Yf3Dpump",
+      "name": "TomPearlTheRealTheSecond",
+      "symbol": "TTT",
+      "creator": "9Z3689J9GgYeXvGRoRTniwiynPXWDAb4JdhCJi5jbZw2",
+      "migrationSeenAt": 1795986480358,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "GLvgU6SrdFMwmspQvcEWHiuWFVw8MCV9W2bXLaHcpump": {
+      "mint": "GLvgU6SrdFMwmspQvcEWHiuWFVw8MCV9W2bXLaHcpump",
+      "name": "Chirpunit",
+      "symbol": "CHIRPUNIT",
+      "creator": "7rZiiapy4EqXjb3Zh4EGqnDmMndKpV1RNVziT2Mivx7N",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8MHeeckttCw1rqC3MxBuUbEKk2xAAvX5Yq5SBtYEpump": {
+      "mint": "8MHeeckttCw1rqC3MxBuUbEKk2xAAvX5Yq5SBtYEpump",
+      "name": "Orange",
+      "symbol": "Orange",
+      "creator": "8Q3NZHdMn4GQpwSfpmPHUofwEvpRmAWb23mn2gY2yr2U",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2AY8QrVz4jDZqbXdxivNcVFvPbmJRmnjLiCLzcK8D9qf": {
+      "mint": "2AY8QrVz4jDZqbXdxivNcVFvPbmJRmnjLiCLzcK8D9qf",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": "9iwaLBQrEcSF7gLMbqvVEoM9h3x6aDnkqgSdbfVyu98f",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "D3MRQEFvAtA2YEAktHsm6AdEXBwa4nRVDJyyyPASpump": {
+      "mint": "D3MRQEFvAtA2YEAktHsm6AdEXBwa4nRVDJyyyPASpump",
+      "name": "Doggocoin",
+      "symbol": "DOGGO",
+      "creator": "DzHodQEiJTfPbqJhuL4MuvkciSnmiauSCCMKDrEh2xhb",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "DUcC1zKESfxnjuwXGVNLpbJoC8bptfaHYcLJEprpBpXC": {
+      "mint": "DUcC1zKESfxnjuwXGVNLpbJoC8bptfaHYcLJEprpBpXC",
+      "name": "Something Will Happen",
+      "symbol": "SOMETHING",
+      "creator": "dtrzJPj7yDdvm6eRqBAgxsK2sMJeD9HhBEBB3XMedXy",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "366SB85Y9kkSjTruLrqwFA4QArwmtK5BkbW2yFsKpump": {
+      "mint": "366SB85Y9kkSjTruLrqwFA4QArwmtK5BkbW2yFsKpump",
+      "name": "Pumiceorb",
+      "symbol": "PUMICEORB",
+      "creator": "3Fux5D96nYecgouqQm2tdEaW8bnHTrhAtAE2we2RKBH3",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "9e3FkizDzQ4qQpvPFytdWHW9qMBBWYAE91KpPeqYpump": {
+      "mint": "9e3FkizDzQ4qQpvPFytdWHW9qMBBWYAE91KpPeqYpump",
+      "name": "The Boss",
+      "symbol": "BOSS",
+      "creator": "7cqSJsT7AH9kvxnKhfnmWvZddD6rZmtYYVp5KBaHaTKV",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4ke9BH3fsHffT6VZXVWARD9TJK2bJXq4cjssznGfwxK8": {
+      "mint": "4ke9BH3fsHffT6VZXVWARD9TJK2bJXq4cjssznGfwxK8",
+      "name": "Solgirl",
+      "symbol": "SOLGIRL",
+      "creator": "C2nmtkfMUpnsto8CBnf7pjSkit6euxMEvCoGzTwTstSH",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "DPTHHTGHBEu6Na6YGwVox8KjgW4jntQje3nvTmJSpump": {
+      "mint": "DPTHHTGHBEu6Na6YGwVox8KjgW4jntQje3nvTmJSpump",
+      "name": "OFFLİNECAT",
+      "symbol": "OFFCAT",
+      "creator": "3X6ncApQQsSwiQUPV7qH25GhPYX7WaWw4jXB2Ncj1aD7",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8Ni7GGV5sbpKZ7yHQCznhDzQpTQGGh14QvrQdrtLpump": {
+      "mint": "8Ni7GGV5sbpKZ7yHQCznhDzQpTQGGh14QvrQdrtLpump",
+      "name": "The Skewer Dog",
+      "symbol": "SKEWER",
+      "creator": "EsbBDs2UJyT3SJVT9PuMfdh4qdHLYUKmyyPdDYjaTFcv",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4pWEc8d4riYKLrYfvuiSGSqGJX5zzPWSFd33FbgJpump": {
+      "mint": "4pWEc8d4riYKLrYfvuiSGSqGJX5zzPWSFd33FbgJpump",
+      "name": "Solana Season",
+      "symbol": "SEASON",
+      "creator": "C3BpT6pPmYXQouutiN4FPBTjgGLUKDUaoAtyBdH4B8mq",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "GzwEbiEJKpN9sPXax3EPrLZXyi7WXuHYfgA3TiP5uftD": {
+      "mint": "GzwEbiEJKpN9sPXax3EPrLZXyi7WXuHYfgA3TiP5uftD",
+      "name": "Pinkjak",
+      "symbol": "PINKJAK",
+      "creator": "C2nmtkfMUpnsto8CBnf7pjSkit6euxMEvCoGzTwTstSH",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "CAPzexQLCYzxiCGnLfqXAAfMcAghgKnCmWwmTAV1pump": {
+      "mint": "CAPzexQLCYzxiCGnLfqXAAfMcAghgKnCmWwmTAV1pump",
+      "name": "Capivara De Boa",
+      "symbol": "DEBOA",
+      "creator": "Cd5TY696AiWJLWHfmNDXZe58M3ENhRxtNWQ9CrSQZedL",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FtuANgAtkap8Kxd7FxQiDqCecNzNigAGTcUQEUX2pump": {
+      "mint": "FtuANgAtkap8Kxd7FxQiDqCecNzNigAGTcUQEUX2pump",
+      "name": "Something Will Happen",
+      "symbol": "SOMETHING",
+      "creator": "8CnksFFnMDSquuDbzjDYqJsCsiqcF8Yky7r1WLx51ZV3",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6K6uZoxQTWCCgeXc7VAiP3cuworMpXNcjpjGFbkX6y1P": {
+      "mint": "6K6uZoxQTWCCgeXc7VAiP3cuworMpXNcjpjGFbkX6y1P",
+      "name": "Muse Charm",
+      "symbol": "Charm",
+      "creator": "BNb8zB6S7U1AeuVeVy18ijvZ7Lwmz6nREukZhLnducog",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BpN4bQZBaR28ZNT5oN4qT9FuA3P7sBq6fa1dxJCiSNGL": {
+      "mint": "BpN4bQZBaR28ZNT5oN4qT9FuA3P7sBq6fa1dxJCiSNGL",
+      "name": "Singular",
+      "symbol": "SINGULAR",
+      "creator": "FMzEkdnyB1jGSvqBe5BUfagHrYBPdcUbUpic6a8JLKUf",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "5BSeWBFTiAwkyLsJvetQ2q4Lz6LbdC9kGjLAbqnXpump": {
+      "mint": "5BSeWBFTiAwkyLsJvetQ2q4Lz6LbdC9kGjLAbqnXpump",
+      "name": "Doggocoin",
+      "symbol": "DOGGO",
+      "creator": "BQfhu8sSjZkawNiEGvfYpF2tPfaDMxpLKKSpbe6yKCnb",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2XT99EKuMc4bnszAtUieEcxq4Hktx9vsy87v66ompump": {
+      "mint": "2XT99EKuMc4bnszAtUieEcxq4Hktx9vsy87v66ompump",
+      "name": "YoinkCart",
+      "symbol": "YOINKCART",
+      "creator": "57m5FgQhZDVPv4Wu9c1bPazCENus46HeghFiFGMKukx3",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "86DioThoxsxwNdMtamYL645jgidj8nYRgHX5BE7Kpump": {
+      "mint": "86DioThoxsxwNdMtamYL645jgidj8nYRgHX5BE7Kpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "3iKQtDcwMPRMUKwhMk4jQbbeUmc9GKVcqKpnrp78pump": {
+      "mint": "3iKQtDcwMPRMUKwhMk4jQbbeUmc9GKVcqKpnrp78pump",
+      "name": "XMR",
+      "symbol": "XMR",
+      "creator": "8zyn4KJS8rnEDKEDcLJFF6RUEKkk9F7dykHRMaFxtoxH",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FgtN2qA4C76Tj89cFczANqxEfccAuYT2PMDw2aFbpump": {
+      "mint": "FgtN2qA4C76Tj89cFczANqxEfccAuYT2PMDw2aFbpump",
+      "name": "GoatCoin",
+      "symbol": "GOAT",
+      "creator": "EdNcBDUFQaTxuaaiFfp5Ss4EanvuXtpGV9ZZvFFVRayd",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL",
+      "pool": "8kYsEPm4BDw2iKmXBPed1zhEu8A31PCkiy61otEj6vMz",
+      "poolSource": "GECKOTERMINAL_NEW_POOLS",
+      "poolCreatedAt": 1795986437000,
+      "snapshot": {
+        "at": 1795986484583,
+        "liquidityUsd": 386.830929485581
+      },
+      "lastMomentum": {
+        "score": 5,
+        "at": 1795986484583
+      }
+    },
+    "ChBMQYnbpLByLWxGHtg5nhv3DtdGMYjh1SdDVkqEpump": {
+      "mint": "ChBMQYnbpLByLWxGHtg5nhv3DtdGMYjh1SdDVkqEpump",
+      "name": "Sofia",
+      "symbol": "SOFIA",
+      "creator": "39AfvYTJThWrqdVjYKYmoMyXqMSv3Med6BDc3ixjHrVZ",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "3rBSryqZAzbviVujDztH2BFCmDmGDo7zFNZqSZEjpump": {
+      "mint": "3rBSryqZAzbviVujDztH2BFCmDmGDo7zFNZqSZEjpump",
+      "name": "Something Will Happen",
+      "symbol": "SOMETHING",
+      "creator": "7DcmtqnyxXv3ueKActJSbrAGLiQCh8mKg5t7y6YfbkK8",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "E1gBT6VCkjGCpEsxDZkTuEa4PUnBxVPcxj14RDtqpump": {
+      "mint": "E1gBT6VCkjGCpEsxDZkTuEa4PUnBxVPcxj14RDtqpump",
+      "name": "Meth",
+      "symbol": "METH",
+      "creator": "D3eZtjQQFLYn5UTCqg4io5r91Jy5SEcFPRitezUMuHw8",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "F8MhxKULDnCwNxmSGPjTT3FqdMDtRsh4gnBcsHo6kok1": {
+      "mint": "F8MhxKULDnCwNxmSGPjTT3FqdMDtRsh4gnBcsHo6kok1",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": "48wwFFDtFrAX1tF8jaeoX68WkwgjeeD1dpuX2u3yTBaj",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "Cv7zxGoiEc6imsiRBkvJYaLdLyxjdjpxYsCm6hcL1M4J": {
+      "mint": "Cv7zxGoiEc6imsiRBkvJYaLdLyxjdjpxYsCm6hcL1M4J",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": "DzyB5m5hmt7NDnJroubFt9HFCDSPzKashQoPcMqCT6Hb",
+      "migrationSeenAt": 1795986480359,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "6iq4LQTLvmRKJMK7jYmgZWG9Y2Usu5thTf8x5SSHpump": {
+      "mint": "6iq4LQTLvmRKJMK7jYmgZWG9Y2Usu5thTf8x5SSHpump",
+      "name": "Solana Season",
+      "symbol": "SolSZN",
+      "pool": "9b4Yo6R1Eo7i1yi8SJ8rSc9d5gwQZmRTyfPecUu7gPBJ",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1795986429000,
+      "snapshot": {
+        "at": 1795986485743,
+        "liquidityUsd": 5222.7325,
+        "volume5m": 1972.04,
+        "buys5m": 31,
+        "sells5m": 5
+      },
+      "lastMomentum": {
+        "score": 85,
+        "at": 1795986485743
+      },
+      "earlyMomentumAlertedAt": 1795986485743
     }
   },
   "stats": {
-    "runs": 7,
-    "earlyAlerts": 28,
-    "lastRun": "2026-11-29T20:48:47.836Z"
+    "runs": 8,
+    "earlyAlerts": 29,
+    "lastRun": "2026-11-29T21:08:11.371Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -8385,9 +8677,63 @@
       "signature": "2RTwVyLHaDs8eKbeQzh11F5WBN4VBC1ZEu8vXwee5gywo5sBsTKdBK2x8KW6w6Q3m13aAsxoV83s7nC8pNmPj4Bi",
       "verifiedAt": 1795985308929,
       "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "Fi2hTHkHGS79pLvajUyvSTRKJA6SffXQJL77vbwpump": {
+      "createdAt": 1795986441000,
+      "signature": "Bc4vEKefQVAsDJRFzXz3Y2R3KfmpqqFfkRrEd6bdKE7TLcKrBmsfAXvwqTSi4GSHSU3kf527WqYkmP5wHJPkXK5",
+      "verifiedAt": 1795986481004,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "5wEKZPDMrpSmbCM6yuGdygxs2cQ1TyBtw7nfh8iEpump": {
+      "createdAt": 1795986440000,
+      "signature": "JN1qzaRY9JLRH4oUP3T68YLGfHKD9PA6yX4SUxaKWuapK3WgMVNZ15mmvKcqFDvAUEgLY3GpJKsDhr4NANhkyTo",
+      "verifiedAt": 1795986481620,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "dBUZckVBKZ28QXWRdgip182K3cd7yooCCKTePjSpump": {
+      "createdAt": 1795986439000,
+      "signature": "9h53CUmrn2v6Xg9wQCG1TZZbpLd7XN288w6svRHCmkCKBUY1PGTHFQYqSsHnWCqsCLWVRFQuj8EL2n4XWrS28wr",
+      "verifiedAt": 1795986482259,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "2HDTxFEjuPRFuWkZAKmT2WP8LNJKdpXMNunDfXfypump": {
+      "createdAt": 1795986438000,
+      "signature": "EiZ1bf8xxhPLYrY2kHDrRG6WxpbVurSfqZaSmALF2HMNYf5kbXoUvW2g3rUh1kosxbsKNPir68SF5cokPmLxjg2",
+      "verifiedAt": 1795986482805,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "7pWcGuBRn2Rm5AVzAjonmENV3p4xKVXogXhTmk1rpump": {
+      "createdAt": 1795986438000,
+      "signature": "2JskZDwfAJTC4ZNDZrQjHtBs3irwW2kzXxSgTGENbNnKBbVLezPGRTNgXVckvV3EuWnCKdwe61MG46Av2tqzAMus",
+      "verifiedAt": 1795986483393,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "9pstVCzNgsaD27QrGeBbefibzaZ2sEHZ3VrHXMthpump": {
+      "createdAt": 1795986438000,
+      "signature": "574x4crLaGw35FKQJAHUeedBNZvSWqMDm9M97GkbA6GbCNgpHD1nJcLJHDYaHhjVfWbqsuyfitEVeZz3aXQEJrZK",
+      "verifiedAt": 1795986483995,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "FgtN2qA4C76Tj89cFczANqxEfccAuYT2PMDw2aFbpump": {
+      "createdAt": 1795986437000,
+      "signature": "22rfkH1yq5EPW7BVGUD85E23VUkByqXQ2eMo9MbYXxE8RrmfTd4yD3ozAZhx22B2of6tgCTYH1AxGdDSJeaXrAq1",
+      "verifiedAt": 1795986484536,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "3gi7KPcHycUiShBn3uq74fzTcnr7AHn88MLdxRhFpump": {
+      "createdAt": 1795986432000,
+      "signature": "47br499XsWnkjWJHAuVuRiRPCMSkQQgqhfrkFdQRtxbNQn8QAjPTs4hvQxrmgUGqpuLNr9MWaJedjndSjydws6h",
+      "verifiedAt": 1795986485138,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "6iq4LQTLvmRKJMK7jYmgZWG9Y2Usu5thTf8x5SSHpump": {
+      "createdAt": 1795986429000,
+      "signature": "5hvoxD2LpL84sE2EHRQEKzmEe87cPXboDsGbyAkbrj9tpzWACaU1zEGjNydhy1aqDD6w7neddMygqERN4Ye8aTBa",
+      "verifiedAt": 1795986485702,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
     }
   },
   "creatorReports": {},
   "creatorAttempts": {},
-  "lastRun": "2026-11-29T20:48:47.836Z"
+  "lastRun": "2026-11-29T21:08:11.371Z"
 }
