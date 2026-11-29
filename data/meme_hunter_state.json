@@ -816,7 +816,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974903283,
+      "creatorRetryAt": null
     },
     "7P8D3gJLoccbey9qfZy51S4MKNDZZi97eU1QYFuZpump": {
       "mint": "7P8D3gJLoccbey9qfZy51S4MKNDZZi97eU1QYFuZpump",
@@ -865,7 +867,9 @@
         "dead": 2,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974903501,
+      "creatorRetryAt": null
     },
     "7SEHVVCA2Xfq4zeXQ6DFjoUbgaADLT8fS8wHNukTpump": {
       "mint": "7SEHVVCA2Xfq4zeXQ6DFjoUbgaADLT8fS8wHNukTpump",
@@ -914,7 +918,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974909753,
+      "creatorRetryAt": null
     },
     "HnS3Eowg2hov93EPaNmtNVMiqYchRcaJHko8eiStgY4J": {
       "mint": "HnS3Eowg2hov93EPaNmtNVMiqYchRcaJHko8eiStgY4J",
@@ -963,7 +969,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974910284,
+      "creatorRetryAt": null
     },
     "EwpCp4bzQWhXxc8jDc6C6C2Godk1KE8qbZJmwGf2pump": {
       "mint": "EwpCp4bzQWhXxc8jDc6C6C2Godk1KE8qbZJmwGf2pump",
@@ -1012,7 +1020,9 @@
         "dead": 68,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974910523,
+      "creatorRetryAt": null
     },
     "r1AtoVgPsqUQTnWUrUoTAMntj72SQFPZRBHcnJGpump": {
       "mint": "r1AtoVgPsqUQTnWUrUoTAMntj72SQFPZRBHcnJGpump",
@@ -1061,7 +1071,9 @@
         "dead": 490,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974910732,
+      "creatorRetryAt": null
     },
     "9tt7PSKkWPQEaRxZrjKy6uSAzdwf7bQTwhouvMGjpump": {
       "mint": "9tt7PSKkWPQEaRxZrjKy6uSAzdwf7bQTwhouvMGjpump",
@@ -1110,7 +1122,9 @@
         "dead": 231,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974910944,
+      "creatorRetryAt": null
     },
     "AJmoar9HkreuqciYMZjW9PrQWNeUJ815XJUnXXxDpump": {
       "mint": "AJmoar9HkreuqciYMZjW9PrQWNeUJ815XJUnXXxDpump",
@@ -1159,7 +1173,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974917585,
+      "creatorRetryAt": null
     },
     "Ba8HVoRzUjuq2bEifg9AKjngtvd6Levdh3ftULabpump": {
       "mint": "Ba8HVoRzUjuq2bEifg9AKjngtvd6Levdh3ftULabpump",
@@ -1208,7 +1224,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974918169,
+      "creatorRetryAt": null
     },
     "DwPwCn9FE7XXxYXw3j5cnTYw3zuYWAfxVBtPmWmfpump": {
       "mint": "DwPwCn9FE7XXxYXw3j5cnTYw3zuYWAfxVBtPmWmfpump",
@@ -1257,7 +1275,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974918377,
+      "creatorRetryAt": null
     },
     "9BJ47L58WVtvDcREkq6pMVZ6fXqs3y6pMoMheiQrpump": {
       "mint": "9BJ47L58WVtvDcREkq6pMVZ6fXqs3y6pMoMheiQrpump",
@@ -1294,10 +1314,21 @@
         "at": 1795973916833
       },
       "devReputation": {
-        "verified": false,
+        "verified": true,
         "score": 0,
-        "reason": "API_UNAVAILABLE"
-      }
+        "launches": 28153,
+        "graduations": 687,
+        "graduationRate": 0.0244,
+        "measured": 2660,
+        "doubled": 120,
+        "tenX": 13,
+        "held": 27,
+        "dead": 1901,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "creatorReportAt": 1795974918747,
+      "creatorRetryAt": null
     },
     "364F3TU6DSndrhLtTLbnQbFiXtfU5pee4YuhvsiHpump": {
       "mint": "364F3TU6DSndrhLtTLbnQbFiXtfU5pee4YuhvsiHpump",
@@ -1334,10 +1365,21 @@
         "at": 1795973917049
       },
       "devReputation": {
-        "verified": false,
+        "verified": true,
         "score": 0,
-        "reason": "API_UNAVAILABLE"
-      }
+        "launches": 1,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "creatorReportAt": 1795974919073,
+      "creatorRetryAt": null
     },
     "5Kk2rZKppYyocxBaFfg4x95eLTwP1i3marCS8W88g3jj": {
       "mint": "5Kk2rZKppYyocxBaFfg4x95eLTwP1i3marCS8W88g3jj",
@@ -1386,7 +1428,9 @@
         "dead": 0,
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
-      }
+      },
+      "creatorReportAt": 1795974925341,
+      "creatorRetryAt": null
     },
     "93gPCntzBSCXYZtoUP9FajrRteBg3itX3BRXGq5hXWqQ": {
       "mint": "93gPCntzBSCXYZtoUP9FajrRteBg3itX3BRXGq5hXWqQ",
@@ -1421,7 +1465,23 @@
       "lastMomentum": {
         "score": 0,
         "at": 1795973917469
-      }
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 72,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "creatorReportAt": 1795974925885,
+      "creatorRetryAt": null
     },
     "HuEjSrZiPhSSPq7xji6qqyCc7QFbXyWszLUAryTHEnEv": {
       "mint": "HuEjSrZiPhSSPq7xji6qqyCc7QFbXyWszLUAryTHEnEv",
@@ -1456,7 +1516,23 @@
       "lastMomentum": {
         "score": 0,
         "at": 1795973917703
-      }
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 72,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "creatorReportAt": 1795974926118,
+      "creatorRetryAt": null
     },
     "DKDZYyjd2vibXnE2JuQjCKGPnoFJBZHUo8FEy9hhYo4s": {
       "mint": "DKDZYyjd2vibXnE2JuQjCKGPnoFJBZHUo8FEy9hhYo4s",
@@ -4908,7 +4984,9 @@
         "score": 72,
         "at": 1795970138592
       },
-      "earlyMomentumAlertedAt": 1795970138592
+      "earlyMomentumAlertedAt": 1795970138592,
+      "riskCheckAttemptAt": 1795974901348,
+      "riskCheckStatus": "RPC_UNAVAILABLE_RETRY"
     },
     "B5VxjNrBPHAFSeJMJWVQeN3N8BJW8AW9PhZtUHHbpump": {
       "mint": "B5VxjNrBPHAFSeJMJWVQeN3N8BJW8AW9PhZtUHHbpump",
@@ -4931,7 +5009,9 @@
         "score": 12,
         "at": 1795973935894
       },
-      "earlyMomentumAlertedAt": 1795972086484
+      "earlyMomentumAlertedAt": 1795972086484,
+      "riskCheckAttemptAt": 1795974902004,
+      "riskCheckStatus": "RPC_UNAVAILABLE_RETRY"
     },
     "DtnHrw6GNu6vUWtEqqBq4ePvdhEA2wq8hCJ4Lds6urZy": {
       "mint": "DtnHrw6GNu6vUWtEqqBq4ePvdhEA2wq8hCJ4Lds6urZy",
@@ -5206,7 +5286,9 @@
         "score": 12,
         "at": 1795973937981
       },
-      "earlyMomentumAlertedAt": 1795972089288
+      "earlyMomentumAlertedAt": 1795972089288,
+      "riskCheckAttemptAt": 1795974902373,
+      "riskCheckStatus": "RPC_UNAVAILABLE_RETRY"
     },
     "9iSYygwNuGMB2TYLvgbJDAqkm1fQh84wBUh4cVgYpump": {
       "mint": "9iSYygwNuGMB2TYLvgbJDAqkm1fQh84wBUh4cVgYpump",
@@ -5806,12 +5888,316 @@
       "migrationSeenAt": 1795973911294,
       "reportedPool": "pump",
       "source": "PUMPPORTAL"
+    },
+    "33GfPMUwAVm2U9BKWuXnXJFE7Ks6yTQYsKQ5X7mUpump": {
+      "mint": "33GfPMUwAVm2U9BKWuXnXJFE7Ks6yTQYsKQ5X7mUpump",
+      "name": "bloop",
+      "symbol": "bloop",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "6F1K8mXmHBxCQNJpXTKVpo6WjnTXjYiCLJnMuohNVEYv": {
+      "mint": "6F1K8mXmHBxCQNJpXTKVpo6WjnTXjYiCLJnMuohNVEYv",
+      "name": "SsrFHost",
+      "symbol": "SRFH",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Gef5hHfScE21MGySU26NgGGyVAqusaPsBveXu7Z6pump": {
+      "mint": "Gef5hHfScE21MGySU26NgGGyVAqusaPsBveXu7Z6pump",
+      "name": "American XMAS",
+      "symbol": "XMAS",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "3qhGp2fCK7Gg3iefR3S4Po3wy8ZTdzY4KiWn33Bppump": {
+      "mint": "3qhGp2fCK7Gg3iefR3S4Po3wy8ZTdzY4KiWn33Bppump",
+      "name": "FORTNITE 2",
+      "symbol": "FORTNITE2",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FZYGk6FPjTzpJtguobrxa7YhiGGXfSM5d1SoDH5pump": {
+      "mint": "FZYGk6FPjTzpJtguobrxa7YhiGGXfSM5d1SoDH5pump",
+      "name": "TikTok | Official Team",
+      "symbol": "TikTok US",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "3WynnHqfrx4WAhHo93MtfVT2TrDrxzzeX7Dfk3Xjpump": {
+      "mint": "3WynnHqfrx4WAhHo93MtfVT2TrDrxzzeX7Dfk3Xjpump",
+      "name": "NETFLIX",
+      "symbol": "NETFLIX",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "AXzZNYoNzsCDLYobYbKib1EwRYEwT7zqpFuY8kAeyHCe": {
+      "mint": "AXzZNYoNzsCDLYobYbKib1EwRYEwT7zqpFuY8kAeyHCe",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "bonk",
+      "source": "PUMPPORTAL"
+    },
+    "BE4uKGAmLJvhWnL2N7BYB7UTd8KBPJV8EQJrJHNNqMbg": {
+      "mint": "BE4uKGAmLJvhWnL2N7BYB7UTd8KBPJV8EQJrJHNNqMbg",
+      "name": "Groktimus",
+      "symbol": "GROKTIMUS",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5BAoeeVjcstwoVdFyTvi31VUPkvpm5NJwQgz8WSwrk9": {
+      "mint": "5BAoeeVjcstwoVdFyTvi31VUPkvpm5NJwQgz8WSwrk9",
+      "name": "Grok Powered Optimus",
+      "symbol": "Groktimus",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "8wgVNtbjRZuqg1M6tDHzr2TzbU6Ej41xMthPTfAbqBiZ": {
+      "mint": "8wgVNtbjRZuqg1M6tDHzr2TzbU6Ej41xMthPTfAbqBiZ",
+      "name": "Dr. Groktimus",
+      "symbol": "Groktimus",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FDPeaFAnvwQeCMYQ6ti854YPjRULuUJ3UvyrNV6Rbkb1": {
+      "mint": "FDPeaFAnvwQeCMYQ6ti854YPjRULuUJ3UvyrNV6Rbkb1",
+      "name": "Groktimus Maximus",
+      "symbol": "Groktimus",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5qcVWnTJLZMfQzV4tt1xbFKzUiLSdDNyQNkoNWyqpump": {
+      "mint": "5qcVWnTJLZMfQzV4tt1xbFKzUiLSdDNyQNkoNWyqpump",
+      "name": "TikTok | Official Team",
+      "symbol": "TikTok US",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "FttJ8pfugzT6LHzs1YgM3gF66G38YQfRKFZ1PFVpump": {
+      "mint": "FttJ8pfugzT6LHzs1YgM3gF66G38YQfRKFZ1PFVpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "BnTCDynAg2Abham1zcepfoxhD1y8E4oiFZvdFStNpump": {
+      "mint": "BnTCDynAg2Abham1zcepfoxhD1y8E4oiFZvdFStNpump",
+      "name": "Ritual",
+      "symbol": "Ritual",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4gTZ9QGWFaWAmxJJum66PM1oAXbfTD2AGgLWTNxppump": {
+      "mint": "4gTZ9QGWFaWAmxJJum66PM1oAXbfTD2AGgLWTNxppump",
+      "name": "DEMAND",
+      "symbol": "DEMAND",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "GuJxBhpWeR3ssqMZXMwWePHxNdgETFKJR18p1b1qpump": {
+      "mint": "GuJxBhpWeR3ssqMZXMwWePHxNdgETFKJR18p1b1qpump",
+      "name": "Daisy",
+      "symbol": "daisy",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "HhrB7a9vAcRDV5HK2TF7dqyifXTj8R8YsRfD3nW3pump": {
+      "mint": "HhrB7a9vAcRDV5HK2TF7dqyifXTj8R8YsRfD3nW3pump",
+      "name": "Poland",
+      "symbol": "BLP",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2Nzw5NDdCDbRMoAtMUVoJSkkFXm8pafgGPD3eNPzSFrm": {
+      "mint": "2Nzw5NDdCDbRMoAtMUVoJSkkFXm8pafgGPD3eNPzSFrm",
+      "name": "USAID",
+      "symbol": "USAID",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Dvzqmzipses45JpFud5NqUgeG8mu6pGRAEiBdRdgpump": {
+      "mint": "Dvzqmzipses45JpFud5NqUgeG8mu6pGRAEiBdRdgpump",
+      "name": "GrokTimus",
+      "symbol": "GROKTIMUS",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2J5s7sJ2PRnpnPNWDPuukC1vXAhc7pLBNJHGJ6Ep8gKK": {
+      "mint": "2J5s7sJ2PRnpnPNWDPuukC1vXAhc7pLBNJHGJ6Ep8gKK",
+      "name": "Ani",
+      "symbol": "Ani",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "BAGELX3BV2VgvzJYp3HLixoh3Qfzm82FtKJWakaRGAQk": {
+      "mint": "BAGELX3BV2VgvzJYp3HLixoh3Qfzm82FtKJWakaRGAQk",
+      "name": "Naiwa",
+      "symbol": "NAIWA",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "5TRvJccaja5rGUDbsozbpAj8vAb9tsBC9ufcmKBWYE25": {
+      "mint": "5TRvJccaja5rGUDbsozbpAj8vAb9tsBC9ufcmKBWYE25",
+      "name": "Joe",
+      "symbol": "Joe",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Bq8t7KDUF6iABDCywSLRWV9JU69TjT79qb5PLqe5pump": {
+      "mint": "Bq8t7KDUF6iABDCywSLRWV9JU69TjT79qb5PLqe5pump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "4Au4TKQxxV9Z3PctWiM2JVp4UhxgbfNKK4xAmc23F79J": {
+      "mint": "4Au4TKQxxV9Z3PctWiM2JVp4UhxgbfNKK4xAmc23F79J",
+      "name": "VVHook1",
+      "symbol": "VHK1",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "GWvD4EtiAvSXJkEGt1zZy1qNMP6jrjHKviiwYEt3pump": {
+      "mint": "GWvD4EtiAvSXJkEGt1zZy1qNMP6jrjHKviiwYEt3pump",
+      "name": "Baykus Coin",
+      "symbol": "BAYKUS",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2ARkaUsW7x9MGjB546qzwLw6dDjwJxjwCDRcBRzcBp7h": {
+      "mint": "2ARkaUsW7x9MGjB546qzwLw6dDjwJxjwCDRcBRzcBp7h",
+      "name": "SOL Tag",
+      "symbol": "SOLTAG",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "2e1oM8q1JhDBpGNjeSFASE8hjXaHT317dUSRjgwfpump": {
+      "mint": "2e1oM8q1JhDBpGNjeSFASE8hjXaHT317dUSRjgwfpump",
+      "name": "USAID",
+      "symbol": "USAID",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "GaSRsNRYBPq7xdPj3YvCsQHBk42MNp42d68wxpQjpump": {
+      "mint": "GaSRsNRYBPq7xdPj3YvCsQHBk42MNp42d68wxpQjpump",
+      "name": "The Pigeon Mayor",
+      "symbol": "Pigeon",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "EzC7a878tchLNCq3F4wi2ms9yYanzGVb5iyWXmtypump": {
+      "mint": "EzC7a878tchLNCq3F4wi2ms9yYanzGVb5iyWXmtypump",
+      "name": "PUMP GOBLIN",
+      "symbol": "$GOBLIN",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "21SLJ53jDXGHNNKRSUTutkxf1UiAPBBFariEVLEDxNyT": {
+      "mint": "21SLJ53jDXGHNNKRSUTutkxf1UiAPBBFariEVLEDxNyT",
+      "name": "SsrFHost",
+      "symbol": "SRFH",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "hQAhDAG35s7vc6drVUhkwvHmQgQ61eETNqA7DDrpump": {
+      "mint": "hQAhDAG35s7vc6drVUhkwvHmQgQ61eETNqA7DDrpump",
+      "name": "GTA 7 VII",
+      "symbol": "GTA 7 VII",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "3Re8dxdRvH6DoLdW1RGRpqaLsUAgSqoCQwSLiKZJpump": {
+      "mint": "3Re8dxdRvH6DoLdW1RGRpqaLsUAgSqoCQwSLiKZJpump",
+      "name": "FORTNITE 2",
+      "symbol": "FORTNITE2",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "62nzxMFKeaS8nGBaaNDTG2FaMRQQVZ3WkgfrVbKtpump": {
+      "mint": "62nzxMFKeaS8nGBaaNDTG2FaMRQQVZ3WkgfrVbKtpump",
+      "name": "Groktimus",
+      "symbol": "GROKTIMUS",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "ErEmpcMhrM7PQXME4GeFdMH9eVqvvKaPbY6YeZqppump": {
+      "mint": "ErEmpcMhrM7PQXME4GeFdMH9eVqvvKaPbY6YeZqppump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
+    },
+    "A1gbtvgA2etfd9SL9DnQtPHSRe8jxhG5sQUCQtQvpump": {
+      "mint": "A1gbtvgA2etfd9SL9DnQtPHSRe8jxhG5sQUCQtQvpump",
+      "name": "Captain X",
+      "symbol": "Carti",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "Cr1Ai2oQp7RoeGuLM7PGD1WBhEeWvUf441ohy74npump": {
+      "mint": "Cr1Ai2oQp7RoeGuLM7PGD1WBhEeWvUf441ohy74npump",
+      "name": "HUBBZ",
+      "symbol": "HUBBZ",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "4u6ixAmY74hizYU62hYg8UAixnVkBxhAcCC3z85WfbHN": {
+      "mint": "4u6ixAmY74hizYU62hYg8UAixnVkBxhAcCC3z85WfbHN",
+      "name": "SsrFHost",
+      "symbol": "SRFH",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump",
+      "source": "PUMPPORTAL"
+    },
+    "MdL4vbkWLtdGgLgjLdgBC1XrZDtpYFeXMTXJVxHpump": {
+      "mint": "MdL4vbkWLtdGgLgjLdgBC1XrZDtpYFeXMTXJVxHpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "migrationSeenAt": 1795974899470,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL"
     }
   },
   "stats": {
-    "runs": 3,
+    "runs": 4,
     "earlyAlerts": 11,
-    "lastRun": "2026-11-29T17:39:19.469Z"
+    "lastRun": "2026-11-29T17:55:26.118Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -6146,11 +6532,45 @@
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
+    },
+    "7FVfSdnR9VPGjMtmBP1Hz9C2DFTpoNX8gVVRmnimnGt9": {
+      "checkedAt": 1795974918377,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 28153,
+        "graduations": 687,
+        "graduationRate": 0.0244,
+        "measured": 2660,
+        "doubled": 120,
+        "tenX": 13,
+        "held": 27,
+        "dead": 1901,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "973ASVYZZcFEee8Dn5s5FpjBArYdhnJUtHomTNxbJjom": {
+      "checkedAt": 1795974918747,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 1,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 0,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
     }
   },
   "devApi": {
     "day": "2026-11-29",
-    "calls": 24
+    "calls": 26
   },
-  "lastRun": "2026-11-29T17:39:19.469Z"
+  "lastRun": "2026-11-29T17:55:26.118Z"
 }
