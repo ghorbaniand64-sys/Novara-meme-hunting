@@ -1,13 +1,13 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V2.3.1-TELEGRAM-FORMATTING';
+const VERSION = 'NOVARA-MEME-HUNTER-V2.4.0-CREATOR-REPUTATION-RPC-REPAIR';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
   telegramToken: process.env.TELEGRAM_TOKEN || '',
   chatId: process.env.NOVARA_CHAT_ID || '',
-  rpc: (process.env.SOLANA_RPC_URL || '').trim() || 'https://api.mainnet-beta.solana.com',
+  rpc: (() => { const raw=(process.env.SOLANA_RPC_URL||'').trim(); if(!raw) return 'https://api.mainnet-beta.solana.com'; try { const u=new URL(raw); if(!['https:','http:'].includes(u.protocol) || !u.hostname) throw new Error('invalid protocol/host'); return u.toString(); } catch { console.warn('[RPC_CONFIG_INVALID] SOLANA_RPC_URL is not a valid HTTP(S) URL; using public Solana mainnet RPC fallback.'); return 'https://api.mainnet-beta.solana.com'; } })(),
   pumpKey: (process.env.PUMPPORTAL_API_KEY || '').trim(),
   listenMs: Math.min(255000, Math.max(10000, Number(process.env.HUNTER_LISTEN_MS || 250000))),
   scanLimit: Math.max(10, Math.min(500, Number(process.env.HUNTER_SCAN_LIMIT || 100))),
@@ -85,6 +85,12 @@ function buildBirth(e, dev) {
     '👁️ پایش و اطلاع‌رسانی בלבד | بدون خرید، امضا یا سفارش.'
   ].filter(Boolean).join('\n');
 }
+function creatorStatusLabel(dev) {
+  if(!dev) return 'بررسی سابقه پس از هشدار انجام می‌شود';
+  if(dev.verified) return `${dev.score}/35`;
+  const labels={NO_VERIFIABLE_HISTORY:'سابقه قابل‌تأیید یافت نشد',CREATOR_MISSING:'آدرس سازنده در داده منبع موجود نیست',API_UNAVAILABLE:'دریافت اطلاعات سابقه ناموفق بود',DAILY_OR_RUN_BUDGET:'بررسی به‌دلیل محدودیت درخواست به تعویق افتاد'};
+  return labels[dev.reason] || 'وضعیت سابقه نامشخص';
+}
 function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
   const age = p.poolCreatedAt ? `${Math.max(0,(Date.now()-p.poolCreatedAt)/60000).toFixed(1)} دقیقه (طبق زمان indexer)` : 'نامشخص';
   const money = v => v == null ? 'نامشخص' : `$${Number(v).toLocaleString('en-US',{maximumFractionDigits:0})}`;
@@ -114,7 +120,7 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
     '',
     '🎯 <b>ارزیابی NOVARA</b>',
     `├ امتیاز مومنتوم: <b>${quality.score ?? '—'}/100</b>`,
-    `└ سابقه سازنده: <b>${quality.devScore == null ? 'در حال بررسی' : `${quality.devScore}/35`}</b>`,
+    `└ سابقه سازنده: <b>${esc(quality.devStatus || (quality.devScore == null ? 'بررسی پس از هشدار انجام می‌شود' : `${quality.devScore}/35`))}</b>`,
     '',
     `📡 منبع داده: <b>${esc(p.source)}</b>`,
     p.url ? `🔎 <a href="${esc(p.url)}">مشاهده استخر در DexScreener</a>` : '',
@@ -124,11 +130,13 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
   ].filter(Boolean).join('\n');
 }
 function scoreDeveloper(data) {
-  const r=data?.record||{}, w=data?.last_90_days||{};
-  const launches=Number(r.launches ?? 0), grads=Number(r.graduations ?? 0);
+  if(!data || typeof data!=='object' || (!data.record && !data.deployer && !data.last_90_days)) return {verified:false,score:0,launches:null,graduationRate:null,reason:'NO_VERIFIABLE_HISTORY'};
+  const r=data?.record||data?.deployer||{}, w=data?.last_90_days||{};
+  const launches=Number(r.launches ?? r.total_launches ?? 0), grads=Number(r.graduations ?? r.graduated ?? 0);
   const measured=Number(w.launches_measured ?? 0);
   if (!Number.isFinite(launches) || launches < 1 || !Number.isFinite(grads)) return {verified:false,score:0,launches,graduationRate:null,reason:'NO_VERIFIABLE_HISTORY'};
-  const rate=Number.isFinite(Number(r.graduation_rate)) ? Number(r.graduation_rate) : (launches ? grads/launches : 0);
+  const rawRate=r.graduation_rate ?? r.graduationRate;
+  const rate=rawRate!==undefined && rawRate!==null && Number.isFinite(Number(rawRate)) ? Number(rawRate) : (launches ? grads/launches : 0);
   const doubled=Number(w.doubled ?? 0), tenX=Number(w.ten_x ?? 0), held=Number(w.held_2x ?? 0), dead=Number(w.dead_next_day ?? 0);
   const denom=Math.max(1,measured);
   const performance=(Math.min(1,rate/0.35)*15) + (Math.min(1,(doubled+tenX)/denom/0.35)*8) + (Math.min(1,held/denom/0.12)*7);
@@ -254,14 +262,39 @@ async function lookupPool(mint) {
     return {kind:'DEX_POOL',mint,name:token?.name||'Unknown',symbol:token?.symbol||'UNKNOWN',pool:p.pairAddress||null,dex:p.dexId||'Unknown',poolCreatedAt:num(p.pairCreatedAt),liquidityUsd:num(p.liquidity?.usd),priceUsd:num(p.priceUsd),volume24h:num(p.volume?.h24),buys24h:num(p.txns?.h24?.buys),sells24h:num(p.txns?.h24?.sells),volume5m:num(p.volume?.m5),buys5m:num(p.txns?.m5?.buys),sells5m:num(p.txns?.m5?.sells),volume1h:num(p.volume?.h1),buys1h:num(p.txns?.h1?.buys),sells1h:num(p.txns?.h1?.sells),priceChange5m:num(p.priceChange?.m5),source:'DEXSCREENER_TOKEN_PAIRS',url:p.url||''};
   } catch(e) { console.warn(`[PAIR_LOOKUP_ERROR] mint=${short(mint)} ${e.message}`); return null; }
 }
+async function sendDeveloperEnrichment(mint,name,symbol,creator,dev) {
+  const status=dev.verified ? '🟢 سابقه تاریخی دریافت شد' : dev.reason==='NO_VERIFIABLE_HISTORY' ? '⚪ سابقه قابل‌تأیید پیدا نشد' : dev.reason==='CREATOR_MISSING' ? '⚪ آدرس سازنده در منبع رویداد موجود نبود' : dev.reason==='DAILY_OR_RUN_BUDGET' ? '🕒 بررسی به‌دلیل محدودیت درخواست به تعویق افتاد' : '⚠️ دریافت سابقه از منبع ناموفق بود';
+  const body=[
+    '🧬 <b>NOVARA | CREATOR HISTORY REPORT</b>',
+    '━━━━━━━━━━━━━━━━━━━━',
+    `🪙 <b>${esc(name)} ($${esc(symbol)})</b>`,
+    `Mint: <code>${esc(mint)}</code>`,
+    `Creator: <code>${esc(creator)}</code>`,
+    '', status,
+    `├ امتیاز سابقه: <b>${dev.verified?`${dev.score}/35`:'قابل محاسبه نیست'}</b>`,
+    `├ لانچ‌های ثبت‌شده: <b>${dev.launches??'نامشخص'}</b>`,
+    `├ Graduation: <b>${dev.graduationRate==null?'نامشخص':`${(dev.graduationRate*100).toFixed(1)}%`}</b>`,
+    `└ کد وضعیت: <code>${esc(dev.reason||'UNKNOWN')}</code>`,
+    '',
+    'ℹ️ نبود سابقه قابل‌تأیید به معنی کلاهبردار بودن سازنده نیست؛ فقط داده تاریخی کافی در منبع فعلی پیدا نشده است.',
+    '━━━━━━━━━━━━━━━━━━━━'
+  ].join('\n');
+  await telegram(body);
+}
+
 async function inspectTokenRisk(mint) {
-  const rpcCall = async (method, params) => fetchJson(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})},10000);
+  const rpcCall = async (method, params) => {
+    const data=await fetchJson(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})},10000);
+    if(data?.error) throw new Error(`RPC ${method}: ${data.error.message||JSON.stringify(data.error)}`);
+    return data;
+  };
   try {
     const [account,supply,largest]=await Promise.all([
       rpcCall('getAccountInfo',[mint,{encoding:'base64',commitment:'confirmed'}]),
       rpcCall('getTokenSupply',[mint,{commitment:'confirmed'}]),
       rpcCall('getTokenLargestAccounts',[mint,{commitment:'confirmed'}])
     ]);
+    if(!account?.result || !supply?.result?.value || !largest?.result?.value) throw new Error('RPC returned incomplete token account/supply/holder data');
     const raw=account?.result?.value?.data?.[0];
     let mintAuthority='نامشخص', freezeAuthority='نامشخص';
     if(raw && typeof raw==='string') {
@@ -308,6 +341,7 @@ async function sendRiskEnrichment(mint,name,symbol) {
   ].join('\n');
   await telegram(body);
   console.log(`[TOKEN_RISK_ENRICHMENT] mint=${short(mint)} ok=${r.ok} flags=${r.flags?.length??'UNKNOWN'}`);
+  return r;
 }
 
 async function processEvent(e,state,stats) {
@@ -375,22 +409,31 @@ async function main() {
   let riskChecks=0;
   for(const [mint,ev] of Object.entries(state.events)) {
     if(riskChecks>=4) break;
-    if(ev.earlyMomentumAlertedAt && !ev.riskCheckAt) {
-      riskChecks++; ev.riskCheckAt=Date.now();
-      try { await sendRiskEnrichment(mint,ev.name||'Unknown',ev.symbol||'UNKNOWN'); }
-      catch(err) { console.warn(`[TOKEN_RISK_ENRICHMENT_ERROR] mint=${short(mint)} ${err.message}`); }
+    const lastRiskAttempt=Number(ev.riskCheckAttemptAt||0);
+    if(ev.earlyMomentumAlertedAt && !ev.riskCheckAt && Date.now()-lastRiskAttempt>=30*60*1000) {
+      riskChecks++; ev.riskCheckAttemptAt=Date.now();
+      try { const result=await sendRiskEnrichment(mint,ev.name||'Unknown',ev.symbol||'UNKNOWN'); if(result?.ok) { ev.riskCheckAt=Date.now(); ev.riskCheckStatus='OK'; } else ev.riskCheckStatus='RPC_UNAVAILABLE_RETRY'; }
+      catch(err) { ev.riskCheckStatus='REPORT_DELIVERY_ERROR'; console.warn(`[TOKEN_RISK_ENRICHMENT_ERROR] mint=${short(mint)} ${err.message}`); }
     }
   }
-  // Reputation enrichment runs only after fast-lane decisions and can never suppress an alert.
+  // Creator history is checked after the fast-lane alert; its result is also sent as a separate Telegram report.
   let reputationChecked=0;
   for(const [mint,ev] of Object.entries(state.events)) {
     if(reputationChecked>=CFG.maxDevChecksPerRun) break;
-    if(ev.creator && (!ev.devReputation || ['API_UNAVAILABLE','DAILY_OR_RUN_BUDGET'].includes(ev.devReputation.reason))) {
-      const dev=await getDeveloperRecord(ev.creator,state,stats); reputationChecked++;
-      if(dev.reason!=='DAILY_OR_RUN_BUDGET') ev.devReputation=dev;
-      if(dev.verified) console.log(`[DEV_ENRICHMENT] mint=${short(mint)} score=${dev.score}/35 — informational only`);
-      else if(dev.reason==='DAILY_OR_RUN_BUDGET') stats.deferred++;
-    }
+    if(!ev.creator) continue;
+    if(ev.creatorReportAt && ev.devReputation?.reason!=='API_UNAVAILABLE') continue;
+    if(ev.creatorRetryAt && Date.now()<Number(ev.creatorRetryAt)) continue;
+    const dev=await getDeveloperRecord(ev.creator,state,stats); reputationChecked++;
+    if(dev.reason!=='DAILY_OR_RUN_BUDGET') ev.devReputation=dev;
+    if(dev.reason==='DAILY_OR_RUN_BUDGET') { stats.deferred++; continue; }
+    try {
+      await sendDeveloperEnrichment(mint,ev.name||'Unknown',ev.symbol||'UNKNOWN',ev.creator,dev);
+      ev.creatorReportAt=Date.now();
+      if(dev.reason==='API_UNAVAILABLE') ev.creatorRetryAt=Date.now()+6*60*60*1000;
+      else ev.creatorRetryAt=null;
+    } catch(err) { console.warn(`[DEV_ENRICHMENT_TELEGRAM_ERROR] mint=${short(mint)} ${err.message}`); }
+    if(dev.verified) console.log(`[DEV_ENRICHMENT] mint=${short(mint)} score=${dev.score}/35 launches=${dev.launches} — report sent`);
+    else console.log(`[DEV_ENRICHMENT] mint=${short(mint)} status=${dev.reason} — report sent`);
   }
   state.stats.runs=Number(state.stats.runs||0)+1;
   state.stats.earlyAlerts=Number(state.stats.earlyAlerts||0)+stats.earlyAlerts;
@@ -425,6 +468,9 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   const pool=buildPool({name:'Test',symbol:'TST',mint:'mint',pool:'pool',source:'TEST',liquidityUsd:0});
   assert.ok(pool.includes('EARLY MOMENTUM ALERT'));
   assert.ok(pool.includes('امتیاز مومنتوم'));
-  assert.ok(pool.includes('تضمین فروش‌پذیری')); 
+  assert.ok(pool.includes('تضمین فروش‌پذیری'));
+  assert.equal(creatorStatusLabel({verified:false,reason:'NO_VERIFIABLE_HISTORY'}),'سابقه قابل‌تأیید یافت نشد');
+  assert.equal(creatorStatusLabel({verified:false,reason:'API_UNAVAILABLE'}),'دریافت اطلاعات سابقه ناموفق بود');
+  assert.ok(buildPool({name:'T',symbol:'T',source:'TEST'},'NEW_DEX_POOL',{score:70,devStatus:'سابقه قابل‌تأیید یافت نشد'}).includes('سابقه قابل‌تأیید یافت نشد')); 
   console.log('SELF_TEST_OK');
 } else main().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
