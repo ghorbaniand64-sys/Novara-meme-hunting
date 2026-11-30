@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V3.0.0-MULTI-STAGE-MEME-HUNTER';
+const VERSION = 'NOVARA-MEME-HUNTER-V3.1.0-PRELAUNCH-FIRST-LAUNCH-INTELLIGENCE';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -38,6 +38,19 @@ function formatEventTime(value) {
     hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
   }).format(date);
   return `${fmt('Europe/Berlin')} (Europe/Berlin) | ${fmt('UTC')} UTC`;
+}
+function eventTimestamp(value) {
+  if(value===undefined||value===null||value==='') return Date.now();
+  const n=Number(value);
+  if(Number.isFinite(n)) return n<1e12?n*1000:n;
+  const parsed=Date.parse(String(value));
+  return Number.isFinite(parsed)?parsed:Date.now();
+}
+function launchStageLabel(e={}) {
+  if(e.dexPoolVerified || e.poolVerified) return 'DEX POOL VERIFIED';
+  if(e.migrationReported || e.complete===true || e.isMigrated===true) return 'MIGRATION REPORTED — DEX POOL VERIFICATION PENDING';
+  if(num(e.virtualSol)!==null || num(e.marketCapSol)!==null) return 'BONDING CURVE / LAUNCH ACTIVITY OBSERVED';
+  return 'TOKEN BIRTH OBSERVED — NO POOL VERIFIED';
 }
 function formatVirtualSol(value) {
   const n = num(value);
@@ -101,6 +114,7 @@ function buildPrelaunch(e, dev, ageMinutes) {
     `├ Mint: <code>${esc(e.mint)}</code>`,
     `├ سازنده: <code>${esc(e.creator)}</code>`,
     `├ سن Mint: <b>${ageMinutes.toFixed(1)} دقیقه</b>`,
+    `├ مرحله لانچ: <b>${esc(launchStageLabel(e))}</b>`,
     `└ وضعیت DEX: <b>هنوز استخر تأیید نشده</b>`,
     '',
     '🧠 <b>هوش سازنده</b>',
@@ -110,6 +124,7 @@ function buildPrelaunch(e, dev, ageMinutes) {
     '⚡ <b>اطلاعات لانچ‌پد</b>',
     `├ Virtual SOL: <b>${formatVirtualSol(e.virtualSol)}</b>`,
     `└ Market Cap (SOL): <b>${e.marketCapSol==null?'نامشخص':`${Number(e.marketCapSol).toFixed(3)} SOL`}</b>`,
+    `├ وضعیت منحنی عرضه: <b>${esc(e.complete===true?'تکمیل طبق فید؛ انتظار تأیید استخر': 'در حال پایش؛ تکمیل تأیید نشده')}</b>`,
     '',
     '📡 <b>منبع کشف:</b> '+esc(e.source),
     e.signature?`🔗 Signature: <code>${esc(e.signature)}</code>`:'',
@@ -353,8 +368,8 @@ async function collectLaunchEvents() {
           const d=JSON.parse(String(ev.data||''));
           const mint=String(d.mint||d.tokenAddress||d.token_address||'').trim(); if(!mint)return;
           const typ=String(d.txType||d.type||'').toLowerCase();
-          const migration=typ.includes('migrat')||Boolean(d.pool||d.poolAddress||d.pool_address);
-          events.push({kind:migration?'MIGRATION_EVENT':'TOKEN_BIRTH',mint,name:String(d.name||'Unknown').slice(0,80),symbol:String(d.symbol||'UNKNOWN').slice(0,24),creator:d.traderPublicKey||d.creator||d.user||null,uri:d.uri||null,virtualSol:num(d.vSolInBondingCurve),marketCapSol:num(d.marketCapSol),signature:d.signature||null,source:provider,eventAt:Date.now(),reportedPool:d.pool||d.poolAddress||d.pool_address||null});
+          const migration=typ.includes('migrat')||Boolean(d.pool||d.poolAddress||d.pool_address)||d.complete===true||d.isMigrated===true;
+          events.push({kind:migration?'MIGRATION_EVENT':'TOKEN_BIRTH',mint,name:String(d.name||'Unknown').slice(0,80),symbol:String(d.symbol||'UNKNOWN').slice(0,24),creator:d.traderPublicKey||d.creator||d.user||null,uri:d.uri||null,virtualSol:num(d.vSolInBondingCurve),marketCapSol:num(d.marketCapSol),complete:d.complete===true,isMigrated:d.isMigrated===true,signature:d.signature||null,source:provider,eventAt:eventTimestamp(d.timestamp??d.createdAt),reportedPool:d.pool||d.poolAddress||d.pool_address||null});
         } catch {}
       });
       ws.addEventListener('error',()=>finish('SOCKET_ERROR'));
@@ -406,10 +421,12 @@ async function processEvent(e,state,stats) {
   if(e.kind==='TOKEN_BIRTH') {
     state.events[e.mint]={...prior,mint:e.mint,name:e.name,symbol:e.symbol,creator:e.creator||prior.creator||null,firstEventAt:prior.firstEventAt||e.eventAt,source:e.source,launchEvent:e};
     state.prelaunch ||= {};
-    state.prelaunch[e.mint]={...(state.prelaunch[e.mint]||{}),mint:e.mint,creator:e.creator||prior.creator||null,firstSeenAt:state.prelaunch[e.mint]?.firstSeenAt||e.eventAt,lastEventAt:e.eventAt,name:e.name,symbol:e.symbol,source:e.source,virtualSol:e.virtualSol,marketCapSol:e.marketCapSol,signature:e.signature||null};
+    state.prelaunch[e.mint]={...(state.prelaunch[e.mint]||{}),mint:e.mint,creator:e.creator||prior.creator||null,firstSeenAt:state.prelaunch[e.mint]?.firstSeenAt||e.eventAt,lastEventAt:e.eventAt,name:e.name,symbol:e.symbol,source:e.source,uri:e.uri||prior.uri||null,virtualSol:e.virtualSol??prior.virtualSol??null,marketCapSol:e.marketCapSol??prior.marketCapSol??null,complete:e.complete===true||prior.complete===true,migrationReported:false,signature:e.signature||prior.signature||null};
     console.log(`[TOKEN_BIRTH_QUEUED] mint=${short(e.mint)} creator=${short(e.creator)} — prelaunch watch ${CFG.prelaunchWatchMinutes}m`);
   } else if(e.kind==='MIGRATION_EVENT') {
-    state.events[e.mint]={...prior,mint:e.mint,name:e.name,symbol:e.symbol,creator:e.creator||prior.creator||null,migrationSeenAt:prior.migrationSeenAt||Date.now(),reportedPool:e.reportedPool||null,source:e.source};
+    state.events[e.mint]={...prior,mint:e.mint,name:e.name,symbol:e.symbol,creator:e.creator||prior.creator||null,migrationSeenAt:prior.migrationSeenAt||e.eventAt||Date.now(),reportedPool:e.reportedPool||null,source:e.source,launchEvent:{...(prior.launchEvent||{}),...e},migrationReported:true};
+    state.prelaunch ||= {};
+    state.prelaunch[e.mint]={...(state.prelaunch[e.mint]||{}),mint:e.mint,creator:e.creator||prior.creator||null,firstSeenAt:state.prelaunch[e.mint]?.firstSeenAt||prior.firstEventAt||e.eventAt||Date.now(),lastEventAt:e.eventAt||Date.now(),name:e.name||prior.name||'Unknown',symbol:e.symbol||prior.symbol||'UNKNOWN',source:e.source,virtualSol:e.virtualSol??prior.launchEvent?.virtualSol??null,marketCapSol:e.marketCapSol??prior.launchEvent?.marketCapSol??null,complete:e.complete===true||e.isMigrated===true,migrationReported:true,reportedPool:e.reportedPool||null,signature:e.signature||null};
     console.log(`[MIGRATION_EVENT] mint=${short(e.mint)} pool=${e.reportedPool||'not-provided'} — awaiting independent DEX pool verification`);
   }
 }
@@ -418,13 +435,17 @@ async function main() {
   state.seen ||= {}; state.events ||= {}; state.stats ||= {}; state.devCache ||= {}; state.devApi ||= {}; state.mintBirths ||= {}; state.creatorReports ||= {}; state.creatorAttempts ||= {}; state.prelaunch ||= {};
   const stats={birthAlerts:0,prelaunchAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,mintAgeChecks:0,tradeFlowChecks:0,mintRejected:0,poolAgeRejected:0,devRejected:0,poolRejected:0,deferred:0,errors:0};
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
-  console.log(`[CONFIG] listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} fastLane=ON creatorGate=PRELAUNCH_OPPORTUNITY mintAgeMax=${CFG.prelaunchWatchMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m prelaunchWatch=${CFG.prelaunchWatchMinutes}m creatorMin=${CFG.minCreatorOpportunityScore}/35`);
+  console.log(`[CONFIG] MODE=PRELAUNCH_FIRST listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} priority=TOKEN_BIRTH→CREATOR_HISTORY→MIGRATION→DEX_POOL mintAgeMax=${CFG.prelaunchWatchMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m prelaunchWatch=${CFG.prelaunchWatchMinutes}m creatorMin=${CFG.minCreatorOpportunityScore}/35`);
   const feed=await collectLaunchEvents(); console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
   for(const e of feed.events) { try{await processEvent(e,state,stats);}catch(err){stats.errors++;console.error(`[EVENT_ERROR] ${err.message}`);} }
   // Creator-first prelaunch lane: only verified creators above threshold receive a Telegram opportunity alert.
   // Unknown/incomplete creator records stay in the local watch queue and do not generate noisy messages.
   let prelaunchSent=0;
-  for(const [mint,watch] of Object.entries(state.prelaunch)) {
+  const prelaunchQueue=Object.entries(state.prelaunch).sort((a,b)=>{
+    const score=x=>Number(x[1].creatorScore||state.devCache?.[x[1].creator]?.result?.score||0)+(x[1].migrationReported?100:0)+(x[1].complete?50:0);
+    return score(b)-score(a) || Number(b[1].lastEventAt||0)-Number(a[1].lastEventAt||0);
+  });
+  for(const [mint,watch] of prelaunchQueue) {
     const age=(Date.now()-Number(watch.firstSeenAt||0))/60000;
     if(age<0 || age>CFG.prelaunchWatchMinutes || watch.alertedAt || !watch.creator) continue;
     if(prelaunchSent>=CFG.maxPrelaunchAlertsPerRun) break;
@@ -432,8 +453,9 @@ async function main() {
       const dev=await getDeveloperRecord(watch.creator,state,stats);
       watch.lastCreatorCheckAt=Date.now(); watch.creatorStatus=dev.reason||'VERIFIED';
       if(dev.verified && dev.score>=CFG.minCreatorOpportunityScore) {
+        watch.creatorScore=dev.score;
         const msg=buildPrelaunch({...watch,mint},dev,age);
-        if(await telegram(msg)) { watch.alertedAt=Date.now(); watch.creatorScore=dev.score; prelaunchSent++; stats.prelaunchAlerts++; }
+        if(await telegram(msg)) { watch.alertedAt=Date.now(); prelaunchSent++; stats.prelaunchAlerts++; }
       }
     } catch(err) { console.warn(`[PRELAUNCH_CREATOR_CHECK] mint=${short(mint)} ${err.message}`); }
   }
@@ -522,7 +544,7 @@ async function main() {
   for(const [mint,v] of Object.entries(state.prelaunch)) if(Number(v.firstSeenAt||0)<Date.now()-CFG.prelaunchWatchMinutes*60000) delete state.prelaunch[mint];
   for(const [mint,v] of Object.entries(state.events)) if(Number(v.earlyMomentumAlertedAt||v.poolAlertedAt||v.migrationSeenAt||v.firstEventAt||0)<cutoff) delete state.events[mint];
   await saveState(state);
-  console.log(`${VERSION} END | feedEvents=${feed.events.length} prelaunchAlerts=${stats.prelaunchAlerts} profiles=${stats.profilesSeen} poolCandidates=${discovered.items.filter(x=>x.kind==='DEX_POOL').length} scanned=${scanned} earlyAlerts=${stats.earlyAlerts} devEnrichmentChecks=${stats.devChecks} mintAgeRejected=${stats.mintRejected} poolAgeRejected=${stats.poolAgeRejected} mintAgeChecks=${stats.mintAgeChecks} marketFiltered=${stats.poolRejected} deferredRechecks=${stats.deferred} errors=${stats.errors} elapsed=${Math.round((Date.now()-started)/1000)}s`);
+  console.log(`${VERSION} END | feedEvents=${feed.events.length} prelaunchQueue=${Object.keys(state.prelaunch).length} prelaunchAlerts=${stats.prelaunchAlerts} profiles=${stats.profilesSeen} poolCandidates=${discovered.items.filter(x=>x.kind==='DEX_POOL').length} scanned=${scanned} earlyAlerts=${stats.earlyAlerts} devEnrichmentChecks=${stats.devChecks} mintAgeRejected=${stats.mintRejected} poolAgeRejected=${stats.poolAgeRejected} mintAgeChecks=${stats.mintAgeChecks} marketFiltered=${stats.poolRejected} deferredRechecks=${stats.deferred} errors=${stats.errors} elapsed=${Math.round((Date.now()-started)/1000)}s`);
   for(const e of discovered.errors) console.log(`[DISCOVERY_WARNING] ${e}`);
 }
 if(process.env.HUNTER_SELF_TEST==='1') {
@@ -538,6 +560,11 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.ok(birth.includes('اعتبار سازنده'));
   const pre=buildPrelaunch({name:'Test',symbol:'TST',mint:'mint',creator:'creator',source:'TEST',virtualSol:30000000000,marketCapSol:10},{verified:true,score:28,launches:20,graduationRate:0.4,measured:15},3.5);
   assert.ok(pre.includes('PRE-LAUNCH CREATOR OPPORTUNITY') && pre.includes('هنوز استخر تأیید نشده') && pre.includes('۳.۵')===false);
+  assert.equal(launchStageLabel({virtualSol:30000000000}), 'BONDING CURVE / LAUNCH ACTIVITY OBSERVED');
+  assert.equal(launchStageLabel({migrationReported:true}), 'MIGRATION REPORTED — DEX POOL VERIFICATION PENDING');
+  assert.equal(launchStageLabel({poolVerified:true}), 'DEX POOL VERIFIED');
+  assert.ok(Math.abs(eventTimestamp('2026-12-01T10:00:00Z')-Date.parse('2026-12-01T10:00:00Z'))<1);
+  assert.equal(eventTimestamp(1700000000),1700000000000);
   const dev=scoreDeveloper({record:{launches:10,graduations:4,graduation_rate:0.4},last_90_days:{launches_measured:10,doubled:4,ten_x:1,held_2x:2,dead_next_day:1}});
   assert.ok(dev.verified && dev.score>0 && dev.score<=35);
   const pctDev=scoreDeveloper({record:{launches:100,graduations:1,graduationRatePct:0.7},last_90_days:{launches_measured:31,doubled:0,ten_x:0,held_2x:0,dead_next_day:20}});
