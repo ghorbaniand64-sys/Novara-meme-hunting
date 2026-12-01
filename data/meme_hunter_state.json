@@ -11150,9 +11150,9 @@
     }
   },
   "stats": {
-    "runs": 16,
+    "runs": 17,
     "earlyAlerts": 39,
-    "lastRun": "2026-12-01T11:56:08.129Z"
+    "lastRun": "2026-12-01T16:23:05.468Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -13504,6 +13504,96 @@
       "signature": "34eutmqkYsCjogCHtD8SxjqEWKX3pcRMhobhdBajnQanmv728JubfdDrZfdgUaFeF8CZ8GikiieMmZe4rQ8WU1Qc",
       "verifiedAt": 1796126163896,
       "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "F4MwgoozUUiUCwHwcdnS6rKLCfifdibP8W4RQNk1rkTn": {
+      "createdAt": 1796142019000,
+      "signature": "4is33P2wzvofN26mN61GLGiXrFvbESPhGZQt2z5Cs8hqG2cpb4NFuXb9hXjYkHStqs7Ud9dSWPiHPAkhQyFqWMwr",
+      "verifiedAt": 1796142041906,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "EZV1e37RHfxooo4uPKHSGGdo69cTs6o6kqSxRX4dpump": {
+      "createdAt": 1796142014000,
+      "signature": "5bN6TqeUTPcoyVuUpKfddzhefhsu5RW9buhxGwnX6Zs3igxt9hRgkRvfYrNbkpfJNHjTnVVriyFke4dBTxcfYtY1",
+      "verifiedAt": 1796142051089,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "GjN4vRuwVfjWYWjsqXWiRKoFarJP9p5Rvf5pZ5J7ZD52": {
+      "createdAt": 1796142003000,
+      "signature": "2SD65AfRfipucLevDN5EdFfawGYLF7PCRHamgxS8SgRuSEdwNNGaChkAbc58CSEwk1m6HutTd81WbbVccj12EHRy",
+      "verifiedAt": 1796142060707,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "5W82XadSbzamNJHYD1J8g7XJJVihoTrxvt71SKokpump": {
+      "createdAt": 1796142001000,
+      "signature": "4MXDBJjmuBxJ4oVpRDhaEV6Fd7ztmx8sSrmSAoF9pE4hqXeiycpm6Nz1M9YetdZ8gXwiVU46FPs8BGGDHr1XgU12",
+      "verifiedAt": 1796142070387,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "Cthm4wTsc7ogjRtD8gr5p4cJK4H3sWzbXb6jX8aupump": {
+      "createdAt": 1796142001000,
+      "signature": "5CKDPa1HBg7NuVDRVCub3NRrddkCj4oU4sDz3csJciQm77pyFfTGLPAvE5TB7DmR5uiJgE17dhD3KmyFELQvPYQK",
+      "verifiedAt": 1796142080588,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "53YLPgyMNnCYDWbNYGV8zT3BBe9ApYnZoVoKQCjepump": {
+      "createdAt": 1796141996000,
+      "signature": "2wVFMQz9Y4yp97U1DdWdnsyQbsdZFVHVXcNn2QNJ3MfkggYrARWKRFtqyueireksaPdjW6fWNiSMynqi1QuxjEgX",
+      "verifiedAt": 1796142109014,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "2QRt8oMJnsZQxKvYkkzBhiie42mUMTyrbKrBumEfLoat": {
+      "createdAt": 1796141995000,
+      "signature": "4e2DJ72vw3AhoCJpxKSHptq3kdL6j6KKf6M13PgLeff58md6iWvTGg5M1Q2eYgmff2AoATwZWvrELeuqAVFNvPco",
+      "verifiedAt": 1796142116804,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "2Q2iL9sqab1wz19wTEtA9YsP7frrYkpjqfXT1Eeppump": {
+      "createdAt": 1796141995000,
+      "signature": "23ba6MejPJx4Sk3RLJU2NacGuvhjAYrvRy1i7vmjYG5NPZz6rCVbA9RXYcGriyHXNxozGLfJvMoWtySNxwbgznhE",
+      "verifiedAt": 1796142125045,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "6mZdni7pAKKPw4K5J4admjwWH1hKwR3o42nitWKLpump": {
+      "createdAt": 1796141992000,
+      "signature": "HBnmQ3w61FbY9pMSKtiuwgpUDzHR58zyHdmrYs2JsrrRZNBqHtQJpui9JuRY717QarQrM2m7NMYePTKdhVHphCJ",
+      "verifiedAt": 1796142135192,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "2kvQabvT8QkkGrPQUotwgLC4Yo8qNHRskisT4fzqpump": {
+      "createdAt": 1796141990000,
+      "signature": "QNkY5GjDmuAAnzfn6Gbgny2oVymxWySDkJStNbzd6s9pcfjV5n1xxTHECYjPmxEhc5DAscSrDxift2ZtFrtS1QZ",
+      "verifiedAt": 1796142144225,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "4Va1ibgK4KwApoTrPybQ4AY6BcUzqJ4c2BQA9bQXpump": {
+      "createdAt": 1796141989000,
+      "signature": "GpKdEkZ7EX4V85XPYft332JNvXz3pJ7YPJ7uvT6RRUs6x719DpG7BZqsLeFLJ7vqXDhzd6TxDLbDDfhdyeFcDNd",
+      "verifiedAt": 1796142151864,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "2Lyv8vXDpNVef4n9Cam7SMQq26GiSakNAG9cF4xMpump": {
+      "createdAt": 1796141989000,
+      "signature": "33S8hqFntYoNg3eey4CyACaNkpwb5PiRDnhvofmvY5mFuy5tY8ZpZXtVZ7QtFAHHEwCFvCWoT5gLL2otfoC9TzYD",
+      "verifiedAt": 1796142158733,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "EYTbNyLLUp3pXcE7vbV93e1LXUhKiBHg5Gzm5N2icZD2": {
+      "createdAt": 1796141986000,
+      "signature": "5i7TXEWsgeFjJL6MZ1aWRxkLYnK1Fm5MSAeiR5iKz3a8wcyonwUroaRV4ixCBCo2hvJqQVeikkigKjuPJRdsFLPB",
+      "verifiedAt": 1796142165898,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "9RrzzBe2ZUPJnT8aq53KNW4bJz1EzTrP9nitPvdvpump": {
+      "createdAt": 1796141986000,
+      "signature": "4CuYW4WH7yQAZzdSPsk3UQHAWUxiYF2WSkzAnTFVUYvt14mopPSTzbf8ZnBxrCgW5HiHRzVvDuyLgpjKmrTG6a64",
+      "verifiedAt": 1796142174160,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "GkvB8XHstWnxL3XZPVHsucr3FNaxBdT1jurtkUh7aMrf": {
+      "createdAt": 1796141984000,
+      "signature": "2AHF8FchK3Lup2nZ1f2XzrUyFgRqMKqbtVi4mpwexATYSFnASbtpbKxFw8mFoABLvngTHBmBgYosm4fUP8egFU4E",
+      "verifiedAt": 1796142180996,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY"
     }
   },
   "creatorReports": {},
@@ -13721,5 +13811,5 @@
     }
   },
   "prelaunch": {},
-  "lastRun": "2026-12-01T11:56:08.129Z"
+  "lastRun": "2026-12-01T16:23:05.468Z"
 }
