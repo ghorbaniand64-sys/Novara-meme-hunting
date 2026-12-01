@@ -11147,12 +11147,183 @@
         "at": 1796126162722
       },
       "earlyMomentumAlertedAt": 1796126162722
+    },
+    "AXwyZcPVstGvL3N1FikqhFqYp56byWMGfrRUjnGui72z": {
+      "mint": "AXwyZcPVstGvL3N1FikqhFqYp56byWMGfrRUjnGui72z",
+      "name": "Fortnite Inu",
+      "symbol": "FI",
+      "pool": "3BahcBjUYxcHMjzkNTLNsCF9PN8wtNQX4vCAD2vUY6EQ",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142745000,
+      "snapshot": {
+        "at": 1796142869839,
+        "liquidityUsd": 24134.2838,
+        "volume5m": 789.3,
+        "buys5m": 21,
+        "sells5m": 6
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 20,
+        "uniqueSellers": 5,
+        "buyTrades": 21,
+        "sellTrades": 6,
+        "trades": 27,
+        "buyVolumeUsd": 768.069957914442,
+        "sellVolumeUsd": 21.413999587453436,
+        "netFlowUsd": 746.6559583269886,
+        "netFlowRatio": 0.9457519069666416,
+        "sampledAt": 1796142869839,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 87,
+        "at": 1796142869839
+      },
+      "earlyMomentumAlertedAt": 1796142869839
+    },
+    "iWVWUnXrj4cy6UkYpxfeKo2YRQaEguT5JbB1Ytypump": {
+      "mint": "iWVWUnXrj4cy6UkYpxfeKo2YRQaEguT5JbB1Ytypump",
+      "name": "coinpluscoin",
+      "symbol": "COINPLUS",
+      "pool": "HgWGeiBNTcZiivUEXZsQYbg9vWhbNxmyXVFfFY8edqK8",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142740000,
+      "snapshot": {
+        "at": 1796142871701,
+        "liquidityUsd": 1749.4387,
+        "volume5m": 364.14,
+        "buys5m": 12,
+        "sells5m": 8
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 12,
+        "uniqueSellers": 8,
+        "buyTrades": 12,
+        "sellTrades": 8,
+        "trades": 20,
+        "buyVolumeUsd": 244.18601509026394,
+        "sellVolumeUsd": 120.44076092630303,
+        "netFlowUsd": 123.74525416396091,
+        "netFlowRatio": 0.33937511533255715,
+        "sampledAt": 1796142871701,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 68,
+        "at": 1796142871701
+      },
+      "earlyMomentumAlertedAt": 1796142871701
+    },
+    "GdRcEwBqTsZqmQnkSpxEtfy4qz8uKRjFrFTDRRgnpump": {
+      "mint": "GdRcEwBqTsZqmQnkSpxEtfy4qz8uKRjFrFTDRRgnpump",
+      "name": "Solana Pepe",
+      "symbol": "SEPE",
+      "pool": "AiAX4c9sNtzTB5u2T5nkD7VBS8eqrvbnsjHmVCEByvtT",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142733000,
+      "snapshot": {
+        "at": 1796142881557,
+        "liquidityUsd": 11985.92,
+        "volume5m": 20174.8,
+        "buys5m": 434,
+        "sells5m": 337
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 92,
+        "at": 1796142881557
+      },
+      "earlyMomentumAlertedAt": 1796142881557
+    },
+    "2C5gLjfHiovGUpTTSugnU8fscnRBtKR6E9Eh7yPLboeU": {
+      "mint": "2C5gLjfHiovGUpTTSugnU8fscnRBtKR6E9Eh7yPLboeU",
+      "name": "Jensen Huang Coin",
+      "symbol": "JENSEN",
+      "pool": "EuSY6BQdQs1QXbu5YeipgEzc7yjHNMZjnd1y97dkQgPW",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142724000,
+      "snapshot": {
+        "at": 1796142922607,
+        "liquidityUsd": 32594.9,
+        "volume5m": 7786.89,
+        "buys5m": 281,
+        "sells5m": 49
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 97,
+        "at": 1796142922607
+      },
+      "earlyMomentumAlertedAt": 1796142922607
+    },
+    "AS638EhTK5LwQbFHSR75gzMfhoatTtExFRwfnasbKYAr": {
+      "mint": "AS638EhTK5LwQbFHSR75gzMfhoatTtExFRwfnasbKYAr",
+      "name": "Solana Pepe",
+      "symbol": "SEPE",
+      "pool": "2gfnVxeWZAeiewNgmk3ow6PUawUyCyejYSNRKvezJdFz",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142721000,
+      "snapshot": {
+        "at": 1796142934237,
+        "liquidityUsd": 36169.4881,
+        "volume5m": 565.84,
+        "buys5m": 15,
+        "sells5m": 3
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 77,
+        "at": 1796142934237
+      },
+      "earlyMomentumAlertedAt": 1796142934237
+    },
+    "7yQDKc4XvPx5sNRFToCbyUthuSYtaaPkBJQSUCynSV2u": {
+      "mint": "7yQDKc4XvPx5sNRFToCbyUthuSYtaaPkBJQSUCynSV2u",
+      "name": "DacityCoin",
+      "symbol": "DCTY",
+      "pool": "5LKfPAinuTZF1dQ2NTGqd69SZNri46Q5ze4vmi8L3MW9",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142716000,
+      "snapshot": {
+        "at": 1796142936651,
+        "liquidityUsd": 28972.3967,
+        "volume5m": 1094.06,
+        "buys5m": 8,
+        "sells5m": 1
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 77,
+        "at": 1796142936651
+      },
+      "earlyMomentumAlertedAt": 1796142936651
+    },
+    "37i3E9mh2suvKtLGop2hWvrfKUzd9ZvFPEmRnZHGpump": {
+      "mint": "37i3E9mh2suvKtLGop2hWvrfKUzd9ZvFPEmRnZHGpump",
+      "name": "SOUL",
+      "symbol": "$OUL",
+      "pool": "HBGSXoEqvjw6mQbefEevCTuVs81N9zMQnFr9qAw9R47R",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796142707000,
+      "snapshot": {
+        "at": 1796142952634,
+        "liquidityUsd": 2803.4942,
+        "volume5m": 781.59,
+        "buys5m": 57,
+        "sells5m": 47
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 72,
+        "at": 1796142952634
+      },
+      "earlyMomentumAlertedAt": 1796142952634
     }
   },
   "stats": {
-    "runs": 17,
-    "earlyAlerts": 39,
-    "lastRun": "2026-12-01T16:23:05.468Z"
+    "runs": 18,
+    "earlyAlerts": 46,
+    "lastRun": "2026-12-01T16:39:43.632Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -13594,6 +13765,222 @@
       "signature": "2AHF8FchK3Lup2nZ1f2XzrUyFgRqMKqbtVi4mpwexATYSFnASbtpbKxFw8mFoABLvngTHBmBgYosm4fUP8egFU4E",
       "verifiedAt": 1796142180996,
       "source": "SOLANA_MINT_SIGNATURE_HISTORY"
+    },
+    "AXwyZcPVstGvL3N1FikqhFqYp56byWMGfrRUjnGui72z": {
+      "createdAt": 1796142745000,
+      "signature": "5XgUnR67im1S7yFpYT9cFUc8T2fTJGCSwv3qpNyiaz88U92bt6Jdp7wJM7wUChsBn5C2JaPgLpC78HFmt2GbRX4f",
+      "verifiedAt": 1796142869445,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 131
+    },
+    "iWVWUnXrj4cy6UkYpxfeKo2YRQaEguT5JbB1Ytypump": {
+      "createdAt": 1796142740000,
+      "signature": "94Lr2RS1FpxrcTZxDWiukbyFJS4kv42RBokDAUEnNoFRetVxomnxrEi2cGC2zfVNa5hJakvN6uTY6z4Awih2j98",
+      "verifiedAt": 1796142871313,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 182
+    },
+    "GEN2UNnh8VALjaeDQNxHydPkCqYNeBQqwLgFo6CJpump": {
+      "createdAt": 1796142735000,
+      "signature": "2qBgdwqgbHtcFKaNVyUUYKZb9ZxZTNrM4W712KU9Uu5gEeSLWmSZHwKPAxWdc9S7iLCWvmUiD2HBkvASpBgMYnAj",
+      "verifiedAt": 1796142872563,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 7
+    },
+    "8eVnTGa81wCHfghH9ykiDCKrT5gHzr49Ltrecbq8qPHK": {
+      "createdAt": 1796142734000,
+      "signature": "JvrFhPtLaUKDVyrUM4tGaXCfq9MxFaVA9BsSBCe4Nj3eUK6kozYreaDbu6YPEUuSGRZuHSDvavxobRwJQAxPSHa",
+      "verifiedAt": 1796142873381,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 2
+    },
+    "GdRcEwBqTsZqmQnkSpxEtfy4qz8uKRjFrFTDRRgnpump": {
+      "createdAt": 1796142637000,
+      "signature": "5VpqXVsnneMEsfjv1GWU8Y9WvXephaFowtn5iqSjPDEpcLm9Uoi4eaZAxfXBgx4utCY5eJt9iTmdHXQ8ox7qSyMx",
+      "verifiedAt": 1796142875136,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 6,
+      "historySignatures": 5196
+    },
+    "FK5NhbTBcULGZKqiYhYbyNzxrmxio1vmfc6QXpwFpump": {
+      "createdAt": 1796142733000,
+      "signature": "2nU2xR2eNZCzJ9DC7thfUku19HoHjicCETSgm3iuZPr1eYiieeaF76XhSYQjLZRCtBwQdVTRhx8TgKq5JKFFdzWw",
+      "verifiedAt": 1796142884394,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 409
+    },
+    "5N13HyTZqnXJbSHwndrSQoLfXzH2FWb1sZkqnquZDZJr": {
+      "createdAt": 1796142730000,
+      "signature": "Fyyprd4ch8AHyEzoWfefqg2kE5Qvtno3iWGGvr5tKS7R2Fa9ETmLFqS9Usn42cWQaX98bEtQXjw8RbGJ51RSKjN",
+      "verifiedAt": 1796142891487,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 264
+    },
+    "9hMRKPVaQ2kxt2it84RZsoSwTyA2xfkcW5GuVmPSpump": {
+      "createdAt": 1796142728000,
+      "signature": "3WTvJBodbRa3mgFRubonf3v8BMLMbzRY2BmXUDQJpL2qHuuSA1AgVYLs2fdjxgMw3KYoxjjdUNAbi4fBmeWFtz8u",
+      "verifiedAt": 1796142898557,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 153
+    },
+    "k7HL5e29fwt5anRsXTazDKp5fLTDy6mLc3xbwATpump": {
+      "createdAt": 1796142725000,
+      "signature": "3wCi8iVTsmsXymG46bMQ2NahW6WmRv8oepYrhm7QDfWySd49WAkVG46KPLtZGQdDYJzXEDZyR6sxVsHQ9sAPoKHq",
+      "verifiedAt": 1796142908112,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 3,
+      "historySignatures": 2114
+    },
+    "2C5gLjfHiovGUpTTSugnU8fscnRBtKR6E9Eh7yPLboeU": {
+      "createdAt": 1796142722000,
+      "signature": "4aB4b1ickP6SeLjKsULYBBT6hT6yzvoYyHnbcGMdTkJL2rtXn2agLULL6C2MgQiwHiXqzuzMd66pYNJy1oLFaEWw",
+      "verifiedAt": 1796142916176,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 502
+    },
+    "5DxePs8ZmPcJ8g4wY8rBhneVTa5xabLy9V2itV5Vpump": {
+      "createdAt": 1796142708000,
+      "signature": "5zWQTi24L5727Ua4QNrF9kDB25Dq3UgGXukiDujF9oy4SCTvAVayAEtVHEkB2JH6CPyy22FfdxXw66FHTbA2VGQk",
+      "verifiedAt": 1796142924438,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 3
+    },
+    "H1eX2987rwDD3wHNoBd5skzXyUfJPavjJLtRFzKt2NL3": {
+      "createdAt": 1796142721000,
+      "signature": "67Lv5dAmuZAbetMXFt3wjPAkorNzPpsF2nJm5232Cnq8ff2FZXdLZ89PtzdEyWCaJoptQzrVSV8RLTUue4CdGd6d",
+      "verifiedAt": 1796142926422,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 94
+    },
+    "AS638EhTK5LwQbFHSR75gzMfhoatTtExFRwfnasbKYAr": {
+      "createdAt": 1796142721000,
+      "signature": "3GwDTGpBEkLsYVjHDLEuSFH6aUrcYykwnv45nS434k3MKPDVLjCtgceBs4EB3S7yeoULXTXt4vECJUpWSe6ummbf",
+      "verifiedAt": 1796142934177,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 23
+    },
+    "DgVsYNx1Zx1eKiUGXcMf5Q6gqAVWBAwcXa2N2KQv6WK2": {
+      "createdAt": 1796142717000,
+      "signature": "3h6sSkEMhz9PWaTknquZWiM2ceba2BKK9UA5Rz25R4sYa2t2D7vSDL5Hs4UgnsGKGbLhQNeaZwQj3dyvsYaDBK4d",
+      "verifiedAt": 1796142936047,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 2,
+      "historySignatures": 1674
+    },
+    "7yQDKc4XvPx5sNRFToCbyUthuSYtaaPkBJQSUCynSV2u": {
+      "createdAt": 1796142716000,
+      "signature": "2TrwEQqTA1vhpFZsTeQKk61rErzY39WAr53ZgEZonyCuRKKDgRKwh7EAjFDZXd7y2edU5wxM5CiArymYauZE2Kqi",
+      "verifiedAt": 1796142936614,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 14
+    },
+    "8MaUxVSUrsjjhniZRaofy3qyzqjMSCVPQbJVJAGUpump": {
+      "createdAt": 1796142715000,
+      "signature": "5xv1TnbmfFsqrof4kn6ZvvuyUbM3hCsCS9w92Fy1h27A6WFVQCFrLJMgFdGqAsHLL5JanheNmALeWwrkZm3KmcSp",
+      "verifiedAt": 1796142937553,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 131
+    },
+    "BVNDXtkxcB53oWWSs9REdbVbRVjDaWaCELPovJ5jpump": {
+      "createdAt": 1796142710000,
+      "signature": "5HNL8UoMHRNVUUNenGWtiUcgcwwXywdvZsKQfQ9V2isFpj29UmaKCKWdhhXYCfd8ty1fWfn5yCaeGyc7VmsN9A55",
+      "verifiedAt": 1796142951401,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 351
+    },
+    "DiTRZ3WpcKrrU2qy5YAbc8PNogcARZKES66ZQwuvpump": {
+      "createdAt": 1796142709000,
+      "signature": "eY5L3gGqvatCsEh77K5PFCSrYtdQGzPHgvxeLuso4nJMz2WSPLL2x6c82RXUtkavNcyZdcYhz6kmpShY78yKkZG",
+      "verifiedAt": 1796142952064,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 405
+    },
+    "37i3E9mh2suvKtLGop2hWvrfKUzd9ZvFPEmRnZHGpump": {
+      "createdAt": 1796142707000,
+      "signature": "v8pWzhKwfg3gJ81her1bVHvVTd8j7Zynr24769JH9kugNSTNJqzqY5X38C4jDg8w3yGVGQkT7kYs6A8q4gjVE5s",
+      "verifiedAt": 1796142952576,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 104
+    },
+    "9Cvi9d79jZP9XvQbGdUooCUkLWQLmsmhWBWirfvCpump": {
+      "createdAt": 1796141816000,
+      "signature": "2cAjfGaqME3RAciidwGj9Afdv1nDC8hjXX92XHn9V2Mj4SwhySFrC9TD4CV7VjHtG7J3xpzus8Dj7cp7bZKRfDji",
+      "verifiedAt": 1796142976400,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 11,
+      "historySignatures": 10045
+    },
+    "8dqDUyLorLowmvoZkTaqH4GZGy7kjgJC2sAizLhCDfHU": {
+      "createdAt": 1796139525000,
+      "signature": "5zfMN5xiaXaGnXg7EL3fTRuKpt2Fhz86kyoLYrZ1UJFxBGAF53xZcw3SP92rQwHSss6RN6K1f8bKRz3vQxi1M9c1",
+      "verifiedAt": 1796142989231,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 9,
+      "historySignatures": 8115
+    },
+    "8psfjWzZQBLa7vGpBDkYN8EnLbrG1u4GhjKKXpMDpump": {
+      "createdAt": 1796139989000,
+      "signature": "oM1aEVymksP63Qendi7kjkLzpx3kpQb1dqJHCtK3TQWrfAYAe1wSi5FFGa4p4ThAq5rKAwfwaD49cxFc3pLDZ5i",
+      "verifiedAt": 1796143001230,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 8,
+      "historySignatures": 7258
+    },
+    "EqMGN8exwmGMGhkyfj4P2KL7SxyNFPR1LJccpZwJpump": {
+      "createdAt": 1796137328000,
+      "signature": "37PRZsV9YorAiM7B9WWPWtJs9QBczuyn7Cga2sdkYnhzP5vZ2Vh1FbqvYjZeWN4tWJipemL3pLoDbvCoErGDGVkf",
+      "verifiedAt": 1796143013355,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 7,
+      "historySignatures": 6343
+    },
+    "28NPnhzZ1tnp4XA8hQF6RMx2xSzyFct8DoVinAcLpump": {
+      "createdAt": 1796137815000,
+      "signature": "3XuZjNNKjyvRA6aGSPXQzcSU4vDdyhXmDTdABeE7YJC5fmP3vqEtvjd9LqSZJhpiUWA5STV5EqW9Le9rKBg4Dc1k",
+      "verifiedAt": 1796143040435,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 10,
+      "historySignatures": 9512
+    },
+    "B5CAEE1zt4LahWSdBiixZBVPWoMVHbC2AwyC5ZDnpump": {
+      "createdAt": 1796056572000,
+      "signature": "5MaBMbXtCTsxNyR4zR6xDsmh2YAxJfpd9qrRmE4ffQU72tJaV1YSUwQrbx33sKHWNKDEQgArUDf4jiGpehMSH5VM",
+      "verifiedAt": 1796143114615,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 12,
+      "historySignatures": 11421
+    },
+    "GioBf4w8CKrgVZBo3x5eriZi2eAtbzF3ZYyfL1jxdyXE": {
+      "createdAt": 1793965799000,
+      "signature": "3LcfW6jHjBhW5GQfm9VKtg4uoqxMkRMUA5CEcdkeaDQ6j856ry72PWB5P5CBjtQXsaLjNSP15JpfyLGfaC86jjtJ",
+      "verifiedAt": 1796143169740,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 561
+    },
+    "GypauPHXHwqFMp2RhPKBvTq9qqmYUbBXvUSmsXbgpump": {
+      "createdAt": 1796050247000,
+      "signature": "2ED7NkN87pL6zc5nVrRK5Fh1sCeGAiUXfcYgw9sVeTjkQJaWTe9Qhw6WXFM9dTSLgbiLGQsuU9aZx5WK3bfQGJxa",
+      "verifiedAt": 1796143183632,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 11,
+      "historySignatures": 10929
     }
   },
   "creatorReports": {},
@@ -13811,5 +14198,5 @@
     }
   },
   "prelaunch": {},
-  "lastRun": "2026-12-01T16:23:05.468Z"
+  "lastRun": "2026-12-01T16:39:43.632Z"
 }
