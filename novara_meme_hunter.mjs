@@ -7,7 +7,20 @@ const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_h
 const CFG = {
   telegramToken: process.env.TELEGRAM_TOKEN || '',
   chatId: process.env.NOVARA_CHAT_ID || '',
-  rpc: (() => { const raw=(process.env.SOLANA_RPC_URL||'').trim(); if(!raw) return 'https://api.mainnet-beta.solana.com'; try { const u=new URL(raw); if(!['https:','http:'].includes(u.protocol) || !u.hostname) throw new Error('invalid protocol/host'); return u.toString(); } catch { console.warn('[RPC_CONFIG_INVALID] SOLANA_RPC_URL is not a valid HTTP(S) URL; using public Solana mainnet RPC fallback.'); return 'https://api.mainnet-beta.solana.com'; } })(),
+  rpc: (() => {
+    const raw=(process.env.SOLANA_RPC_URL||'').trim();
+    if(!raw) { console.warn('[RPC_CONFIG_MISSING] SOLANA_RPC_URL is empty; using public Solana RPC fallback (rate-limited).'); return 'https://api.mainnet-beta.solana.com'; }
+    try {
+      const u=new URL(raw);
+      if(!['https:','http:'].includes(u.protocol) || !u.hostname || /\\s/.test(raw)) throw new Error('invalid protocol/host/whitespace');
+      return u.toString();
+    } catch {
+      console.warn('[RPC_CONFIG_INVALID] SOLANA_RPC_URL must be a complete https:// or http:// endpoint; using public Solana RPC fallback (rate-limited).');
+      return 'https://api.mainnet-beta.solana.com';
+    }
+  })(),
+  rpcHistoryMaxPages: Math.max(1,Math.min(30,Number(process.env.HUNTER_RPC_HISTORY_MAX_PAGES||12))),
+  rpcRetryCount: Math.max(0,Math.min(5,Number(process.env.HUNTER_RPC_RETRIES||3))),
   pumpKey: (process.env.PUMPPORTAL_API_KEY || '').trim(),
   listenMs: Math.min(255000, Math.max(10000, Number(process.env.HUNTER_LISTEN_MS || 250000))),
   scanLimit: Math.max(10, Math.min(500, Number(process.env.HUNTER_SCAN_LIMIT || 100))),
@@ -66,21 +79,58 @@ async function loadState() {
 }
 async function saveState(s) { await fs.mkdir(path.dirname(STATE_FILE), {recursive:true}); await fs.writeFile(STATE_FILE, JSON.stringify(s,null,2)+'\n'); }
 async function fetchJson(url, options={}, timeout=12000) {
-  const c = new AbortController(); const t = setTimeout(()=>c.abort(),timeout);
-  try { const r = await fetch(url,{...options,signal:c.signal,headers:{accept:'application/json',...(options.headers||{})}}); if(!r.ok) throw new Error(`HTTP ${r.status} ${url}`); return await r.json(); }
-  finally { clearTimeout(t); }
+  let lastError;
+  for(let attempt=0;attempt<=CFG.rpcRetryCount;attempt++) {
+    const c=new AbortController(), t=setTimeout(()=>c.abort(),timeout);
+    try {
+      const r=await fetch(url,{...options,signal:c.signal,headers:{accept:'application/json',...(options.headers||{})}});
+      if(!r.ok) {
+        const retryable=r.status===429||r.status===408||r.status>=500;
+        const error=new Error(`HTTP ${r.status} ${url}`);
+        if(!retryable||attempt>=CFG.rpcRetryCount) throw error;
+        const retryAfter=Number(r.headers.get('retry-after'));
+        await sleep(Number.isFinite(retryAfter)&&retryAfter>0?Math.min(15000,retryAfter*1000):Math.min(12000,900*(2**attempt)));
+        lastError=error; continue;
+      }
+      return await r.json();
+    } catch(e) {
+      lastError=e;
+      const retryable=e.name==='AbortError'||/fetch failed|network|socket|ECONNRESET|ETIMEDOUT/i.test(e.message||'');
+      if(!retryable||attempt>=CFG.rpcRetryCount) throw e;
+      await sleep(Math.min(10000,700*(2**attempt)));
+    } finally { clearTimeout(t); }
+  }
+  throw lastError||new Error('HTTP_REQUEST_FAILED');
 }
 async function getVerifiedMintBirth(mint, state) {
   const cached=state.mintBirths?.[mint];
   if(cached?.createdAt && cached.source==='SOLANA_MINT_SIGNATURE_HISTORY') return cached;
-  const data=await fetchJson(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSignaturesForAddress',params:[mint,{limit:1000,commitment:'finalized'}]})},10000);
-  if(data?.error) throw new Error(`RPC getSignaturesForAddress: ${data.error.message||JSON.stringify(data.error)}`);
-  const signatures=data?.result;
-  if(!Array.isArray(signatures)||signatures.length===0) throw new Error('MINT_SIGNATURE_HISTORY_EMPTY');
-  if(signatures.length>=1000) throw new Error('MINT_SIGNATURE_HISTORY_TRUNCATED');
-  const oldest=signatures[signatures.length-1];
+  const limit=1000; let before=null, oldest=null, page=0, total=0;
+  // getSignaturesForAddress is newest-first. Walk backwards with `before` until
+  // the RPC returns a short page; a full first page is NOT proof of truncation.
+  while(page<CFG.rpcHistoryMaxPages) {
+    const config={limit,commitment:'finalized'};
+    if(before) config.before=before;
+    const data=await fetchJson(CFG.rpc,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'getSignaturesForAddress',params:[mint,config]})},15000);
+    if(data?.error) throw new Error(`RPC getSignaturesForAddress: ${data.error.message||JSON.stringify(data.error)}`);
+    const signatures=data?.result;
+    if(!Array.isArray(signatures)||signatures.length===0) {
+      if(!oldest) throw new Error('MINT_SIGNATURE_HISTORY_EMPTY');
+      break;
+    }
+    total+=signatures.length;
+    oldest=signatures[signatures.length-1];
+    page++;
+    if(signatures.length<limit) break;
+    before=oldest.signature;
+    if(!before) throw new Error('MINT_SIGNATURE_HISTORY_CURSOR_MISSING');
+  }
   if(!oldest?.blockTime || !Number.isFinite(Number(oldest.blockTime))) throw new Error('MINT_CREATION_BLOCKTIME_UNAVAILABLE');
-  const result={createdAt:Number(oldest.blockTime)*1000,signature:oldest.signature||null,verifiedAt:Date.now(),source:'SOLANA_MINT_SIGNATURE_HISTORY'};
+  // If every allowed page was full, the oldest observed signature may not be
+  // the mint's first-ever signature. Do not label it a verified birth time.
+  if(page>=CFG.rpcHistoryMaxPages && total>=limit*CFG.rpcHistoryMaxPages)
+    throw new Error('MINT_SIGNATURE_HISTORY_LIMIT_REACHED');
+  const result={createdAt:Number(oldest.blockTime)*1000,signature:oldest.signature||null,verifiedAt:Date.now(),source:'SOLANA_MINT_SIGNATURE_HISTORY',historyPages:page,historySignatures:total};
   state.mintBirths ||= {}; state.mintBirths[mint]=result;
   return result;
 }
@@ -436,6 +486,7 @@ async function main() {
   const stats={birthAlerts:0,prelaunchAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,mintAgeChecks:0,tradeFlowChecks:0,mintRejected:0,poolAgeRejected:0,devRejected:0,poolRejected:0,deferred:0,errors:0};
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
   console.log(`[CONFIG] MODE=PRELAUNCH_FIRST listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} priority=TOKEN_BIRTH→CREATOR_HISTORY→MIGRATION→DEX_POOL mintAgeMax=${CFG.prelaunchWatchMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m prelaunchWatch=${CFG.prelaunchWatchMinutes}m creatorMin=${CFG.minCreatorOpportunityScore}/35`);
+  console.log(`[RPC] endpointHost=${new URL(CFG.rpc).host} historyMaxPages=${CFG.rpcHistoryMaxPages} retries=${CFG.rpcRetryCount}${CFG.rpc.includes('mainnet-beta.solana.com')?' WARNING=PUBLIC_RPC_RATE_LIMITED':''}`);
   const feed=await collectLaunchEvents(); console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
   for(const e of feed.events) { try{await processEvent(e,state,stats);}catch(err){stats.errors++;console.error(`[EVENT_ERROR] ${err.message}`);} }
   // Creator-first prelaunch lane: only verified creators above threshold receive a Telegram opportunity alert.
@@ -485,6 +536,7 @@ async function main() {
       let mintBirth=state.mintBirths[item.mint]||null;
       if(!mintBirth) { stats.mintAgeChecks++; mintBirth=await getVerifiedMintBirth(item.mint,state); }
       const mintDecision=ageDecision(mintBirth.createdAt,CFG.prelaunchWatchMinutes);
+      if(mintDecision==='UNVERIFIED') { stats.deferred++; console.log(`[MINT_AGE_DEFERRED] mint=${short(item.mint)} reason=AGE_NOT_VERIFIED_RETRY_NEXT_RUN`); continue; }
       if(mintDecision!=='FRESH') { stats.mintRejected++; console.log(`[REJECT_MINT_AGE] mint=${short(item.mint)} decision=${mintDecision} max=${CFG.prelaunchWatchMinutes}m`); continue; }
       const found=await lookupPool(item.mint);
       const pool=found ? {...item,...found,liquidityUsd:found.liquidityUsd??item.liquidityUsd,volume24h:found.volume24h??item.volume24h,buys24h:found.buys24h??item.buys24h,sells24h:found.sells24h??item.sells24h,volume5m:found.volume5m,buys5m:found.buys5m,sells5m:found.sells5m,volume1h:found.volume1h,buys1h:found.buys1h,sells1h:found.sells1h,priceChange5m:found.priceChange5m,poolCreatedAt:found.poolCreatedAt??item.poolCreatedAt} : (item.kind==='DEX_POOL'?item:null);
@@ -528,8 +580,13 @@ async function main() {
         }
         console.log(`[EARLY_MOMENTUM] mint=${short(item.mint)} score=${momentum.score}/100 eligible=true sent=${sent} liq=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} deltaTx5m=${momentum.deltaTx??'BASELINE'} volume5m=${momentum.volume5m??'UNKNOWN'}`);
       } else if(!prior.earlyMomentumAlertedAt) {
-        stats.poolRejected++;
-        console.log(`[EARLY_FILTERED] mint=${short(item.mint)} score=${momentum.score}/100 threshold=${CFG.minPoolScore} liquidity=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} growthTx5m=${momentum.deltaTx??'BASELINE'} volume5m=${momentum.volume5m??'UNKNOWN'} sellDominated=${momentum.sellDominated} reason=${!momentum.enoughData?'INSUFFICIENT_5M_MARKET_DATA':momentum.sellDominated?'SELL_DOMINATED':'MOMENTUM_BELOW_THRESHOLD'}`);
+        if(!momentum.enoughData && !momentum.sellDominated) {
+          stats.deferred++;
+          console.log(`[EARLY_RECHECK_QUEUED] mint=${short(item.mint)} score=${momentum.score}/100 reason=INSUFFICIENT_5M_MARKET_DATA — snapshot retained for next run`);
+        } else {
+          stats.poolRejected++;
+          console.log(`[EARLY_FILTERED] mint=${short(item.mint)} score=${momentum.score}/100 threshold=${CFG.minPoolScore} liquidity=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} growthTx5m=${momentum.deltaTx??'BASELINE'} volume5m=${momentum.volume5m??'UNKNOWN'} sellDominated=${momentum.sellDominated} reason=${momentum.sellDominated?'SELL_DOMINATED':'MOMENTUM_BELOW_THRESHOLD'}`);
+        }
       }
       state.events[item.mint]=next;
     } catch(e) {stats.errors++;console.error(`[FAST_LANE_ERROR] ${short(item.mint)} ${e.message}`);}
