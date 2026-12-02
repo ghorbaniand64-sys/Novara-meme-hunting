@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V3.2.0-INSTANT-TOKEN-BIRTH-ALERTS';
+const VERSION = 'NOVARA-MEME-HUNTER-V3.2.2-IRAN-CALENDAR-CREATOR-INTELLIGENCE';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -46,11 +46,13 @@ const short = v => v ? `${String(v).slice(0,6)}…${String(v).slice(-5)}` : '—
 function formatEventTime(value) {
   const date = new Date(value);
   if (!Number.isFinite(date.getTime())) return 'نامشخص';
-  const fmt = (timeZone) => new Intl.DateTimeFormat('en-GB', {
-    timeZone, day:'2-digit', month:'2-digit', year:'numeric',
-    hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+  const dateText = new Intl.DateTimeFormat('fa-IR-u-ca-persian-nu-latn', {
+    timeZone:'Asia/Tehran', year:'numeric', month:'2-digit', day:'2-digit'
   }).format(date);
-  return `${fmt('Europe/Berlin')} (Europe/Berlin) | ${fmt('UTC')} UTC`;
+  const timeText = new Intl.DateTimeFormat('fa-IR-u-nu-latn', {
+    timeZone:'Asia/Tehran', hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+  }).format(date);
+  return `${dateText} | ${timeText} (به وقت ایران)`;
 }
 function eventTimestamp(value) {
   if(value===undefined||value===null||value==='') return Date.now();
@@ -68,9 +70,15 @@ function launchStageLabel(e={}) {
 function formatVirtualSol(value) {
   const n = num(value);
   if (n === null) return 'نامشخص';
-  // Pump launch feeds report vSolInBondingCurve in lamports (1 SOL = 1e9 lamports).
-  const sol = n / 1e9;
-  return `${sol.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4})} SOL`;
+  // PumpPortal reports vSolInBondingCurve in SOL units (not lamports).
+  return `${n.toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4})} SOL`;
+}
+function creatorProfile(state, address) {
+  if (!address) return {tokenCount:0, firstSeenAt:null, lastSeenAt:null, repeat:false, names:[]};
+  const records = Object.values(state.events || {}).filter(x => x && x.creator === address);
+  const names = [...new Set(records.map(x => `${x.name || 'Unknown'} ($${x.symbol || 'UNKNOWN'})`))].slice(0,4);
+  const times = records.map(x => Number(x.firstEventAt || x.birthAlertedAt || 0)).filter(Number.isFinite).filter(x=>x>0);
+  return {tokenCount:records.length, firstSeenAt:times.length?Math.min(...times):null, lastSeenAt:times.length?Math.max(...times):null, repeat:records.length>1, names};
 }
 
 async function loadState() {
@@ -184,11 +192,14 @@ function buildPrelaunch(e, dev, ageMinutes) {
   ].filter(Boolean).join('\n');
 }
 
-function buildBirth(e, dev=null) {
+function buildBirth(e, dev=null, profile=null) {
   const verified=Boolean(dev?.verified);
   const creatorStatus=verified
     ? `${dev.score}/35 | ${dev.launches} لانچ | Graduation ${dev.graduationRate==null?'نامشخص':`${(dev.graduationRate*100).toFixed(1)}%`}`
-    : (dev?.reason==='CREATOR_MISSING' || !e.creator ? 'آدرس سازنده در رویداد موجود نیست' : 'در انتظار بررسی سابقه سازنده');
+    : (dev?.reason==='CREATOR_MISSING' || !e.creator ? 'آدرس سازنده در رویداد موجود نیست' : 'بررسی سابقه پس از ارسال هشدار در حال انجام است');
+  const p=profile || {tokenCount:0,repeat:false,names:[]};
+  const creatorActivity = !e.creator ? 'اطلاعات سازنده در دسترس نیست' :
+    `${p.tokenCount||1} توکن مشاهده‌شده در سوابق NOVARA${p.repeat?' | سازنده پرتکرار':''}`;
   return [
     '🟠 <b>NOVARA  |  INSTANT TOKEN BIRTH</b>',
     '━━━━━━━━━━━━━━━━━━━━',
@@ -199,22 +210,24 @@ function buildBirth(e, dev=null) {
     `├ Mint: <code>${esc(e.mint)}</code>`,
     `└ سازنده: <code>${esc(e.creator)}</code>`,
     '',
-    '⚡ <b>اطلاعات رویداد لانچ</b>',
-    `├ زمان دریافت: ${formatEventTime(e.eventAt)}`,
+    '⚡ <b>رویداد ایجاد توکن</b>',
+    `├ زمان دریافت: <b>${formatEventTime(e.eventAt)}</b>`,
     `├ مرحله: <b>${esc(launchStageLabel(e))}</b>`,
     `├ Virtual SOL: <b>${formatVirtualSol(e.virtualSol)}</b>`,
-    `└ Market Cap (SOL): <b>${e.marketCapSol == null ? 'نامشخص' : `${num(e.marketCapSol).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4})} SOL`}</b>`,
+    `└ Market Cap: <b>${e.marketCapSol == null ? 'نامشخص' : `${num(e.marketCapSol).toLocaleString('en-US', {minimumFractionDigits:2, maximumFractionDigits:4})} SOL`}</b>`,
     '',
-    '🧠 <b>اعتبار سازنده</b>',
-    `└ وضعیت: <b>${esc(creatorStatus)}</b>`,
-    'منبع سابقه: pumpdata.fun (در صورت دسترسی)',
+    '🧠 <b>پروفایل سازنده</b>',
+    `├ فعالیت در NOVARA: <b>${esc(creatorActivity)}</b>`,
+    `└ سابقه تاریخی: <b>${esc(creatorStatus)}</b>`,
+    p.repeat && p.names?.length ? `توکن‌های مشاهده‌شده: ${esc(p.names.join('، '))}` : '',
+    'منبع سابقه تاریخی: PumpData (در صورت دسترسی)',
     '',
     `📡 منبع رویداد: <b>${esc(e.source)}</b>`,
-    e.signature ? `🔗 Signature: <code>${esc(e.signature)}</code>` : '',
+    e.signature ? `🔗 تراکنش: <code>${esc(e.signature)}</code>` : '',
     '━━━━━━━━━━━━━━━━━━━━',
-    '⚠️ هشدار در لحظه دریافت رویداد تولد ارسال شده است؛ این پیام به معنی وجود استخر DEX، نقدشوندگی یا امکان فروش نیست.',
-    '👁️ فقط پایش و اطلاع‌رسانی | بدون خرید، امضا یا سفارش.'
-  ].filter(Boolean).join('\\n');
+    '⚠️ دریافت رویداد ایجاد به معنی وجود استخر DEX، نقدشوندگی یا امکان فروش نیست.',
+    '👁️ پایش و اطلاع‌رسانی | بدون خرید، امضا یا سفارش.'
+  ].filter(Boolean).join('\n');
 }
 
 function creatorStatusLabel(dev) {
@@ -428,7 +441,7 @@ async function collectLaunchEvents(onEvent=null) {
           const d=JSON.parse(String(ev.data||''));
           const mint=String(d.mint||d.tokenAddress||d.token_address||'').trim(); if(!mint)return;
           const migration=isMigrationFeedEvent(d);
-          const event={kind:migration?'MIGRATION_EVENT':'TOKEN_BIRTH',mint,name:String(d.name||'Unknown').slice(0,80),symbol:String(d.symbol||'UNKNOWN').slice(0,24),creator:d.traderPublicKey||d.creator||d.user||null,uri:d.uri||null,virtualSol:num(d.vSolInBondingCurve),marketCapSol:num(d.marketCapSol),complete:d.complete===true,isMigrated:d.isMigrated===true,signature:d.signature||null,source:provider,eventAt:eventTimestamp(d.timestamp??d.createdAt),reportedPool:d.poolAddress||d.pool_address||(migration?d.pool:null)||null};
+          const event={kind:migration?'MIGRATION_EVENT':'TOKEN_BIRTH',mint,name:String(d.name||'Unknown').slice(0,80),symbol:String(d.symbol||'UNKNOWN').slice(0,24),creator:d.traderPublicKey||d.creator||d.user||null,uri:d.uri||null,virtualSol:num(d.vSolInBondingCurve??d.virtualSol??d.virtual_sol),marketCapSol:num(d.marketCapSol??d.market_cap_sol),complete:d.complete===true,isMigrated:d.isMigrated===true,signature:d.signature||null,source:provider,eventAt:eventTimestamp(d.timestamp??d.createdAt),reportedPool:d.poolAddress||d.pool_address||(migration?d.pool:null)||null};
           events.push(event);
           // Process as soon as the websocket frame arrives. Do not buffer for the end
           // of the 250-second listening window before sending the birth notification.
@@ -491,7 +504,7 @@ async function processEvent(e,state,stats) {
     const current=state.events[e.mint];
     if(!current.birthAlertedAt) {
       try {
-        const sent=await telegram(buildBirth(e,null),true);
+        const sent=await telegram(buildBirth(e,null,creatorProfile(state,e.creator)),true);
         if(sent) {
           current.birthAlertedAt=Date.now();
           current.birthTelegramMessageId=sent.message_id;
@@ -538,8 +551,7 @@ async function main() {
       watch.creatorEnrichedAt=Date.now();
       event.devReputation=dev;
       if(event.birthTelegramMessageId) {
-        const original=buildBirth(event.launchEvent||{...watch,mint,eventAt:watch.firstSeenAt},null);
-        const updated=buildBirth(event.launchEvent||{...watch,mint,eventAt:watch.firstSeenAt},dev);
+        const updated=buildBirth(event.launchEvent||{...watch,mint,eventAt:watch.firstSeenAt},dev,creatorProfile(state,watch.creator));
         try {
           await editTelegramMessage(event.birthTelegramMessageId,updated);
           console.log(`[BIRTH_CREATOR_ENRICHED] mint=${short(mint)} status=${dev.verified?`${dev.score}/35`:dev.reason}`);
@@ -652,9 +664,17 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.equal(isMigrationFeedEvent({txType:'migrate',pool:'pump'}),true);
   const birth=buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'},{score:25,launches:5,graduationRate:0.4});
   assert.ok(birth.includes('INSTANT TOKEN BIRTH'));
-  assert.ok(birth.includes('Europe/Berlin'));
-  assert.equal(formatVirtualSol(30000000000), '30.00 SOL');
-  assert.ok(birth.includes('اعتبار سازنده'));
+  assert.ok(birth.includes('به وقت ایران'));
+  assert.ok(birth.includes('۱۴۰۵') || birth.includes('1405') || birth.includes('۲۰۲۶') || birth.includes('2026')); 
+  assert.equal(formatVirtualSol(30), '30.00 SOL');
+  assert.equal(formatVirtualSol(null), 'نامشخص');
+  assert.equal(formatVirtualSol(0), '0.00 SOL');
+  const profileState={events:{a:{creator:'same',name:'A',symbol:'A',firstEventAt:1000},b:{creator:'same',name:'B',symbol:'B',firstEventAt:2000},c:{creator:'other',name:'C',symbol:'C',firstEventAt:3000}}};
+  const repeated=creatorProfile(profileState,'same');
+  assert.equal(repeated.tokenCount,2); assert.equal(repeated.repeat,true);
+  assert.ok(formatEventTime(Date.parse('2026-12-02T21:21:42Z')).includes('به وقت ایران'));
+
+  assert.ok(birth.includes('پروفایل سازنده'));
   assert.ok(buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'},null).includes('آدرس سازنده در رویداد موجود نیست'));
   const pre=buildPrelaunch({name:'Test',symbol:'TST',mint:'mint',creator:'creator',source:'TEST',virtualSol:30000000000,marketCapSol:10},{verified:true,score:28,launches:20,graduationRate:0.4,measured:15},3.5);
   assert.ok(pre.includes('PRE-LAUNCH CREATOR OPPORTUNITY') && pre.includes('هنوز استخر تأیید نشده') && pre.includes('۳.۵')===false);
