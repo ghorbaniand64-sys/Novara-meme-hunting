@@ -402,12 +402,18 @@ async function samplePoolTrades(poolAddress) {
   } catch(e){ console.warn(`[TRADE_FLOW_UNAVAILABLE] pool=${short(poolAddress)} ${e.message}`); return null; }
 }
 
-async function collectLaunchEvents() {
+function isMigrationFeedEvent(data={}) {
+  const type=String(data.txType||data.type||'').toLowerCase();
+  // PumpPortal may include a generic `pool: 'pump'` field on CREATE events.
+  // A pool/program label is not proof of migration; classify only explicit migration signals.
+  return type==='migrate' || type.includes('migration') || data.complete===true || data.isMigrated===true;
+}
+async function collectLaunchEvents(onEvent=null) {
   const provider = CFG.pumpKey ? 'PUMPPORTAL' : 'PUMPDEV_FREE';
   const endpoint = CFG.pumpKey ? `wss://pumpportal.fun/api/data?api-key=${encodeURIComponent(CFG.pumpKey)}` : 'wss://pumpdev.io/ws';
   if(typeof WebSocket === 'undefined') return {events:[],status:'WEBSOCKET_UNAVAILABLE',provider};
   return new Promise(resolve => {
-    const events=[]; let done=false, ws, timer;
+    const events=[]; let done=false, ws, timer; let eventChain=Promise.resolve();
     const finish = status => { if(done)return; done=true; clearTimeout(timer); try{ws?.close();}catch{} resolve({events,status,provider}); };
     try {
       ws = new WebSocket(endpoint);
@@ -417,14 +423,17 @@ async function collectLaunchEvents() {
         if(CFG.pumpKey) ws.send(JSON.stringify({method:'subscribeMigration'}));
         console.log(`[LAUNCH_FEED_OPEN] provider=${provider} listen=${CFG.listenMs}ms`);
       });
-      ws.addEventListener('message',ev=>{
+      ws.addEventListener('message',async ev=>{
         try {
           const d=JSON.parse(String(ev.data||''));
           const mint=String(d.mint||d.tokenAddress||d.token_address||'').trim(); if(!mint)return;
-          const typ=String(d.txType||d.type||'').toLowerCase();
-          const migration=typ.includes('migrat')||Boolean(d.pool||d.poolAddress||d.pool_address)||d.complete===true||d.isMigrated===true;
-          events.push({kind:migration?'MIGRATION_EVENT':'TOKEN_BIRTH',mint,name:String(d.name||'Unknown').slice(0,80),symbol:String(d.symbol||'UNKNOWN').slice(0,24),creator:d.traderPublicKey||d.creator||d.user||null,uri:d.uri||null,virtualSol:num(d.vSolInBondingCurve),marketCapSol:num(d.marketCapSol),complete:d.complete===true,isMigrated:d.isMigrated===true,signature:d.signature||null,source:provider,eventAt:eventTimestamp(d.timestamp??d.createdAt),reportedPool:d.pool||d.poolAddress||d.pool_address||null});
-        } catch {}
+          const migration=isMigrationFeedEvent(d);
+          const event={kind:migration?'MIGRATION_EVENT':'TOKEN_BIRTH',mint,name:String(d.name||'Unknown').slice(0,80),symbol:String(d.symbol||'UNKNOWN').slice(0,24),creator:d.traderPublicKey||d.creator||d.user||null,uri:d.uri||null,virtualSol:num(d.vSolInBondingCurve),marketCapSol:num(d.marketCapSol),complete:d.complete===true,isMigrated:d.isMigrated===true,signature:d.signature||null,source:provider,eventAt:eventTimestamp(d.timestamp??d.createdAt),reportedPool:d.poolAddress||d.pool_address||(migration?d.pool:null)||null};
+          events.push(event);
+          // Process as soon as the websocket frame arrives. Do not buffer for the end
+          // of the 250-second listening window before sending the birth notification.
+          if(onEvent) { eventChain=eventChain.then(()=>onEvent(event)).catch(err=>{ console.error('[EVENT_PROCESS_CHAIN_ERROR] '+err.message); }); await eventChain; }
+        } catch(e) { console.warn('[LAUNCH_FEED_MESSAGE_ERROR] '+e.message); }
       });
       ws.addEventListener('error',()=>finish('SOCKET_ERROR'));
       ws.addEventListener('close',()=>finish('SOCKET_CLOSED'));
@@ -508,8 +517,8 @@ async function main() {
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
   console.log(`[CONFIG] MODE=PRELAUNCH_FIRST listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} priority=TOKEN_BIRTH→CREATOR_HISTORY→MIGRATION→DEX_POOL mintAgeMax=${CFG.prelaunchWatchMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m prelaunchWatch=${CFG.prelaunchWatchMinutes}m creatorMin=${CFG.minCreatorOpportunityScore}/35`);
   console.log(`[RPC] endpointHost=${new URL(CFG.rpc).host} historyMaxPages=${CFG.rpcHistoryMaxPages} retries=${CFG.rpcRetryCount}${CFG.rpc.includes('mainnet-beta.solana.com')?' WARNING=PUBLIC_RPC_RATE_LIMITED':''}`);
-  const feed=await collectLaunchEvents(); console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
-  for(const e of feed.events) { try{await processEvent(e,state,stats);}catch(err){stats.errors++;console.error(`[EVENT_ERROR] ${err.message}`);} }
+  const feed=await collectLaunchEvents(async e=>{ try { await processEvent(e,state,stats); await saveState(state); } catch(err) { stats.errors++; console.error(`[EVENT_ERROR] ${err.message}`); } });
+  console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
   // Creator history is enrichment only: it never gates or delays the instant birth alert.
   // If a birth message exists, edit that same message when historical data becomes available.
   let prelaunchSent=0;
@@ -639,6 +648,8 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.equal(ageDecision(Date.now()-14*60000,15),'FRESH');
   assert.equal(ageDecision(Date.now()-15*60000,15),'TOO_OLD');
   assert.equal(ageDecision(null,15),'UNVERIFIED');
+  assert.equal(isMigrationFeedEvent({txType:'create',pool:'pump'}),false);
+  assert.equal(isMigrationFeedEvent({txType:'migrate',pool:'pump'}),true);
   const birth=buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'},{score:25,launches:5,graduationRate:0.4});
   assert.ok(birth.includes('INSTANT TOKEN BIRTH'));
   assert.ok(birth.includes('Europe/Berlin'));

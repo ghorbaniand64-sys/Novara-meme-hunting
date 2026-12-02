@@ -8,7 +8,7 @@ const CHAT = process.env.NOVARA_CHAT_ID || '';
 const STATE_FILE = path.resolve(process.env.TON_HUNTER_STATE_FILE || 'data/ton_jetton_state.json');
 const LIMIT = Math.max(50, Math.min(256, Number(process.env.TON_HUNTER_SCAN_LIMIT || 256)));
 const MAX_ALERTS = Math.max(1, Math.min(30, Number(process.env.TON_HUNTER_MAX_ALERTS_PER_RUN || 20)));
-const FRESH_MINUTES = Math.max(5, Math.min(180, Number(process.env.TON_HUNTER_MAX_AGE_MINUTES || 60)));
+const FRESH_MINUTES = Math.max(5, Math.min(1440, Number(process.env.TON_HUNTER_MAX_AGE_MINUTES || 1440)));
 const esc = v => String(v ?? '—').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const short = v => v ? String(v).slice(0,7)+'…'+String(v).slice(-5) : '—';
 const asNum = v => v == null || v === '' || !Number.isFinite(Number(v)) ? null : Number(v);
@@ -132,16 +132,19 @@ async function main() {
       try { createdAt = await getCreationTime(token.address); }
       catch (e) { console.warn('[TON_CREATION_TIME_UNVERIFIED] ' + short(token.address) + ' ' + e.message); }
       const ageMinutes = createdAt ? (now-createdAt)/60000 : null;
-      if (ageMinutes == null || ageMinutes < 0 || ageMinutes > FRESH_MINUTES) {
+      // A newly indexed master must not disappear silently just because the indexer
+      // cannot resolve its first transaction yet. Only a VERIFIED old deployment is
+      // excluded by the freshness window; unknown age is explicitly labelled in alert.
+      if (ageMinutes != null && (ageMinutes < 0 || ageMinutes > FRESH_MINUTES)) {
         unverified++;
         state.seen[token.address] = { firstObservedAt:now, createdAt, baseline:false, notFresh:true, lastLt:token.lastLt };
-        console.log('[TON_MASTER_NOT_ALERTED] ' + short(token.address) + ' age=' + (ageMinutes == null ? 'UNVERIFIED' : ageMinutes.toFixed(1)+'m'));
+        console.log('[TON_MASTER_NOT_ALERTED] ' + short(token.address) + ' age=' + ageMinutes.toFixed(1)+'m');
         continue;
       }
       const dex = await getDexInfo(token.address);
       await sendTelegram(buildAlert(token,createdAt,dex,ageMinutes));
       sent++;
-      state.seen[token.address] = { firstObservedAt:now, createdAt, baseline:false, alertedAt:now, lastLt:token.lastLt };
+      state.seen[token.address] = { firstObservedAt:now, createdAt, baseline:false, alertedAt:now, ageUnverified:ageMinutes==null, lastLt:token.lastLt };
       if (sent >= MAX_ALERTS) break;
     }
   }
@@ -155,6 +158,7 @@ if (process.env.HUNTER_SELF_TEST === '1') {
   const assert = (await import('node:assert/strict')).default;
   assert.equal(extractMasters({jetton_masters:[{address:'EQ'+'a'.repeat(44),admin_address:'admin',total_supply:'100',mintable:false}]}).length,1);
   assert.equal(extractMasters({jetton_masters:[]}).length,0);
+  assert.equal(FRESH_MINUTES >= 1440, true);
   assert.ok(buildAlert({name:'Example',symbol:'EX',address:'EQ'+'a'.repeat(44),admin:'admin',supply:'100',mintable:false},Date.now(),null,1).includes('TON JETTON EARLY DISCOVERY'));
   console.log('TON_JETTON_SELF_TEST_OK');
 } else main().catch(e => { console.error('[TON_HUNTER_FATAL] ' + (e.stack || e)); process.exitCode=1; });
