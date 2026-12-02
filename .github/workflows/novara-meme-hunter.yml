@@ -1,4 +1,4 @@
-name: NOVARA Meme Hunter — Real-Time Early Momentum (Solana)
+name: NOVARA Meme Hunter — Real-Time Early Momentum (Solana + TON)
 
 on:
   workflow_dispatch:
@@ -7,18 +7,20 @@ on:
 
 permissions:
   contents: write
+  actions: read
 
 concurrency:
   group: novara-meme-hunter
   cancel-in-progress: false
 
 jobs:
-  scan:
+  solana:
+    name: Solana — Real-Time Event & Early Momentum
     runs-on: ubuntu-latest
     environment: production
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository and persisted event ledger
+      - name: Checkout repository and persisted Solana ledger
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -28,15 +30,13 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Syntax check and self-test
+      - name: Syntax check and self-test (Solana)
         env:
           HUNTER_SELF_TEST: '1'
         run: |
           set -euo pipefail
           node --check novara_meme_hunter.mjs
           node novara_meme_hunter.mjs
-          node --check novara_ton_jetton_hunter.mjs
-          node novara_ton_jetton_hunter.mjs
 
       - name: Run real-time event and early-momentum discovery (Solana)
         env:
@@ -58,6 +58,39 @@ jobs:
           node --version
           node novara_meme_hunter.mjs
 
+      - name: Upload Solana state snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: solana-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/meme_hunter_state.json
+          if-no-files-found: warn
+          retention-days: 2
+
+  ton:
+    name: TON — Jetton Early Discovery
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository and persisted TON ledger
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax check and self-test (TON)
+        env:
+          HUNTER_SELF_TEST: '1'
+        run: |
+          set -euo pipefail
+          node --check novara_ton_jetton_hunter.mjs
+          node novara_ton_jetton_hunter.mjs
+
       - name: Run TON Jetton early discovery
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
@@ -65,22 +98,86 @@ jobs:
           TONCENTER_API_KEY: ${{ secrets.TONCENTER_API_KEY }}
           TON_HUNTER_SCAN_LIMIT: '256'
           TON_HUNTER_MAX_ALERTS_PER_RUN: '20'
-          TON_HUNTER_MAX_AGE_MINUTES: '60'
+          TON_HUNTER_MAX_AGE_MINUTES: '1440'
         run: |
           set -euo pipefail
           node novara_ton_jetton_hunter.mjs
 
-      - name: Persist Solana and TON event snapshots
+      - name: Upload TON state snapshot
         if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ton-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/ton_jetton_state.json
+          if-no-files-found: warn
+          retention-days: 2
+
+  persist:
+    name: Persist Solana and TON ledgers
+    runs-on: ubuntu-latest
+    needs:
+      - solana
+      - ton
+    if: always()
+    timeout-minutes: 5
+    steps:
+      - name: Checkout latest repository state
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download Solana state snapshot
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: solana-state-*
+          path: ./artifacts/solana
+          merge-multiple: true
+
+      - name: Download TON state snapshot
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: ton-state-*
+          path: ./artifacts/ton
+          merge-multiple: true
+
+      - name: Merge snapshots and persist once
         run: |
           set -euo pipefail
+
+          mkdir -p data
+          changed=0
+
+          if [ -f artifacts/solana/meme_hunter_state.json ]; then
+            cp artifacts/solana/meme_hunter_state.json data/meme_hunter_state.json
+            changed=1
+            echo "Solana state snapshot restored."
+          else
+            echo "No Solana state artifact was produced; keeping repository copy."
+          fi
+
+          if [ -f artifacts/ton/ton_jetton_state.json ]; then
+            cp artifacts/ton/ton_jetton_state.json data/ton_jetton_state.json
+            changed=1
+            echo "TON state snapshot restored."
+          else
+            echo "No TON state artifact was produced; keeping repository copy."
+          fi
+
+          if [ "$changed" -eq 0 ]; then
+            echo "No state snapshots to persist."
+            exit 0
+          fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/meme_hunter_state.json 2>/dev/null || true
-          git add -f data/ton_jetton_state.json 2>/dev/null || true
+          git add -f data/meme_hunter_state.json data/ton_jetton_state.json
           if ! git diff --cached --quiet; then
             git commit -m "Persist NOVARA Solana and TON hunter ledgers [skip ci]"
             git push
           else
-            echo "No hunter state changes to persist."
+            echo "Hunter state snapshots are unchanged."
           fi
