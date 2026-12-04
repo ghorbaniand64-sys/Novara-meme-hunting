@@ -52,6 +52,7 @@ jobs:
           HUNTER_MIN_5M_VOLUME_USD: '250'
           HUNTER_MIN_5M_TX: '8'
           HUNTER_MAX_DEV_CHECKS_PER_RUN: '15'
+          HUNTER_MIN_CREATOR_OPPORTUNITY_SCORE: '22'
           HUNTER_MAX_DEV_CHECKS_PER_DAY: '200'
         run: |
           set -euo pipefail
