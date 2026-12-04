@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V3.2.2-IRAN-CALENDAR-CREATOR-INTELLIGENCE';
+const VERSION = 'NOVARA-MEME-HUNTER-V3.3.0-QUALITY-GATED-DEDUPED-TRADE-LINKS';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -192,7 +192,7 @@ function buildPrelaunch(e, dev, ageMinutes) {
   ].filter(Boolean).join('\n');
 }
 
-function buildBirth(e, dev=null, profile=null) {
+function buildBirth(e, dev=null, profile=null, market=null) {
   const verified=Boolean(dev?.verified);
   const creatorStatus=verified
     ? `${dev.score}/35 | ${dev.launches} لانچ | Graduation ${dev.graduationRate==null?'نامشخص':`${(dev.graduationRate*100).toFixed(1)}%`}`
@@ -224,8 +224,21 @@ function buildBirth(e, dev=null, profile=null) {
     '',
     `📡 منبع رویداد: <b>${esc(e.source)}</b>`,
     e.signature ? `🔗 تراکنش: <code>${esc(e.signature)}</code>` : '',
+    '',
+    '🚀 <b>لینک‌های بررسی و ورود</b>',
+    `├ <a href="https://pump.fun/coin/${encodeURIComponent(e.mint)}">صفحه لانچ در Pump.fun</a>`,
+    `└ <a href="https://jup.ag/swap/SOL-${encodeURIComponent(e.mint)}">باز کردن Swap در Jupiter</a> (در صورت وجود مسیر معامله)`,
+    ...(market?.pool ? [
+      '',
+      '💧 <b>بازار تأییدشده</b>',
+      `├ DEX: <b>${esc(market.dex || 'نامشخص')}</b>`,
+      `└ <a href="${esc(market.url || `https://dexscreener.com/solana/${market.pool}`)}">مشاهده استخر و بازار</a>`
+    ] : [
+      '',
+      '💧 <b>DEX: هنوز استخر تأیید نشده است</b>'
+    ]),
     '━━━━━━━━━━━━━━━━━━━━',
-    '⚠️ دریافت رویداد ایجاد به معنی وجود استخر DEX، نقدشوندگی یا امکان فروش نیست.',
+    '⚠️ دریافت رویداد ایجاد به معنی وجود استخر DEX، نقدشوندگی یا امکان فروش نیست. لینک Jupiter فقط در صورت ایجاد مسیر معاملاتی قابل استفاده است.',
     '👁️ پایش و اطلاع‌رسانی | بدون خرید، امضا یا سفارش.'
   ].filter(Boolean).join('\n');
 }
@@ -275,6 +288,8 @@ function buildPool(p, eventType='NEW_DEX_POOL', quality={}) {
     '',
     `📡 منبع داده: <b>${esc(p.source)}</b>`,
     p.url ? `🔎 <a href="${esc(p.url)}">مشاهده استخر در DexScreener</a>` : '',
+    `🛒 <a href="https://jup.ag/swap/SOL-${encodeURIComponent(p.mint)}">باز کردن Swap در Jupiter</a> (در صورت وجود مسیر معامله)`,
+    `🚀 <a href="https://pump.fun/coin/${encodeURIComponent(p.mint)}">صفحه توکن در Pump.fun</a>`,
     '━━━━━━━━━━━━━━━━━━━━',
     'ℹ️ این استخر از فیلتر اولیه عبور کرده است. امتیاز، پیش‌بینی رشد یا تضمین فروش‌پذیری نیست؛ سن استخر نیز طبق گزارش indexer است.',
     '👁️ فقط پایش و اطلاع‌رسانی | بدون خرید، امضا یا سفارش.'
@@ -499,22 +514,52 @@ async function processEvent(e,state,stats) {
     state.prelaunch ||= {};
     state.prelaunch[e.mint]={...(state.prelaunch[e.mint]||{}),mint:e.mint,creator:e.creator||prior.creator||null,firstSeenAt:state.prelaunch[e.mint]?.firstSeenAt||e.eventAt,lastEventAt:e.eventAt,name:e.name,symbol:e.symbol,source:e.source,uri:e.uri||prior.uri||null,virtualSol:e.virtualSol??prior.virtualSol??null,marketCapSol:e.marketCapSol??prior.marketCapSol??null,complete:e.complete===true||prior.complete===true,migrationReported:false,signature:e.signature||prior.signature||null};
     console.log(`[TOKEN_BIRTH_QUEUED] mint=${short(e.mint)} creator=${short(e.creator)} — prelaunch watch ${CFG.prelaunchWatchMinutes}m`);
-    // Birth notification is independent of creator reputation, RPC age verification,
-    // DEX indexing and momentum filters. Send once per mint as soon as the feed event arrives.
+    // Quality gate: never broadcast every raw birth. Historical creator scoring
+    // runs asynchronously so the websocket listener can keep receiving new mints.
+    // Only verified creators meeting the configured score receive an instant birth alert.
     const current=state.events[e.mint];
-    if(!current.birthAlertedAt) {
-      try {
-        const sent=await telegram(buildBirth(e,null,creatorProfile(state,e.creator)),true);
-        if(sent) {
-          current.birthAlertedAt=Date.now();
-          current.birthTelegramMessageId=sent.message_id;
-          stats.birthAlerts=(stats.birthAlerts||0)+1;
-          console.log(`[TOKEN_BIRTH_ALERT_SENT] mint=${short(e.mint)} messageId=${sent.message_id}`);
-        }
-      } catch(err) {
-        stats.errors=(stats.errors||0)+1;
-        console.error(`[TOKEN_BIRTH_ALERT_ERROR] mint=${short(e.mint)} ${err.message}`);
+    if(!current.birthAlertedAt && e.creator) {
+      stats.birthTasks ||= [];
+      stats.birthCreators ||= new Set();
+      if(!stats.birthCreators.has(e.creator)) {
+        stats.birthCreators.add(e.creator);
+        const task=(async()=>{
+          try {
+            const dev=await getDeveloperRecord(e.creator,state,stats);
+            const liveEvent=state.events[e.mint]||current;
+            liveEvent.devReputation=dev;
+            const watch=state.prelaunch[e.mint];
+            if(watch) {
+              watch.lastCreatorCheckAt=Date.now();
+              watch.creatorStatus=dev.reason||'VERIFIED';
+              watch.creatorScore=dev.verified?dev.score:null;
+              watch.creatorEnrichedAt=Date.now();
+            }
+            if(dev.verified && dev.score>=CFG.minCreatorOpportunityScore) {
+              const sent=await telegram(buildBirth(e,dev,creatorProfile(state,e.creator)),true);
+              if(sent) {
+                liveEvent.birthAlertedAt=Date.now();
+                liveEvent.birthTelegramMessageId=sent.message_id;
+                stats.birthAlerts=(stats.birthAlerts||0)+1;
+                console.log(`[TOKEN_BIRTH_ALERT_SENT] mint=${short(e.mint)} creatorScore=${dev.score}/35 messageId=${sent.message_id}`);
+              }
+            } else {
+              liveEvent.birthFilteredAt=Date.now();
+              console.log(`[BIRTH_QUALITY_FILTERED] mint=${short(e.mint)} creator=${short(e.creator)} score=${dev.verified?dev.score:'UNKNOWN'} threshold=${CFG.minCreatorOpportunityScore}/35 reason=${dev.reason||'LOW_CREATOR_SCORE'} — retained for market-momentum watch`);
+            }
+          } catch(err) {
+            stats.errors=(stats.errors||0)+1;
+            console.error(`[TOKEN_BIRTH_EVALUATION_ERROR] mint=${short(e.mint)} ${err.message}`);
+          }
+        })();
+        stats.birthTasks.push(task);
+      } else {
+        current.birthFilteredAt=Date.now();
+        console.log(`[BIRTH_DUPLICATE_CREATOR_QUEUED] mint=${short(e.mint)} — creator already evaluated this run; retained for market-momentum watch`);
       }
+    } else if(!e.creator) {
+      current.birthFilteredAt=Date.now();
+      console.log(`[BIRTH_QUALITY_FILTERED] mint=${short(e.mint)} reason=CREATOR_MISSING — retained for market-momentum watch`);
     }
   } else if(e.kind==='MIGRATION_EVENT') {
     state.events[e.mint]={...prior,mint:e.mint,name:e.name,symbol:e.symbol,creator:e.creator||prior.creator||null,migrationSeenAt:prior.migrationSeenAt||e.eventAt||Date.now(),reportedPool:e.reportedPool||null,source:e.source,launchEvent:{...(prior.launchEvent||{}),...e},migrationReported:true};
@@ -526,13 +571,15 @@ async function processEvent(e,state,stats) {
 async function main() {
   const started=Date.now(),state=await loadState();
   state.seen ||= {}; state.events ||= {}; state.stats ||= {}; state.devCache ||= {}; state.devApi ||= {}; state.mintBirths ||= {}; state.creatorReports ||= {}; state.creatorAttempts ||= {}; state.prelaunch ||= {};
-  const stats={birthAlerts:0,prelaunchAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,mintAgeChecks:0,tradeFlowChecks:0,mintRejected:0,poolAgeRejected:0,devRejected:0,poolRejected:0,deferred:0,errors:0};
+  const stats={birthAlerts:0,prelaunchAlerts:0,earlyAlerts:0,poolAlerts:0,profilesSeen:0,poolsSeen:0,devChecks:0,mintAgeChecks:0,tradeFlowChecks:0,mintRejected:0,poolAgeRejected:0,devRejected:0,poolRejected:0,deferred:0,errors:0,birthTasks:[],birthCreators:new Set()};
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
   console.log(`[CONFIG] MODE=PRELAUNCH_FIRST listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} priority=TOKEN_BIRTH→CREATOR_HISTORY→MIGRATION→DEX_POOL mintAgeMax=${CFG.prelaunchWatchMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m prelaunchWatch=${CFG.prelaunchWatchMinutes}m creatorMin=${CFG.minCreatorOpportunityScore}/35`);
   console.log(`[RPC] endpointHost=${new URL(CFG.rpc).host} historyMaxPages=${CFG.rpcHistoryMaxPages} retries=${CFG.rpcRetryCount}${CFG.rpc.includes('mainnet-beta.solana.com')?' WARNING=PUBLIC_RPC_RATE_LIMITED':''}`);
   const feed=await collectLaunchEvents(async e=>{ try { await processEvent(e,state,stats); await saveState(state); } catch(err) { stats.errors++; console.error(`[EVENT_ERROR] ${err.message}`); } });
   console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
-  // Creator history is enrichment only: it never gates or delays the instant birth alert.
+  // Let fast creator checks finish; their result determines whether a birth alert is sent.
+  if(stats.birthTasks.length) await Promise.allSettled(stats.birthTasks);
+  // Creator history for any still-unresolved watch entries is enrichment only.
   // If a birth message exists, edit that same message when historical data becomes available.
   let prelaunchSent=0;
   const prelaunchQueue=Object.entries(state.prelaunch).sort((a,b)=>
@@ -607,25 +654,32 @@ async function main() {
       const next={...prior,mint:item.mint,name:pool.name||item.name,symbol:pool.symbol||item.symbol,pool:pool.pool,poolSource:pool.source,poolCreatedAt:pool.poolCreatedAt||null,snapshot:{at:now,liquidityUsd:pool.liquidityUsd,volume5m:pool.volume5m,buys5m:pool.buys5m,sells5m:pool.sells5m},tradeFlow15m:tradeFlow||prior.tradeFlow15m||null,lastMomentum:{score:momentum.score,at:now}};
       if(!prior.earlyMomentumAlertedAt && momentum.eligible) {
         const quality={score:momentum.score,devScore:prior.devReputation?.verified?prior.devReputation.score:null,devStatus:creatorStatusLabel(prior.devReputation),buys:momentum.buys,sells:momentum.sells};
-        const msg=buildPool(pool,'NEW_DEX_POOL',quality).replace('NOVARA — NEW DEX POOL DETECTED','NOVARA — EARLY MOMENTUM DETECTED').replace('سابقه سازنده: ${quality.devScore ?? \'—\'}/35','سابقه سازنده: در حال بررسی / غیرمسدودکننده');
-        const sentResult=await telegram(msg,true);
-        const sent=Boolean(sentResult);
+        const msg=buildPool(pool,'NEW_DEX_POOL',quality).replace('NOVARA — NEW DEX POOL DETECTED','NOVARA — EARLY MOMENTUM DETECTED');
+        let sent=false;
+        if(prior.birthTelegramMessageId) {
+          const birthEvent=prior.launchEvent||{mint:item.mint,name:pool.name,symbol:pool.symbol,eventAt:prior.firstEventAt,source:pool.source};
+          const combined=buildBirth(birthEvent,prior.devReputation||null,creatorProfile(state,prior.creator),pool);
+          try {
+            await editTelegramMessage(prior.birthTelegramMessageId,combined);
+            sent=true;
+            console.log(`[BIRTH_ALERT_UPGRADED_WITH_MARKET] mint=${short(item.mint)} dex=${pool.dex||'UNKNOWN'}`);
+          } catch(err) {
+            console.warn(`[BIRTH_ALERT_MARKET_EDIT_ERROR] mint=${short(item.mint)} ${err.message}; sending one market fallback`);
+            await telegram(msg);
+            sent=true;
+          }
+        } else {
+          await telegram(msg);
+          sent=true;
+        }
         if(sent){
           next.earlyMomentumAlertedAt=now;stats.earlyAlerts++;stats.poolAlerts++;
-          // Send the market alert first. Creator history is fetched only afterwards and
-          // updates the same Telegram message; no separate follow-up report is emitted.
           const creator=prior.creator||prior.launchEvent?.creator||null;
-          if(creator) {
+          if(creator && !prior.devReputation) {
             try {
               const dev=await getDeveloperRecord(creator,state,stats);
-              const updated=withCreatorStatus(msg,dev);
-              if(updated!==msg) await editTelegramMessage(sentResult.message_id,updated);
               next.devReputation=dev;
-              console.log(`[CREATOR_INLINE] creator=${short(creator)} status=${dev.verified?'VERIFIED':dev.reason} score=${dev.score??'—'}/35`);
             } catch(err) { console.warn(`[CREATOR_INLINE_ERROR] ${short(creator)} ${err.message}`); }
-          } else {
-            const updated=withCreatorStatus(msg,{verified:false,reason:'CREATOR_MISSING'});
-            if(updated!==msg) await editTelegramMessage(sentResult.message_id,updated);
           }
         }
         console.log(`[EARLY_MOMENTUM] mint=${short(item.mint)} score=${momentum.score}/100 eligible=true sent=${sent} liq=${pool.liquidityUsd??'UNKNOWN'} tx=${momentum.tx} buyRatio=${momentum.buyRatio.toFixed(2)} deltaTx5m=${momentum.deltaTx??'BASELINE'} volume5m=${momentum.volume5m??'UNKNOWN'}`);
@@ -664,6 +718,10 @@ if(process.env.HUNTER_SELF_TEST==='1') {
   assert.equal(isMigrationFeedEvent({txType:'migrate',pool:'pump'}),true);
   const birth=buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'},{score:25,launches:5,graduationRate:0.4});
   assert.ok(birth.includes('INSTANT TOKEN BIRTH'));
+  assert.ok(birth.includes('pump.fun/coin/mint'));
+  assert.ok(birth.includes('jup.ag/swap/SOL-mint'));
+  const birthWithDex=buildBirth({name:'Test',symbol:'TST',mint:'mint',eventAt:Date.now(),source:'TEST'}, {verified:true,score:25,launches:5,graduationRate:0.4}, null, {pool:'pool',dex:'PumpSwap',url:'https://dexscreener.com/solana/pool'});
+  assert.ok(birthWithDex.includes('PumpSwap') && birthWithDex.includes('dexscreener.com/solana/pool'));
   assert.ok(birth.includes('به وقت ایران'));
   assert.ok(birth.includes('۱۴۰۵') || birth.includes('1405') || birth.includes('۲۰۲۶') || birth.includes('2026')); 
   assert.equal(formatVirtualSol(30), '30.00 SOL');
