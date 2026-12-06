@@ -30953,12 +30953,1126 @@
         "at": 1796524938646
       },
       "earlyMomentumAlertedAt": 1796524938646
+    },
+    "BRpwg7yxmUSYGbXHshp1Bx23y2UU8RSkzbXLpUnNpump": {
+      "mint": "BRpwg7yxmUSYGbXHshp1Bx23y2UU8RSkzbXLpUnNpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1796554230612,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "MIGRATION_EVENT",
+        "mint": "BRpwg7yxmUSYGbXHshp1Bx23y2UU8RSkzbXLpUnNpump",
+        "name": "Unknown",
+        "symbol": "UNKNOWN",
+        "creator": null,
+        "uri": null,
+        "virtualSol": null,
+        "marketCapSol": null,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "2mpFtCyiqnznwQCWqfU1F1yvKAFRn6YpsVgX6gE2V2Tkuj5sULErdzWHEWYUFdmHQFwwmfEfC7jwGdMK4j4VELSA",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554230612,
+        "reportedPool": "pump-amm"
+      },
+      "migrationReported": true
+    },
+    "BBBtx6JeWeNrE1P6s85vpTm3XTeAUuT7Hr81vvMmpump": {
+      "mint": "BBBtx6JeWeNrE1P6s85vpTm3XTeAUuT7Hr81vvMmpump",
+      "name": "Natural Hikes",
+      "symbol": "HIKES",
+      "creator": "JBEq5bLtTyMdLYequPr1rwhkqFve7XPXmRrKXahqB7Fd",
+      "firstEventAt": 1796554242276,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "BBBtx6JeWeNrE1P6s85vpTm3XTeAUuT7Hr81vvMmpump",
+        "name": "Natural Hikes",
+        "symbol": "HIKES",
+        "creator": "JBEq5bLtTyMdLYequPr1rwhkqFve7XPXmRrKXahqB7Fd",
+        "uri": "https://ipfs.io/ipfs/bafkreigflvzpnhauket3ox2e2am2gc3m3o6decjg4ii6nmkjtkgb3tac2e",
+        "virtualSol": 31.975308639999987,
+        "marketCapSol": 31.762049165059267,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "3akYJTZsq3Mq2XGLJArDHdvf1CJfmwoGEn781o4ZE4tyMzFEifmAnZwHmSN7NzNwiY6jCDdXWgRyzqA5Vky9Ff2E",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554242276,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554242479,
+      "pool": "6ceTrCQdNaqQs1DyCfUritGG4Ao9iiC1g6LSj3esHGug",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554242000,
+      "snapshot": {
+        "at": 1796554460520,
+        "volume5m": 472.41,
+        "buys5m": 4,
+        "sells5m": 4
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 4,
+        "uniqueSellers": 4,
+        "buyTrades": 4,
+        "sellTrades": 4,
+        "trades": 8,
+        "buyVolumeUsd": 236.7424743824879,
+        "sellVolumeUsd": 237.03264988120654,
+        "netFlowUsd": -0.29017549871863935,
+        "netFlowRatio": -0.0006124751677699588,
+        "sampledAt": 1796554460520,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 20,
+        "at": 1796554460520
+      }
+    },
+    "A8kR3x4vR4FzMbHV2kZDAUTy8No5WQTnmJNreKa3sfz": {
+      "mint": "A8kR3x4vR4FzMbHV2kZDAUTy8No5WQTnmJNreKa3sfz",
+      "name": "Tweet.app",
+      "symbol": "Tweet",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstEventAt": 1796554265266,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "A8kR3x4vR4FzMbHV2kZDAUTy8No5WQTnmJNreKa3sfz",
+        "name": "Tweet.app",
+        "symbol": "Tweet",
+        "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+        "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
+        "virtualSol": 30,
+        "marketCapSol": 27.958993476234856,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "5i1ArrvnzkfnToTADLicoe58XE4KBwJNo6h3N5Gw9Pa8SSF2qgBp7ZeDJugdZtXji6UrsHNMyGXod6sBdw1U2g1s",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554265266,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 350,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 80,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 51,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "birthFilteredAt": 1796554265266,
+      "pool": "A3wuPwouSu3oigA94zWhi369VQhyMpMaXsjrRKCG95Ge",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554265000,
+      "snapshot": {
+        "at": 1796554461156,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 5,
+        "at": 1796554461156
+      }
+    },
+    "DLNjSTghiyUX22YAZ88iYR9xCj6i6YxhNnhVr2tekuY9": {
+      "mint": "DLNjSTghiyUX22YAZ88iYR9xCj6i6YxhNnhVr2tekuY9",
+      "name": "Tweet.app",
+      "symbol": "Tweet",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstEventAt": 1796554265553,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "DLNjSTghiyUX22YAZ88iYR9xCj6i6YxhNnhVr2tekuY9",
+        "name": "Tweet.app",
+        "symbol": "Tweet",
+        "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+        "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
+        "virtualSol": 30,
+        "marketCapSol": 27.958993476234856,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "S4TpQfygYLe69sCGhVaQCuXA1bzJusG5XHW8n2ZCHvSiPm9EsWfLNUR8DFG9U1cL4AsHzd2Cjb1VwhoMVn2Rrn2",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554265553,
+        "reportedPool": null
+      },
+      "birthFilteredAt": 1796554265553,
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 350,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 80,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 51,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "pool": "EdtBJPrLyDsNBnJu1FnyfsYVLC1KoorE6R5YsEA8eaGr",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554265000,
+      "snapshot": {
+        "at": 1796554461770,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 5,
+        "at": 1796554461770
+      }
+    },
+    "GHLf69MdmSsWdJQfmEk9P5bpK5kUZ8R1V3y6nvGZpump": {
+      "mint": "GHLf69MdmSsWdJQfmEk9P5bpK5kUZ8R1V3y6nvGZpump",
+      "name": "DuhGaming",
+      "symbol": "DUHGAMES",
+      "creator": "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU",
+      "firstEventAt": 1796554268169,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "GHLf69MdmSsWdJQfmEk9P5bpK5kUZ8R1V3y6nvGZpump",
+        "name": "DuhGaming",
+        "symbol": "DUHGAMES",
+        "creator": "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU",
+        "uri": "https://ipfs.io/ipfs/bafkreihl4dzb2odjfhdjs6uzzqg6n6lhkkorfj6whsopj6ipz3btgpt6ca",
+        "virtualSol": 30.109629627999986,
+        "marketCapSol": 28.163709112623007,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "2Uq8XLJynzrQLp58zdFkHmjTq8B62Fr64XGoHdezCs6fyat2cj59YLay3pyZCGcL1K4ktDFZ2quxbjTgG1PaVBgS",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554268169,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 55,
+        "graduations": 2,
+        "graduationRate": 0.0364,
+        "measured": 2,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 2,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "birthFilteredAt": 1796554268343,
+      "pool": "DiK4nzVmX49pXuQNybQKterrkSRz6CbLveVYUkM86uh9",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554267000,
+      "snapshot": {
+        "at": 1796554462648,
+        "volume5m": 278.18,
+        "buys5m": 46,
+        "sells5m": 40
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 7,
+        "uniqueSellers": 7,
+        "buyTrades": 46,
+        "sellTrades": 40,
+        "trades": 86,
+        "buyVolumeUsd": 139.53623685813366,
+        "sellVolumeUsd": 139.54263132270347,
+        "netFlowUsd": -0.006394464569808633,
+        "netFlowRatio": -0.000022912750834524512,
+        "sampledAt": 1796554462648,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 46,
+        "at": 1796554462648
+      }
+    },
+    "GYCfyTdupwZyAcmssfmVjsEdJYH3yAyDyJcZC2nPi6dq": {
+      "mint": "GYCfyTdupwZyAcmssfmVjsEdJYH3yAyDyJcZC2nPi6dq",
+      "name": "Tweet.app",
+      "symbol": "Tweet",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstEventAt": 1796554279580,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "GYCfyTdupwZyAcmssfmVjsEdJYH3yAyDyJcZC2nPi6dq",
+        "name": "Tweet.app",
+        "symbol": "Tweet",
+        "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+        "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
+        "virtualSol": 30,
+        "marketCapSol": 27.958993476234856,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "2pANaJtetnnkUaP8w5s1Sy1RnwzcxPJbijwi4xqygJdq3r2o2diNQuzE7acpg7xTqGfuX2caHyntWKbjBrBnJpsV",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554279580,
+        "reportedPool": null
+      },
+      "birthFilteredAt": 1796554279580,
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 350,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 80,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 51,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "pool": "6VTLeKXjP5DwqC5oF3VxQjSCCruCtkfbe1R3Vxbj2boS",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554279000,
+      "snapshot": {
+        "at": 1796554469410,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 5,
+        "at": 1796554469410
+      }
+    },
+    "EMeK3gnF8hbJxAm5Zny9xLWeSDx7NJf413ZTAmmMU8te": {
+      "mint": "EMeK3gnF8hbJxAm5Zny9xLWeSDx7NJf413ZTAmmMU8te",
+      "name": "Tweet.app",
+      "symbol": "Tweet",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstEventAt": 1796554279810,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "EMeK3gnF8hbJxAm5Zny9xLWeSDx7NJf413ZTAmmMU8te",
+        "name": "Tweet.app",
+        "symbol": "Tweet",
+        "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+        "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
+        "virtualSol": 30,
+        "marketCapSol": 27.958993476234856,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "5Ds3E8FUMCwMZS6FBbKe6ri4To5K5gXT3QmG7eZaUpYQQ4ACkJTevzjzjrLgpeNBEuNW6mJqBRdbZFHE16ebhvHn",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554279810,
+        "reportedPool": null
+      },
+      "birthFilteredAt": 1796554279810,
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 350,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 80,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 51,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "pool": "2EscAzYPgBiHX66ywJ5obidP2c9JjVCar8uWnNYvRuw4",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554279000,
+      "snapshot": {
+        "at": 1796554476231,
+        "volume5m": null,
+        "buys5m": 0,
+        "sells5m": 0
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 5,
+        "at": 1796554476231
+      }
+    },
+    "7bShtJ9PviUorQffcUrUaFKAeDCUJ75aiMW1kmVXpump": {
+      "mint": "7bShtJ9PviUorQffcUrUaFKAeDCUJ75aiMW1kmVXpump",
+      "name": "Unknown",
+      "symbol": "UNKNOWN",
+      "creator": null,
+      "migrationSeenAt": 1796554297200,
+      "reportedPool": "pump-amm",
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "MIGRATION_EVENT",
+        "mint": "7bShtJ9PviUorQffcUrUaFKAeDCUJ75aiMW1kmVXpump",
+        "name": "Unknown",
+        "symbol": "UNKNOWN",
+        "creator": null,
+        "uri": null,
+        "virtualSol": null,
+        "marketCapSol": null,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "4wrDTyK2HyCsCnCHz6ByrYdhJbvsDy9LABq8gqSmuEJ9hdDMwHpc8LkJKMgMLc1PJkcJv1ffcuHmRZyhvoZLbM4E",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554297200,
+        "reportedPool": "pump-amm"
+      },
+      "migrationReported": true
+    },
+    "F5zoRGpYeFETg97KZpMsfnyhVQWuPq2brmnXDQfbpump": {
+      "mint": "F5zoRGpYeFETg97KZpMsfnyhVQWuPq2brmnXDQfbpump",
+      "name": "btc hack",
+      "symbol": "HAck coiN",
+      "creator": "85ybqCfBs24tqAKqWBX9J5zbUHxQaUtKabWzUN6PegH7",
+      "firstEventAt": 1796554319327,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "F5zoRGpYeFETg97KZpMsfnyhVQWuPq2brmnXDQfbpump",
+        "name": "btc hack",
+        "symbol": "HAck coiN",
+        "creator": "85ybqCfBs24tqAKqWBX9J5zbUHxQaUtKabWzUN6PegH7",
+        "uri": "https://ipfs.io/ipfs/bafkreid7wgnhiz7qjwdbxnle2yrsf562fpyzkwf36oimjybf4uuvzefgwi",
+        "virtualSol": 30.09876543099999,
+        "marketCapSol": 28.14338864462131,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "2RFHUK9kmJpWTQk61nYvxvTgAKU6Cwy7ttvDYGhcgMPStG64kCTH2jq7YLP5hyG7hCBF9BQZYcMcxz4u6CJ6Fxz7",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554319327,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 2,
+        "launches": 76,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 53,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 15,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "birthFilteredAt": 1796554319496,
+      "pool": "DanrysyaQSrZRGBhn2hPWShPeQht1Le39w7ndV6Lp7Bd",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554319000,
+      "snapshot": {
+        "at": 1796554483040,
+        "volume5m": 51.64,
+        "buys5m": 30,
+        "sells5m": 12
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 49,
+        "at": 1796554483040
+      }
+    },
+    "9kRS6jAv1CL84Hqh9rReMK67EosJvhP9fQZWtyCMpump": {
+      "mint": "9kRS6jAv1CL84Hqh9rReMK67EosJvhP9fQZWtyCMpump",
+      "name": "G20SNUB",
+      "symbol": "G20SNUB",
+      "creator": "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y",
+      "firstEventAt": 1796554320961,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "9kRS6jAv1CL84Hqh9rReMK67EosJvhP9fQZWtyCMpump",
+        "name": "G20SNUB",
+        "symbol": "G20SNUB",
+        "creator": "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y",
+        "uri": "https://ipfs.io/ipfs/bafkreifemofrmy762bpiz2325bnmxiexkq3vocgrapos524nuybctjdyc4",
+        "virtualSol": 30.059259257999976,
+        "marketCapSol": 28.069557848389476,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "2Zx5NH8rPWjHUuxFGFg4J21cdiE9tWMPudmSPzUVEWXB2mWjysFK71cGnfJYE9JvvWzCgUbgFMQFhxRpUyd8Tzst",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554320961,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554321106,
+      "pool": "EdBsEi3CfptKGwvfUyHmvcHEcrSj8u9Ekc9k8HBX2Lbh",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554320000,
+      "snapshot": {
+        "at": 1796554489929,
+        "volume5m": 185.38,
+        "buys5m": 34,
+        "sells5m": 29
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 38,
+        "at": 1796554489929
+      }
+    },
+    "BVGr5jTYXhMw1SUfBGXoSjJ5Sy4hGgt6eJs7thGwpump": {
+      "mint": "BVGr5jTYXhMw1SUfBGXoSjJ5Sy4hGgt6eJs7thGwpump",
+      "name": "DuhGaming",
+      "symbol": "DUHGAMES",
+      "creator": "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU",
+      "firstEventAt": 1796554333738,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "BVGr5jTYXhMw1SUfBGXoSjJ5Sy4hGgt6eJs7thGwpump",
+        "name": "DuhGaming",
+        "symbol": "DUHGAMES",
+        "creator": "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU",
+        "uri": "https://ipfs.io/ipfs/bafkreihl4dzb2odjfhdjs6uzzqg6n6lhkkorfj6whsopj6ipz3btgpt6ca",
+        "virtualSol": 30.059259257999976,
+        "marketCapSol": 28.069557848389476,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "w9ijq9X1Y34YQffYi5fCABRgwkSBh6ukbjRy6G1bqsDZZzUYmyh5N6r2YpdhhotH6HFYpG6vfcL9BbuZDTioiwC",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554333738,
+        "reportedPool": null
+      },
+      "birthFilteredAt": 1796554333738,
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 55,
+        "graduations": 2,
+        "graduationRate": 0.0364,
+        "measured": 2,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 2,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "pool": "2f5BtE8Tjpjqmndv8yHWYWFJiwK7gMxQyiSCZAdJhPL4",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554333000,
+      "snapshot": {
+        "at": 1796554496761,
+        "volume5m": 13.77,
+        "buys5m": 7,
+        "sells5m": 9
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 14,
+        "at": 1796554496761
+      }
+    },
+    "7BQ5argSjDc2yyb3Je1GQB2eEJhaL2amw1vSCko8pump": {
+      "mint": "7BQ5argSjDc2yyb3Je1GQB2eEJhaL2amw1vSCko8pump",
+      "name": "noshow",
+      "symbol": "NOSHOW",
+      "creator": "DnCd3bcwNF1SAa78nxp6cCAv9w2VZei1zFZTXmUzLS13",
+      "firstEventAt": 1796554353738,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "7BQ5argSjDc2yyb3Je1GQB2eEJhaL2amw1vSCko8pump",
+        "name": "noshow",
+        "symbol": "NOSHOW",
+        "creator": "DnCd3bcwNF1SAa78nxp6cCAv9w2VZei1zFZTXmUzLS13",
+        "uri": "https://ipfs.io/ipfs/bafkreievmwpxa33w5rrblneobjwmo6qdm563wd3j3r6ujlrfy4vesimyq4",
+        "virtualSol": 30.592592590999974,
+        "marketCapSol": 29.074455465638597,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "ka7w1WjQum5ezoa9zZphxLDKdj3gPCGeAaSdMRrxUip7QpkuvE85yqUehLS32Va6j5BkYiReZH5cQgdPtuCz1hf",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554353738,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554353880,
+      "pool": "J6UN4iotn1CAcBCpuDbUdnuYmgzRnZCbtotFsmY6rQ4Y",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554352000,
+      "snapshot": {
+        "at": 1796554556482,
+        "liquidityUsd": 1539.2354,
+        "volume5m": 1675.42,
+        "buys5m": 25,
+        "sells5m": 25
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 50,
+        "at": 1796554556482
+      }
+    },
+    "GbwRxLcTf1a5VzRAutq82nXu1UtCV1pADcx8qAX1TT6V": {
+      "mint": "GbwRxLcTf1a5VzRAutq82nXu1UtCV1pADcx8qAX1TT6V",
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "creator": "3RNNn9RoWhEcy5h4eZXaMYBrXHARpaYmyYMhEduJtzoT",
+      "firstEventAt": 1796554357055,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "GbwRxLcTf1a5VzRAutq82nXu1UtCV1pADcx8qAX1TT6V",
+        "name": "SAMSUNG",
+        "symbol": "Samsung",
+        "creator": "3RNNn9RoWhEcy5h4eZXaMYBrXHARpaYmyYMhEduJtzoT",
+        "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+        "virtualSol": 32.66799999999998,
+        "marketCapSol": 33.15309798073932,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "dfDVzUvVvp48ofHS7anhVNrzqPTwLRYkwVqBmZEf7DPcFkc2XB3sbKmeRDPAtL3bJSRfZx2hdzvgaFVgfdfEPzP",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554357055,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554357181,
+      "pool": "44HZSB2B1gQkrWShA3dkJDWbGpSF7nwMBd514QWj9Yqm",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554356000,
+      "snapshot": {
+        "at": 1796554544592,
+        "liquidityUsd": 1349.0406,
+        "volume5m": 339.34,
+        "buys5m": 14,
+        "sells5m": 2
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 54,
+        "at": 1796554544592
+      },
+      "earlyMomentumAlertedAt": 1796554544592
+    },
+    "GEgy2Q4KqzNmkzejxFrpFnFHUmA3igtQkNm3MAGEoKUC": {
+      "mint": "GEgy2Q4KqzNmkzejxFrpFnFHUmA3igtQkNm3MAGEoKUC",
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "creator": "6d9PVkjqHDfAuCqdsuMJAqbMpVTg7vf1VEtdkERX2TN6",
+      "firstEventAt": 1796554377271,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "GEgy2Q4KqzNmkzejxFrpFnFHUmA3igtQkNm3MAGEoKUC",
+        "name": "SAMSUNG",
+        "symbol": "Samsung",
+        "creator": "6d9PVkjqHDfAuCqdsuMJAqbMpVTg7vf1VEtdkERX2TN6",
+        "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+        "virtualSol": 32.66799999999998,
+        "marketCapSol": 33.15309798073932,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "5wUoE86ywdfKYVXYpbTd1LazbSi5bU4vYZPQaUW2K4Wsh3yqgc61HWPKn1rjxbsscA3YFihiyQK5QiT4PbUW8TK1",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554377271,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554377423,
+      "pool": "ENUMGLC9tjd4cegKN3QQhuYPxmfV9QP28G2KH8EtDkFY",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554377000,
+      "snapshot": {
+        "at": 1796554539439,
+        "liquidityUsd": 1572.8678,
+        "volume5m": 174.61,
+        "buys5m": 11,
+        "sells5m": 0
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 52,
+        "at": 1796554539439
+      }
+    },
+    "F9JPx4BLifKww41TJoP1X8ENdG1eqqcWv3SgFBf3pump": {
+      "mint": "F9JPx4BLifKww41TJoP1X8ENdG1eqqcWv3SgFBf3pump",
+      "name": "G20SNUB",
+      "symbol": "G20SNUB",
+      "creator": "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y",
+      "firstEventAt": 1796554377725,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "F9JPx4BLifKww41TJoP1X8ENdG1eqqcWv3SgFBf3pump",
+        "name": "G20SNUB",
+        "symbol": "G20SNUB",
+        "creator": "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y",
+        "uri": "https://ipfs.io/ipfs/bafkreifemofrmy762bpiz2325bnmxiexkq3vocgrapos524nuybctjdyc4",
+        "virtualSol": 30.059259257999976,
+        "marketCapSol": 28.069557848389476,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "4Ry9JUngCDGcJW2s8oJ3hhJiErs8WP3SK2WwUPSpsYWkG6DnykppWDGoASptWFEBBPEA9R82EPLu4d6BKuSd1GmG",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554377725,
+        "reportedPool": null
+      },
+      "birthFilteredAt": 1796554377725,
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "pool": "AEfC3hJYm46uJTZR1fcpbW8ubqAVoReJUkEhxwbNaLe5",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554377000,
+      "snapshot": {
+        "at": 1796554540051,
+        "liquidityUsd": 3174.8844,
+        "volume5m": 310.55,
+        "buys5m": 57,
+        "sells5m": 60
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 52,
+        "at": 1796554540051
+      }
+    },
+    "BVp6xbeVWVMADYLcaBHHprBYJykhJ8oGmyHWkceDpump": {
+      "mint": "BVp6xbeVWVMADYLcaBHHprBYJykhJ8oGmyHWkceDpump",
+      "name": "Trending",
+      "symbol": "TREND",
+      "creator": "3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn",
+      "firstEventAt": 1796554389834,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "BVp6xbeVWVMADYLcaBHHprBYJykhJ8oGmyHWkceDpump",
+        "name": "Trending",
+        "symbol": "TREND",
+        "creator": "3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn",
+        "uri": "https://ipfs.io/ipfs/bafkreidnvsptvcyj5gzvajmi5lllcklzhslenau6gqgamdvuvrhzbi7to4",
+        "virtualSol": 30.059259257999976,
+        "marketCapSol": 28.069557848389476,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "2yx8VEE83KhJLWoZ4Uksj8oxppHdREvzKsxDwTxStFEHbng75W6fDhy3DQ9sq3MtXDe3DQ8XpP2auZdb5prKVFUR",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554389834,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 0,
+        "launches": 3660,
+        "graduations": 110,
+        "graduationRate": 0.0301,
+        "measured": 139,
+        "doubled": 9,
+        "tenX": 0,
+        "held": 3,
+        "dead": 102,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "birthFilteredAt": 1796554389834,
+      "pool": "gHwVWkA7Ra4a6SdxhQi1e1WZs5LTa8ZSZjc1HSzh7WK",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554389000,
+      "snapshot": {
+        "at": 1796554504567,
+        "volume5m": 565.71,
+        "buys5m": 64,
+        "sells5m": 68
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 18,
+        "uniqueSellers": 16,
+        "buyTrades": 64,
+        "sellTrades": 67,
+        "trades": 131,
+        "buyVolumeUsd": 283.65054026063785,
+        "sellVolumeUsd": 282.83424962151133,
+        "netFlowUsd": 0.816290639126521,
+        "netFlowRatio": 0.001440975386640727,
+        "sampledAt": 1796554504567,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 42,
+        "at": 1796554504567
+      }
+    },
+    "J7XkgPuJ37rwVSRvwyRjbmVkP844bJKWZbqcJArYymbe": {
+      "mint": "J7XkgPuJ37rwVSRvwyRjbmVkP844bJKWZbqcJArYymbe",
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "creator": "5eLQNvGCUxkGo1mzYX3aEsRMdqPZBDxdvZ9g6EUk3keZ",
+      "firstEventAt": 1796554391840,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "J7XkgPuJ37rwVSRvwyRjbmVkP844bJKWZbqcJArYymbe",
+        "name": "SAMSUNG",
+        "symbol": "Samsung",
+        "creator": "5eLQNvGCUxkGo1mzYX3aEsRMdqPZBDxdvZ9g6EUk3keZ",
+        "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+        "virtualSol": 32.66799999999998,
+        "marketCapSol": 33.15309798073932,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "5Mey2kDys9y271SNhNjoQPo6MJR3K7SjZ2zS9jF7sHSWTYkSoti6w31FVmWUY3BdXFJ4nfYKybpKQoyq8zYtngYf",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554391840,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554391990,
+      "pool": "DqfpeYwbhV5pj71EJdrsikY4zrN9wcM53SATPZERoNnH",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554391000,
+      "snapshot": {
+        "at": 1796554511355,
+        "volume5m": 174.6,
+        "buys5m": 11,
+        "sells5m": 0
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 38,
+        "at": 1796554511355
+      }
+    },
+    "6Y1J993o6eZSfw7d8Dj2rAcocecxteYmW2erNB3TQA47": {
+      "mint": "6Y1J993o6eZSfw7d8Dj2rAcocecxteYmW2erNB3TQA47",
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "creator": "4jFB56GJESMC4DtFf211BBRLNEXuZvUMN8zAgUmPeUSh",
+      "firstEventAt": 1796554400438,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "6Y1J993o6eZSfw7d8Dj2rAcocecxteYmW2erNB3TQA47",
+        "name": "SAMSUNG",
+        "symbol": "Samsung",
+        "creator": "4jFB56GJESMC4DtFf211BBRLNEXuZvUMN8zAgUmPeUSh",
+        "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+        "virtualSol": 32.66799999999998,
+        "marketCapSol": 33.15309798073932,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "4SorefX8vcQNnBckA1GjrwrjnD78kdWtbDy9bqqFqCp3rnQrZM7Ux58bihxTmwTtZH9LQCZu4Qz7gzsfTM9RZfAd",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554400438,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554400593,
+      "pool": "HnM2Xc6d46YMnigb5y2fdPv32hMEhqoaVqe8QQ43nevZ",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554400000,
+      "snapshot": {
+        "at": 1796554514814,
+        "volume5m": 175.08,
+        "buys5m": 11,
+        "sells5m": 0
+      },
+      "tradeFlow15m": {
+        "uniqueBuyers": 11,
+        "uniqueSellers": 0,
+        "buyTrades": 11,
+        "sellTrades": 0,
+        "trades": 11,
+        "buyVolumeUsd": 175.33226156085857,
+        "sellVolumeUsd": 0,
+        "netFlowUsd": 175.33226156085857,
+        "netFlowRatio": 1,
+        "sampledAt": 1796554514814,
+        "source": "GECKOTERMINAL_TRADES_15M"
+      },
+      "lastMomentum": {
+        "score": 48,
+        "at": 1796554514814
+      }
+    },
+    "GVQJGN116suRNtMyyCitDK5iPv7grncwuRuBNpQzpump": {
+      "mint": "GVQJGN116suRNtMyyCitDK5iPv7grncwuRuBNpQzpump",
+      "name": "Tweet.app",
+      "symbol": "Tweenix",
+      "creator": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+      "firstEventAt": 1796554403186,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "GVQJGN116suRNtMyyCitDK5iPv7grncwuRuBNpQzpump",
+        "name": "Tweet.app",
+        "symbol": "Tweenix",
+        "creator": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+        "uri": "https://meta.uxento.io/data/7f06a22c-455f-4a39-96ce-7690d6ddf503",
+        "virtualSol": 44.81481481299999,
+        "marketCapSol": 62.39104152604794,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "3SCqmMVsoWUeEqQmcvnBBckTDoyTN2zPcsd7D2tNdZcz8NUAcoGHWbWTkAu5P6tNJTJKboXYSwvHJuPR8R4ZHVvx",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554403186,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 21,
+        "launches": 407,
+        "graduations": 81,
+        "graduationRate": 0.199,
+        "measured": 192,
+        "doubled": 50,
+        "tenX": 6,
+        "held": 4,
+        "dead": 0,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "birthFilteredAt": 1796554403186
+    },
+    "CmUAqjzc6B1118H3hGzFtcu8BwkYMWaF32vWTvQiA6nG": {
+      "mint": "CmUAqjzc6B1118H3hGzFtcu8BwkYMWaF32vWTvQiA6nG",
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "creator": "5DcWotwtGmHh53wkUs5cBEiySY542B3dpVogvpjtZZVu",
+      "firstEventAt": 1796554408087,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "CmUAqjzc6B1118H3hGzFtcu8BwkYMWaF32vWTvQiA6nG",
+        "name": "SAMSUNG",
+        "symbol": "Samsung",
+        "creator": "5DcWotwtGmHh53wkUs5cBEiySY542B3dpVogvpjtZZVu",
+        "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+        "virtualSol": 32.66799999999998,
+        "marketCapSol": 33.15309798073932,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "3DHRVoEosnFVhg5XgmfukB7Ds22dojxf98SsMYaNvvT5rWDfe5Sw2sV4eB239ZmLGry8uWcYgF9EnsvM24oeX19z",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554408087,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554408249,
+      "pool": "5r7LdzGk4MoSRXNv2Ws6es7HNnK5sEj8TxtwscuUDqaF",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554407000,
+      "snapshot": {
+        "at": 1796554526723,
+        "volume5m": 178.92,
+        "buys5m": 13,
+        "sells5m": 1
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 38,
+        "at": 1796554526723
+      }
+    },
+    "57gsz42eJwpZrrXiGxbDKDf4Y5GoEMKHEa7Lwkmypump": {
+      "mint": "57gsz42eJwpZrrXiGxbDKDf4Y5GoEMKHEa7Lwkmypump",
+      "name": "Gennady Kvakin",
+      "symbol": "GYM CAT",
+      "creator": "4shXzK8D5wWQaot3hVdZfTpdrsZ4i4UyNU8HmLGgqh7h",
+      "firstEventAt": 1796554420159,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "57gsz42eJwpZrrXiGxbDKDf4Y5GoEMKHEa7Lwkmypump",
+        "name": "Gennady Kvakin",
+        "symbol": "GYM CAT",
+        "creator": "4shXzK8D5wWQaot3hVdZfTpdrsZ4i4UyNU8HmLGgqh7h",
+        "uri": "https://ipfs.io/ipfs/bafkreiadr47pk5ukkgwmf46pxbwesxb5ppe63clfuoowxy3inll46je7yy",
+        "virtualSol": 30.09876543099999,
+        "marketCapSol": 28.14338864462131,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "3n7NGm95sUaWiTXyEBXF9yBXFNjJ7iuiotHaarsNPShyEhcjKCVRJGg3inFpYDuvhL3fwF9RWbfLXcz3A6asKazi",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554420159,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      },
+      "birthFilteredAt": 1796554420312,
+      "pool": "bdHaikumCsC4435LjXyYtZ8LebETz2W35n9PDvu2qka",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554419000,
+      "snapshot": {
+        "at": 1796554527263,
+        "volume5m": 17.72,
+        "buys5m": 2,
+        "sells5m": 1
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 29,
+        "at": 1796554527263
+      }
+    },
+    "S9JLLRHcGyfNqStrS5FVcFHRQt1GUwUaMawBfnRJufN": {
+      "mint": "S9JLLRHcGyfNqStrS5FVcFHRQt1GUwUaMawBfnRJufN",
+      "name": "Tweet.app",
+      "symbol": "Tweenix",
+      "creator": "6sX1HMESuqLSGWto9CCmHALeiUzdCmbh9TWYwrMHeCHJ",
+      "firstEventAt": 1796554456079,
+      "source": "PUMPPORTAL",
+      "launchEvent": {
+        "kind": "TOKEN_BIRTH",
+        "mint": "S9JLLRHcGyfNqStrS5FVcFHRQt1GUwUaMawBfnRJufN",
+        "name": "Tweet.app",
+        "symbol": "Tweenix",
+        "creator": "6sX1HMESuqLSGWto9CCmHALeiUzdCmbh9TWYwrMHeCHJ",
+        "uri": "https://ipfs.io/ipfs/bafkreiev6qo4z54rygsux4auokq3mpn63ms54yfuxu52b2njn3etcovswa",
+        "virtualSol": 32.962962961,
+        "marketCapSol": 33.75448670917235,
+        "complete": false,
+        "isMigrated": false,
+        "signature": "5yYHi9RmUYDUutJrsfdVvyEurwTsmzhaeLGCAgyqq8ZuBWJSEUqQQm5PSf5jTzmgJEJBjHJNYFL9whFvWrAbp1vu",
+        "source": "PUMPPORTAL",
+        "eventAt": 1796554456079,
+        "reportedPool": null
+      },
+      "devReputation": {
+        "verified": true,
+        "score": 1,
+        "launches": 623,
+        "graduations": 3,
+        "graduationRate": 0.0048,
+        "measured": 437,
+        "doubled": 4,
+        "tenX": 1,
+        "held": 0,
+        "dead": 167,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      },
+      "birthFilteredAt": 1796554456201,
+      "pool": "4FJV3avVoUn9bKabyukpvPoNocousD7bqbjUFJ45mpqF",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554455000,
+      "snapshot": {
+        "at": 1796554527661,
+        "volume5m": 2099.78,
+        "buys5m": 38,
+        "sells5m": 22
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 65,
+        "at": 1796554527661
+      }
+    },
+    "4phN36oD7PxMSrJ5re1acMaT5MMw6F2Ejs7XtvJ3qB97": {
+      "mint": "4phN36oD7PxMSrJ5re1acMaT5MMw6F2Ejs7XtvJ3qB97",
+      "name": "Jensen Huang",
+      "symbol": "黄仁勋",
+      "pool": "CiqguALAzeyDji1UPR4n3rJxoSBuA2nxN7FwVsrnb4qy",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554356000,
+      "snapshot": {
+        "at": 1796554542563,
+        "liquidityUsd": 21326.93,
+        "volume5m": 5400.09,
+        "buys5m": 423,
+        "sells5m": 53
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 97,
+        "at": 1796554542563
+      },
+      "earlyMomentumAlertedAt": 1796554542563
+    },
+    "5xXkeZr5GNkpV4D6DMGvbitbnVmYFQb3efejdXUKUhJu": {
+      "mint": "5xXkeZr5GNkpV4D6DMGvbitbnVmYFQb3efejdXUKUhJu",
+      "name": "The Odyssean Bear",
+      "symbol": "クマ",
+      "pool": "5GYhQmNuqX4xrarLW5GqHj1c5VKgJyCX4hEugjyBUhjp",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554362000,
+      "snapshot": {
+        "at": 1796554543489,
+        "liquidityUsd": 22225.1131,
+        "volume5m": 829.46,
+        "buys5m": 37,
+        "sells5m": 27
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 79,
+        "at": 1796554543489
+      },
+      "earlyMomentumAlertedAt": 1796554543489
+    },
+    "Gc6JLTQRnRqPNSMQmyypDLumfrgxHeEYSLsNaixhvTNB": {
+      "mint": "Gc6JLTQRnRqPNSMQmyypDLumfrgxHeEYSLsNaixhvTNB",
+      "name": "英伟达",
+      "symbol": "英伟达",
+      "pool": "8wbTQozwocNPPBd62SnHdotzyJJDbmfhmb2hGZMz54UF",
+      "poolSource": "DEXSCREENER_TOKEN_PAIRS",
+      "poolCreatedAt": 1796554347000,
+      "snapshot": {
+        "at": 1796554557543,
+        "liquidityUsd": 26338,
+        "volume5m": 6198.47,
+        "buys5m": 279,
+        "sells5m": 46
+      },
+      "tradeFlow15m": null,
+      "lastMomentum": {
+        "score": 97,
+        "at": 1796554557543
+      },
+      "earlyMomentumAlertedAt": 1796554557543
     }
   },
   "stats": {
-    "runs": 34,
-    "earlyAlerts": 89,
-    "lastRun": "2026-12-06T02:43:07.540Z"
+    "runs": 35,
+    "earlyAlerts": 93,
+    "lastRun": "2026-12-06T10:55:58.985Z"
   },
   "devCache": {
     "7HBaBqT9KiLciy9bJPcDnUABYtZyQWVXT8NGp3FddfzH": {
@@ -32696,11 +33810,62 @@
         "asOf": null,
         "reason": "HISTORICAL_DEPLOYER_RECORD"
       }
+    },
+    "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU": {
+      "checkedAt": 1796554268169,
+      "result": {
+        "verified": true,
+        "score": 0,
+        "launches": 55,
+        "graduations": 2,
+        "graduationRate": 0.0364,
+        "measured": 2,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 2,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "85ybqCfBs24tqAKqWBX9J5zbUHxQaUtKabWzUN6PegH7": {
+      "checkedAt": 1796554319327,
+      "result": {
+        "verified": true,
+        "score": 2,
+        "launches": 76,
+        "graduations": 0,
+        "graduationRate": 0,
+        "measured": 53,
+        "doubled": 0,
+        "tenX": 0,
+        "held": 0,
+        "dead": 15,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
+    },
+    "6sX1HMESuqLSGWto9CCmHALeiUzdCmbh9TWYwrMHeCHJ": {
+      "checkedAt": 1796554456079,
+      "result": {
+        "verified": true,
+        "score": 1,
+        "launches": 623,
+        "graduations": 3,
+        "graduationRate": 0.0048,
+        "measured": 437,
+        "doubled": 4,
+        "tenX": 1,
+        "held": 0,
+        "dead": 167,
+        "asOf": null,
+        "reason": "HISTORICAL_DEPLOYER_RECORD"
+      }
     }
   },
   "devApi": {
     "day": "2026-12-06",
-    "calls": 14
+    "calls": 26
   },
   "mintBirths": {
     "EV9aPjrfXGAzLu5UcTQ2Y3UrFhz5h4UugDVrW6bgpump": {
@@ -38301,6 +39466,278 @@
       "source": "SOLANA_MINT_SIGNATURE_HISTORY",
       "historyPages": 6,
       "historySignatures": 5207
+    },
+    "BBBtx6JeWeNrE1P6s85vpTm3XTeAUuT7Hr81vvMmpump": {
+      "createdAt": 1796554242000,
+      "signature": "3akYJTZsq3Mq2XGLJArDHdvf1CJfmwoGEn781o4ZE4tyMzFEifmAnZwHmSN7NzNwiY6jCDdXWgRyzqA5Vky9Ff2E",
+      "verifiedAt": 1796554460189,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 12
+    },
+    "A8kR3x4vR4FzMbHV2kZDAUTy8No5WQTnmJNreKa3sfz": {
+      "createdAt": 1796554265000,
+      "signature": "5i1ArrvnzkfnToTADLicoe58XE4KBwJNo6h3N5Gw9Pa8SSF2qgBp7ZeDJugdZtXji6UrsHNMyGXod6sBdw1U2g1s",
+      "verifiedAt": 1796554460899,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 2
+    },
+    "DLNjSTghiyUX22YAZ88iYR9xCj6i6YxhNnhVr2tekuY9": {
+      "createdAt": 1796554265000,
+      "signature": "S4TpQfygYLe69sCGhVaQCuXA1bzJusG5XHW8n2ZCHvSiPm9EsWfLNUR8DFG9U1cL4AsHzd2Cjb1VwhoMVn2Rrn2",
+      "verifiedAt": 1796554461538,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 2
+    },
+    "GHLf69MdmSsWdJQfmEk9P5bpK5kUZ8R1V3y6nvGZpump": {
+      "createdAt": 1796554267000,
+      "signature": "2Uq8XLJynzrQLp58zdFkHmjTq8B62Fr64XGoHdezCs6fyat2cj59YLay3pyZCGcL1K4ktDFZ2quxbjTgG1PaVBgS",
+      "verifiedAt": 1796554462158,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 107
+    },
+    "GYCfyTdupwZyAcmssfmVjsEdJYH3yAyDyJcZC2nPi6dq": {
+      "createdAt": 1796554279000,
+      "signature": "2pANaJtetnnkUaP8w5s1Sy1RnwzcxPJbijwi4xqygJdq3r2o2diNQuzE7acpg7xTqGfuX2caHyntWKbjBrBnJpsV",
+      "verifiedAt": 1796554463048,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 2
+    },
+    "EMeK3gnF8hbJxAm5Zny9xLWeSDx7NJf413ZTAmmMU8te": {
+      "createdAt": 1796554279000,
+      "signature": "5Ds3E8FUMCwMZS6FBbKe6ri4To5K5gXT3QmG7eZaUpYQQ4ACkJTevzjzjrLgpeNBEuNW6mJqBRdbZFHE16ebhvHn",
+      "verifiedAt": 1796554469849,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 2
+    },
+    "F5zoRGpYeFETg97KZpMsfnyhVQWuPq2brmnXDQfbpump": {
+      "createdAt": 1796554319000,
+      "signature": "2RFHUK9kmJpWTQk61nYvxvTgAKU6Cwy7ttvDYGhcgMPStG64kCTH2jq7YLP5hyG7hCBF9BQZYcMcxz4u6CJ6Fxz7",
+      "verifiedAt": 1796554476655,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 66
+    },
+    "9kRS6jAv1CL84Hqh9rReMK67EosJvhP9fQZWtyCMpump": {
+      "createdAt": 1796554320000,
+      "signature": "2Zx5NH8rPWjHUuxFGFg4J21cdiE9tWMPudmSPzUVEWXB2mWjysFK71cGnfJYE9JvvWzCgUbgFMQFhxRpUyd8Tzst",
+      "verifiedAt": 1796554483551,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 72
+    },
+    "BVGr5jTYXhMw1SUfBGXoSjJ5Sy4hGgt6eJs7thGwpump": {
+      "createdAt": 1796554333000,
+      "signature": "w9ijq9X1Y34YQffYi5fCABRgwkSBh6ukbjRy6G1bqsDZZzUYmyh5N6r2YpdhhotH6HFYpG6vfcL9BbuZDTioiwC",
+      "verifiedAt": 1796554490356,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 16
+    },
+    "BVp6xbeVWVMADYLcaBHHprBYJykhJ8oGmyHWkceDpump": {
+      "createdAt": 1796554389000,
+      "signature": "2yx8VEE83KhJLWoZ4Uksj8oxppHdREvzKsxDwTxStFEHbng75W6fDhy3DQ9sq3MtXDe3DQ8XpP2auZdb5prKVFUR",
+      "verifiedAt": 1796554497234,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 200
+    },
+    "J7XkgPuJ37rwVSRvwyRjbmVkP844bJKWZbqcJArYymbe": {
+      "createdAt": 1796554391000,
+      "signature": "5Mey2kDys9y271SNhNjoQPo6MJR3K7SjZ2zS9jF7sHSWTYkSoti6w31FVmWUY3BdXFJ4nfYKybpKQoyq8zYtngYf",
+      "verifiedAt": 1796554504978,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 13
+    },
+    "6Y1J993o6eZSfw7d8Dj2rAcocecxteYmW2erNB3TQA47": {
+      "createdAt": 1796554400000,
+      "signature": "4SorefX8vcQNnBckA1GjrwrjnD78kdWtbDy9bqqFqCp3rnQrZM7Ux58bihxTmwTtZH9LQCZu4Qz7gzsfTM9RZfAd",
+      "verifiedAt": 1796554511753,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 13
+    },
+    "CmUAqjzc6B1118H3hGzFtcu8BwkYMWaF32vWTvQiA6nG": {
+      "createdAt": 1796554407000,
+      "signature": "3DHRVoEosnFVhg5XgmfukB7Ds22dojxf98SsMYaNvvT5rWDfe5Sw2sV4eB239ZmLGry8uWcYgF9EnsvM24oeX19z",
+      "verifiedAt": 1796554526692,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 16
+    },
+    "57gsz42eJwpZrrXiGxbDKDf4Y5GoEMKHEa7Lwkmypump": {
+      "createdAt": 1796554419000,
+      "signature": "3n7NGm95sUaWiTXyEBXF9yBXFNjJ7iuiotHaarsNPShyEhcjKCVRJGg3inFpYDuvhL3fwF9RWbfLXcz3A6asKazi",
+      "verifiedAt": 1796554527250,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 5
+    },
+    "S9JLLRHcGyfNqStrS5FVcFHRQt1GUwUaMawBfnRJufN": {
+      "createdAt": 1796554455000,
+      "signature": "5yYHi9RmUYDUutJrsfdVvyEurwTsmzhaeLGCAgyqq8ZuBWJSEUqQQm5PSf5jTzmgJEJBjHJNYFL9whFvWrAbp1vu",
+      "verifiedAt": 1796554527647,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 81
+    },
+    "28WkxZ6zZpoGySNb5NkrpPZEtWkh53uiZrL8DFjmpump": {
+      "createdAt": 1796554382000,
+      "signature": "9gPskwv4xois2EKDuFmQVGAoyWfyLXERt1K1Hi8dpZLvSB5Qsp7CcSeiV88pjszQvmU6NhjP1c7hnT3EbZmPjbv",
+      "verifiedAt": 1796554528207,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 6
+    },
+    "3Bf3Vzb2x4oWGVRfsJ6LqwBjaVzqTXo9vKW8ijj1djZt": {
+      "createdAt": 1796554380000,
+      "signature": "46PqvUy82LMNYwi5eRxsd9vgkPsNmm2eEN6iiw6hPWBCpUmy2tUDzbdiXqVMMHxkVCqFVrdkjtBSwEVKfdpkPfd6",
+      "verifiedAt": 1796554528820,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 2,
+      "historySignatures": 1737
+    },
+    "GEgy2Q4KqzNmkzejxFrpFnFHUmA3igtQkNm3MAGEoKUC": {
+      "createdAt": 1796554377000,
+      "signature": "5wUoE86ywdfKYVXYpbTd1LazbSi5bU4vYZPQaUW2K4Wsh3yqgc61HWPKn1rjxbsscA3YFihiyQK5QiT4PbUW8TK1",
+      "verifiedAt": 1796554539389,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 13
+    },
+    "F9JPx4BLifKww41TJoP1X8ENdG1eqqcWv3SgFBf3pump": {
+      "createdAt": 1796554377000,
+      "signature": "4Ry9JUngCDGcJW2s8oJ3hhJiErs8WP3SK2WwUPSpsYWkG6DnykppWDGoASptWFEBBPEA9R82EPLu4d6BKuSd1GmG",
+      "verifiedAt": 1796554540008,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 164
+    },
+    "FS3QcFWLZkigPVTch9XszZitS7vE2etw1iASu8zmpump": {
+      "createdAt": 1796554373000,
+      "signature": "2yHiNbJiFLZN4BKTvmCXQdoZ4fwRTXuVNNkYNZ9K1Khf7Nva8MxuAKFrPtGhcdVY19P1UyESBzYsNMs2Ed66h4Zs",
+      "verifiedAt": 1796554540496,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 11
+    },
+    "79EfzqrsYAPjc2qkMsHKH3F6wg5EQ8YHLbFSi6WJpump": {
+      "createdAt": 1796554367000,
+      "signature": "4mPfWzPXpXDP9h8aE3ZoE2yEJjwyVjELQVEvuNvVFz2zr1QFdwnKXYZAZmQAPMsGBbgMtm9TSaZGfgyx5AcDE9Jf",
+      "verifiedAt": 1796554540972,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 39
+    },
+    "3hvDzjJdDPuatodRBu6ikZCNmmiaVkoT45jHqtNLpump": {
+      "createdAt": 1796554365000,
+      "signature": "5XSBebVUv3uuhSyEndv9nZJX1nCdxefnnWkC3geWnTRDGKAuxdh6fYCHmWAN94zvyT8STcvPiedT3prCWsnyMw46",
+      "verifiedAt": 1796554541365,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 27
+    },
+    "EwY4agMz48xkUKdB4BgUQoQjRKQGhRE2d2rbfv3Tpump": {
+      "createdAt": 1796554364000,
+      "signature": "Rme9QjeMCGXGZy778epYKbREJPkVUi55Y4J78GayLMuVBrjkZAbKNC9SEHYR7nwPkzNo1J3Fm5SxX7dMvGErtHY",
+      "verifiedAt": 1796554541898,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 26
+    },
+    "4phN36oD7PxMSrJ5re1acMaT5MMw6F2Ejs7XtvJ3qB97": {
+      "createdAt": 1796554354000,
+      "signature": "5ssUEr9NAhUGFegStWkekQWDrms2P8su8DMovBxquEAGhjvAvbEUfwVQicpeBNF3V1LRCcucCe3WfYeFE1a3iBkx",
+      "verifiedAt": 1796554542371,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 643
+    },
+    "5xXkeZr5GNkpV4D6DMGvbitbnVmYFQb3efejdXUKUhJu": {
+      "createdAt": 1796554362000,
+      "signature": "27nD8y5MQyAWurpjjS7S8St1eHZybM3Pkr696ZLgM8EUxKvuD6yVGpsnNfMHdf8Btni8bLLxyUxcz2564AMmxp4X",
+      "verifiedAt": 1796554543448,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 84
+    },
+    "AGPjpMJMzZDP4jdKmucxAgLxXiKAJixKQthR86pDpump": {
+      "createdAt": 1796554362000,
+      "signature": "5bNw79E7d9CMunSLW6QdZBYKrDz3A6xiK9VcT2Rng9ybezCCXhndktJuM5pyk4zYZNZkvnwVMQQq87pqVToe8RTV",
+      "verifiedAt": 1796554544045,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 6
+    },
+    "GbwRxLcTf1a5VzRAutq82nXu1UtCV1pADcx8qAX1TT6V": {
+      "createdAt": 1796554356000,
+      "signature": "dfDVzUvVvp48ofHS7anhVNrzqPTwLRYkwVqBmZEf7DPcFkc2XB3sbKmeRDPAtL3bJSRfZx2hdzvgaFVgfdfEPzP",
+      "verifiedAt": 1796554544551,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 18
+    },
+    "43hAG1PrDF4J6XhDzy6TzBvj1qci6rRyU1z4KsbDgESp": {
+      "createdAt": 1796554355000,
+      "signature": "UM3zZXhDRxFy863oyA4xPX9RKhcrC3aBWURcPJPixxC7QLx8Rp9T8pmcyt9tbtwK7hksdDbf3Mj56GtaXnp5rVb",
+      "verifiedAt": 1796554545243,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 891
+    },
+    "HjYBvZVq3Zy13ArNBvcgV8TzSYmVL9HLJ3HWCoF2NCwZ": {
+      "createdAt": 1796554353000,
+      "signature": "3yzPThgbAkyWDUqNBV7kRsX1CLgipU7KAmx8HiZyJqUWog3zywA69SagSsH7R1dwdzsx6MSxR87xJpwzRgadQhrJ",
+      "verifiedAt": 1796554545741,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 276
+    },
+    "7BQ5argSjDc2yyb3Je1GQB2eEJhaL2amw1vSCko8pump": {
+      "createdAt": 1796554352000,
+      "signature": "ka7w1WjQum5ezoa9zZphxLDKdj3gPCGeAaSdMRrxUip7QpkuvE85yqUehLS32Va6j5BkYiReZH5cQgdPtuCz1hf",
+      "verifiedAt": 1796554556431,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 2,
+      "historySignatures": 1066
+    },
+    "9G5eyKa8NhVTVncd79ptv2TJ2pJdBV6VnwhQ7iMppump": {
+      "createdAt": 1796554349000,
+      "signature": "4PN6riVeV2vttTYjw4LHHUNHJCJozjxrAfGEiffiVTu2UzwcMRH3x793fbkDNDaWYT7pBv2ukJkd6DHQbhmZPgMT",
+      "verifiedAt": 1796554556960,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 4
+    },
+    "Gc6JLTQRnRqPNSMQmyypDLumfrgxHeEYSLsNaixhvTNB": {
+      "createdAt": 1796554345000,
+      "signature": "n4VU2LWENEzjc5UuyhukW5PF16bXuGZumdej2AZAVbMXAaXcHykVJaBJijfeqzaroVkssHXHJZ5du7cPWfi28df",
+      "verifiedAt": 1796554557503,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 546
+    },
+    "pejbFaD66w9KhUvX2vi5CHkm7YhyCapZHv2iHDFpump": {
+      "createdAt": 1796554344000,
+      "signature": "c7evwzLtMR2YECsuuYSiT1LNJJFhd6bNC87YyjN3NbUjH5uitU5vqGmNvqLk7gZFGSqnvxHreAiyuoDY8bamozt",
+      "verifiedAt": 1796554558394,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 47
+    },
+    "4kuWEKsXHTYPn1rFDSsU9X2ZNaE1Ry8Af3oszeVFpump": {
+      "createdAt": 1796554344000,
+      "signature": "2dUkpcFkF3NYCVVDC5gu8kbVC76AM914KAr4MAp25jLZwSFC4EDYyJAsiHz8Z1H1XCUBNkoKUtV3FCvnEcbUcrx8",
+      "verifiedAt": 1796554558863,
+      "source": "SOLANA_MINT_SIGNATURE_HISTORY",
+      "historyPages": 1,
+      "historySignatures": 2
     }
   },
   "creatorReports": {},
@@ -39187,71 +40624,77 @@
         "verified": false,
         "reason": "INSUFFICIENT_HISTORY_DATA"
       }
+    },
+    "JBEq5bLtTyMdLYequPr1rwhkqFve7XPXmRrKXahqB7Fd": {
+      "checkedAt": 1796554242276,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y": {
+      "checkedAt": 1796554320961,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "DnCd3bcwNF1SAa78nxp6cCAv9w2VZei1zFZTXmUzLS13": {
+      "checkedAt": 1796554353738,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "3RNNn9RoWhEcy5h4eZXaMYBrXHARpaYmyYMhEduJtzoT": {
+      "checkedAt": 1796554357055,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "6d9PVkjqHDfAuCqdsuMJAqbMpVTg7vf1VEtdkERX2TN6": {
+      "checkedAt": 1796554377271,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "5eLQNvGCUxkGo1mzYX3aEsRMdqPZBDxdvZ9g6EUk3keZ": {
+      "checkedAt": 1796554391840,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "4jFB56GJESMC4DtFf211BBRLNEXuZvUMN8zAgUmPeUSh": {
+      "checkedAt": 1796554400438,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "5DcWotwtGmHh53wkUs5cBEiySY542B3dpVogvpjtZZVu": {
+      "checkedAt": 1796554408087,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
+    },
+    "4shXzK8D5wWQaot3hVdZfTpdrsZ4i4UyNU8HmLGgqh7h": {
+      "checkedAt": 1796554420159,
+      "result": {
+        "verified": false,
+        "reason": "INSUFFICIENT_HISTORY_DATA"
+      }
     }
   },
   "prelaunch": {
-    "4zEz3Tq45GCAg5Fc3ALZhSCtU7Y6xBjPoNCFnjoXpump": {
-      "mint": "4zEz3Tq45GCAg5Fc3ALZhSCtU7Y6xBjPoNCFnjoXpump",
-      "creator": "DJj7PG2K5sxfbgGGaYAqjVYWQeEPYTm14oodpDnvGWT",
-      "firstSeenAt": 1796524647193,
-      "lastEventAt": 1796524647193,
-      "name": "Tesla official",
-      "symbol": "Tesla",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreiagq3wdsqfp7cwvelwne5parrqnpvgcapw6dsftsr3yoatlpvwbxm",
-      "virtualSol": 30,
-      "marketCapSol": 27.958993476234856,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "4878AqPn9srBfMY2wv62gUKzE8emhENCFjtqnYXk2CRtLM8us7XPNQoGGhuLN6pkQ3qYyH9NXjcLZ2YarbCU3dPU",
-      "lastCreatorCheckAt": 1796524647323,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524647323
-    },
-    "3aVs2Le4CPxSteHzApkSVS5PRtWu5XQ8gApmpg6xpump": {
-      "mint": "3aVs2Le4CPxSteHzApkSVS5PRtWu5XQ8gApmpg6xpump",
-      "creator": "67ZwfCNHiZ8vURaWbueWW6qh9NJuA3zqERHgqAUMQ1p5",
-      "firstSeenAt": 1796524651187,
-      "lastEventAt": 1796524651187,
-      "name": "MrBeast",
-      "symbol": "MrBeast",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreic5bb2auy2kinqdbcfankkkstqlqnlv5e36blmipzilwlanuktocy",
-      "virtualSol": 30,
-      "marketCapSol": 27.958993476234856,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "5gtxcrbgTMgNM8sgRaghdquLibLJcLdLW9UAydzsGJwi1WwtSftSCbSe9jg4JZmyPUJf299fMVUtNFM5R6zoYvXv",
-      "lastCreatorCheckAt": 1796524651313,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524651313
-    },
-    "Fm4r41eXEBjHi6cipV8Az8QMzhfRjonrZGcxbtFXpump": {
-      "mint": "Fm4r41eXEBjHi6cipV8Az8QMzhfRjonrZGcxbtFXpump",
-      "creator": "A9MMcTm3wPD3vbr4ydAuLXMjkZtqoXsoKnH2tDgFTCcH",
-      "firstSeenAt": 1796524654494,
-      "lastEventAt": 1796524654494,
-      "name": "Q6900",
-      "symbol": "Q6900",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreifg4wo7ynrfbzdvl3qa63jbolaskurx3eianweli4rufmi6iz7xdu",
-      "virtualSol": 30.28222013170273,
-      "marketCapSol": 28.4875071794005,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "3tdqEivKKWb6BWYPh6D3b4hN4TUjScQjisSLC55eGEQWJQ392nQUt6uDKdajcsCwdrui5C43rR5MG7TsoCHxwMGp",
-      "lastCreatorCheckAt": 1796524654605,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524654605
-    },
-    "5A6FUT32eyGD6XbityVAr6xMyEPKjx5iXWhTHjicpump": {
-      "mint": "5A6FUT32eyGD6XbityVAr6xMyEPKjx5iXWhTHjicpump",
+    "BRpwg7yxmUSYGbXHshp1Bx23y2UU8RSkzbXLpUnNpump": {
+      "mint": "BRpwg7yxmUSYGbXHshp1Bx23y2UU8RSkzbXLpUnNpump",
       "creator": null,
-      "firstSeenAt": 1796524658977,
-      "lastEventAt": 1796524658977,
+      "firstSeenAt": 1796554230612,
+      "lastEventAt": 1796554230612,
       "name": "Unknown",
       "symbol": "UNKNOWN",
       "source": "PUMPPORTAL",
@@ -39260,233 +40703,127 @@
       "complete": false,
       "migrationReported": true,
       "reportedPool": "pump-amm",
-      "signature": "56iqjcdgezMLTuf2hJZoGgxLwNWv7DjZk6XBxAG87Mb9yA5K9T6HEUvbRmsFutpjyfvnGHaerz6b6ND87a5jdSsi"
+      "signature": "2mpFtCyiqnznwQCWqfU1F1yvKAFRn6YpsVgX6gE2V2Tkuj5sULErdzWHEWYUFdmHQFwwmfEfC7jwGdMK4j4VELSA"
     },
-    "4yB9xBdRG8vqb3U7yjfB4Sn7NfNSWsRbFiiB2487pump": {
-      "mint": "4yB9xBdRG8vqb3U7yjfB4Sn7NfNSWsRbFiiB2487pump",
-      "creator": "27hLqfMEQALBQdDEZtw641Hp9cLj8FhxMKWa1k6Yip9S",
-      "firstSeenAt": 1796524673651,
-      "lastEventAt": 1796524673651,
-      "name": "anime bitcoin",
-      "symbol": "ABTC",
+    "BBBtx6JeWeNrE1P6s85vpTm3XTeAUuT7Hr81vvMmpump": {
+      "mint": "BBBtx6JeWeNrE1P6s85vpTm3XTeAUuT7Hr81vvMmpump",
+      "creator": "JBEq5bLtTyMdLYequPr1rwhkqFve7XPXmRrKXahqB7Fd",
+      "firstSeenAt": 1796554242276,
+      "lastEventAt": 1796554242276,
+      "name": "Natural Hikes",
+      "symbol": "HIKES",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreigijbfhtecv5ktkvxrxj6sajkbnjpnuji4povaux35hkp5zoqwrqe",
-      "virtualSol": 30.059259257999976,
-      "marketCapSol": 28.069557848389476,
+      "uri": "https://ipfs.io/ipfs/bafkreigflvzpnhauket3ox2e2am2gc3m3o6decjg4ii6nmkjtkgb3tac2e",
+      "virtualSol": 31.975308639999987,
+      "marketCapSol": 31.762049165059267,
       "complete": false,
       "migrationReported": false,
-      "signature": "3ga3DuUvhpoQkNNERNEetjZ6i9TZ7gVSXWQTgJoB4EKdYvhAyrJ2vb6R93mpCuitzkkTjAfjQruEqQp4aTZ6k1Nz",
-      "lastCreatorCheckAt": 1796524673745,
+      "signature": "3akYJTZsq3Mq2XGLJArDHdvf1CJfmwoGEn781o4ZE4tyMzFEifmAnZwHmSN7NzNwiY6jCDdXWgRyzqA5Vky9Ff2E",
+      "lastCreatorCheckAt": 1796554242479,
       "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
       "creatorScore": null,
-      "creatorEnrichedAt": 1796524673745
+      "creatorEnrichedAt": 1796554242479
     },
-    "3rM4xhybPRgFea1uXUREqfmEvT7ddX33G5W2ropgpump": {
-      "mint": "3rM4xhybPRgFea1uXUREqfmEvT7ddX33G5W2ropgpump",
-      "creator": "CUgC1jrFwVKAWtpdqsooFrDsn5eZvsXwHAXXBMqg1NzH",
-      "firstSeenAt": 1796524694869,
-      "lastEventAt": 1796524694869,
-      "name": "Denny",
-      "symbol": "Denny",
+    "A8kR3x4vR4FzMbHV2kZDAUTy8No5WQTnmJNreKa3sfz": {
+      "mint": "A8kR3x4vR4FzMbHV2kZDAUTy8No5WQTnmJNreKa3sfz",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstSeenAt": 1796554265266,
+      "lastEventAt": 1796554265266,
+      "name": "Tweet.app",
+      "symbol": "Tweet",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreihoagx3avpnxda3bqcml57idhzmz42tajerpwbdo7grhm4cwf5ppm",
-      "virtualSol": 30.296296294999983,
-      "marketCapSol": 28.513997179075172,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "5479ppWTqjfZyki744ijxEyACvFjHLRkSTJUZjP5f4jVWaJETbCsEyzfiDpBjGymetihB9FGwvz3u25tgX35vNB4",
-      "lastCreatorCheckAt": 1796524694996,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524694996
-    },
-    "2QxJes4QxNbRvpqmGTCC2fbR4XfSvTYJNYYLaphapump": {
-      "mint": "2QxJes4QxNbRvpqmGTCC2fbR4XfSvTYJNYYLaphapump",
-      "creator": "33Ki7kw174vsqs375KJTbYYxCDqAU4BbNrDRSfJKSx2g",
-      "firstSeenAt": 1796524711118,
-      "lastEventAt": 1796524711118,
-      "name": "MrBeast",
-      "symbol": "MrBeast",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreic5bb2auy2kinqdbcfankkkstqlqnlv5e36blmipzilwlanuktocy",
+      "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
       "virtualSol": 30,
       "marketCapSol": 27.958993476234856,
       "complete": false,
       "migrationReported": false,
-      "signature": "56kk7yXEHtFB6V5R19pjzoKQDiP85dPHh3vmpYmMBwQCaVqoXcLHnDLsrkajWHCw6bwg5fJG643XR8Z3EfHycoW8",
-      "lastCreatorCheckAt": 1796524711256,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524711256
-    },
-    "5C1eTnvinT7BBYafJpZB4Ht4AAcY1bj3YsPcE2qapump": {
-      "mint": "5C1eTnvinT7BBYafJpZB4Ht4AAcY1bj3YsPcE2qapump",
-      "creator": "DJj7PG2K5sxfbgGGaYAqjVYWQeEPYTm14oodpDnvGWT",
-      "firstSeenAt": 1796524726548,
-      "lastEventAt": 1796524726548,
-      "name": "Tesla official",
-      "symbol": "Tesla",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreiagq3wdsqfp7cwvelwne5parrqnpvgcapw6dsftsr3yoatlpvwbxm",
-      "virtualSol": 30,
-      "marketCapSol": 27.958993476234856,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "4Q9jDRiNKm1orkgrL1dVHwMDJv4jLMkwhLwvpfa2W1UxkuJD8rEWze3eP1FgUtr9X8rtHbF8TvVkmyXirA1HTmTk",
-      "lastCreatorCheckAt": 1796524866687,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524866687
-    },
-    "GNnSVyNgSjt96vdpvE7UFb95tXk1fh1WKjDBWaxApump": {
-      "mint": "GNnSVyNgSjt96vdpvE7UFb95tXk1fh1WKjDBWaxApump",
-      "creator": null,
-      "firstSeenAt": 1796524729877,
-      "lastEventAt": 1796524729877,
-      "name": "Unknown",
-      "symbol": "UNKNOWN",
-      "source": "PUMPPORTAL",
-      "virtualSol": null,
-      "marketCapSol": null,
-      "complete": false,
-      "migrationReported": true,
-      "reportedPool": "pump-amm",
-      "signature": "2d6jHPRffCcsU3EuihRX4zsBNtLtScuEBKKV4tdUFD4SAGBtpgjaTV2F1Xv9BX1s4RREk6b9LQVFbLo53rLfzQ2c"
-    },
-    "DDaNHCjYzX8dNfBq1mnE9YxTWybL8psgWSJCRX7rpump": {
-      "mint": "DDaNHCjYzX8dNfBq1mnE9YxTWybL8psgWSJCRX7rpump",
-      "creator": null,
-      "firstSeenAt": 1796524761688,
-      "lastEventAt": 1796524761688,
-      "name": "Unknown",
-      "symbol": "UNKNOWN",
-      "source": "PUMPPORTAL",
-      "virtualSol": null,
-      "marketCapSol": null,
-      "complete": false,
-      "migrationReported": true,
-      "reportedPool": "pump-amm",
-      "signature": "2Tq51PAM1JTpe8ZkRmzhGmF8W15GWUbouU7Sjzj8dZnj18Bke9KzbCJCsw4255mnuf3FLHvj8HmPfWqrKc1gbz3C"
-    },
-    "H5gJ2w9NoDN1UJXtr2aXKmBbQ2zgvg2KcGdSPunZTLQe": {
-      "mint": "H5gJ2w9NoDN1UJXtr2aXKmBbQ2zgvg2KcGdSPunZTLQe",
-      "creator": "3UttHEcwagWxENBQcpr3oA9mTCMV8gp9sDpTsYdnZtnK",
-      "firstSeenAt": 1796524770530,
-      "lastEventAt": 1796524770530,
-      "name": "Quantum Inu",
-      "symbol": "QI",
-      "source": "PUMPPORTAL",
-      "uri": "https://turbo-gateway.com/l2pFQxggSkcym5KrA93YUmHdVcM9XQvnEcyqwUWJlVo?ext=json",
-      "virtualSol": 30.018962961,
-      "marketCapSol": 27.994350334075488,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "5BNqd8rkNTAsxEPwvjv9mHFfbwerxRkUP14YmY5yvGcUt8shSeXuJavspgaADVEqjyLXJAqc716koucLTxNN6GXf",
-      "lastCreatorCheckAt": 1796524770665,
+      "signature": "5i1ArrvnzkfnToTADLicoe58XE4KBwJNo6h3N5Gw9Pa8SSF2qgBp7ZeDJugdZtXji6UrsHNMyGXod6sBdw1U2g1s",
+      "lastCreatorCheckAt": 1796554265266,
       "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
       "creatorScore": 0,
-      "creatorEnrichedAt": 1796524770665
+      "creatorEnrichedAt": 1796554265266
     },
-    "GyCvbSDQkxWMB74vVZ39a84cfyZDWcUs5uA1oYjxpump": {
-      "mint": "GyCvbSDQkxWMB74vVZ39a84cfyZDWcUs5uA1oYjxpump",
-      "creator": "3GrkHR2Px3cfhaoN46naqndKGagtHgaFDLAfckVYpTag",
-      "firstSeenAt": 1796524772205,
-      "lastEventAt": 1796524772205,
-      "name": "Standing Bread 🍞",
-      "symbol": "BREAD",
+    "DLNjSTghiyUX22YAZ88iYR9xCj6i6YxhNnhVr2tekuY9": {
+      "mint": "DLNjSTghiyUX22YAZ88iYR9xCj6i6YxhNnhVr2tekuY9",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstSeenAt": 1796554265553,
+      "lastEventAt": 1796554265553,
+      "name": "Tweet.app",
+      "symbol": "Tweet",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreieapqydsxgxe4elbn32cyjeyc4cm45hl54ko5nmu4ps7rzdkjn3y4",
-      "virtualSol": 30.059259257999976,
-      "marketCapSol": 28.069557848389476,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "673huY63EoGCrSXC7qvPdug5ri19bUuJXgSAbCZV4arfWaQFjorWVfUuYtpj8Hb52gS4Bmsv4FnwfZgqA3hPCqYr",
-      "lastCreatorCheckAt": 1796524772315,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524772315
-    },
-    "HapU7QmKcAUHD2xr78YySsiWuvabAmqCB1oDZVSppump": {
-      "mint": "HapU7QmKcAUHD2xr78YySsiWuvabAmqCB1oDZVSppump",
-      "creator": "7sbzB7EvB2WcD5Ldgi42hCBCrgfx8Hr6iouPBnPiPvPa",
-      "firstSeenAt": 1796524788356,
-      "lastEventAt": 1796524788356,
-      "name": "MrBeast",
-      "symbol": "MrBeast",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreic5bb2auy2kinqdbcfankkkstqlqnlv5e36blmipzilwlanuktocy",
+      "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
       "virtualSol": 30,
       "marketCapSol": 27.958993476234856,
       "complete": false,
       "migrationReported": false,
-      "signature": "kTbH7jxv89drgicSPfuwkp2EeuYDuFmQ2bxhYN7eeA5UMxb47SmkJHbgSbETg1ttmNThxY2Dok13zJWuJyMJ5da",
-      "lastCreatorCheckAt": 1796524788505,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524788505
-    },
-    "2fRh8bEdmBhMAEHxkwvMYsdESpW5wq7MnNsRLCvVpump": {
-      "mint": "2fRh8bEdmBhMAEHxkwvMYsdESpW5wq7MnNsRLCvVpump",
-      "creator": "Ae8LxdmLYUKE3piJj5ogMPTVaWpQpURS91RoAmAH6bFC",
-      "firstSeenAt": 1796524808510,
-      "lastEventAt": 1796524808510,
-      "name": "Drone",
-      "symbol": "$Drone",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreiddj3k2gvcd3j22jo73watmiejioyxoyafz5gvxmyem3nj3652dsy",
-      "virtualSol": 30.020710351817307,
-      "marketCapSol": 27.997609506918636,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "47VkXf4CDeXUmAEZYNTyW2vuvK6Zd2yLhnNcjZB9ud4gGRFGkqW29Bf5khjGSvZ87RXfTghdTaaE3kcyGPmnczKn",
-      "lastCreatorCheckAt": 1796524808640,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524808640
-    },
-    "BY6qaxRnFRyEufYFH3UPQHtzSa2m5TnH2uUvVrtApump": {
-      "mint": "BY6qaxRnFRyEufYFH3UPQHtzSa2m5TnH2uUvVrtApump",
-      "creator": "3T59kCU3kGbtgiUrX5CNzF3cBto1e6iasX5GFDJc7Vur",
-      "firstSeenAt": 1796524809684,
-      "lastEventAt": 1796524809684,
-      "name": "ALGO QUANT",
-      "symbol": "$ALGOQUANT",
-      "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreiabvw5uolamuumreudwmyawdqaqt66qsd6qfa2zfawnck2of6ltjy",
-      "virtualSol": 30.059259257999976,
-      "marketCapSol": 28.069557848389476,
-      "complete": false,
-      "migrationReported": false,
-      "signature": "5AXqXZQeuQbyXiuPt9UeiiEN1paiA6i4snp68oMb8Y7tPDaJEoG9iGhr9ZqguxjE7mdCUwUS4WW9cTrp4DcvW3xD",
-      "lastCreatorCheckAt": 1796524809749,
+      "signature": "S4TpQfygYLe69sCGhVaQCuXA1bzJusG5XHW8n2ZCHvSiPm9EsWfLNUR8DFG9U1cL4AsHzd2Cjb1VwhoMVn2Rrn2",
+      "lastCreatorCheckAt": 1796554459557,
       "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
       "creatorScore": 0,
-      "creatorEnrichedAt": 1796524809749
+      "creatorEnrichedAt": 1796554459557
     },
-    "2FLsmj8hzzWfkpDCKecGS9yt4uRUiic7M5TD9EpLpump": {
-      "mint": "2FLsmj8hzzWfkpDCKecGS9yt4uRUiic7M5TD9EpLpump",
-      "creator": "DJj7PG2K5sxfbgGGaYAqjVYWQeEPYTm14oodpDnvGWT",
-      "firstSeenAt": 1796524821589,
-      "lastEventAt": 1796524821589,
-      "name": "Tesla official",
-      "symbol": "Tesla",
+    "GHLf69MdmSsWdJQfmEk9P5bpK5kUZ8R1V3y6nvGZpump": {
+      "mint": "GHLf69MdmSsWdJQfmEk9P5bpK5kUZ8R1V3y6nvGZpump",
+      "creator": "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU",
+      "firstSeenAt": 1796554268169,
+      "lastEventAt": 1796554268169,
+      "name": "DuhGaming",
+      "symbol": "DUHGAMES",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreiagq3wdsqfp7cwvelwne5parrqnpvgcapw6dsftsr3yoatlpvwbxm",
+      "uri": "https://ipfs.io/ipfs/bafkreihl4dzb2odjfhdjs6uzzqg6n6lhkkorfj6whsopj6ipz3btgpt6ca",
+      "virtualSol": 30.109629627999986,
+      "marketCapSol": 28.163709112623007,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "2Uq8XLJynzrQLp58zdFkHmjTq8B62Fr64XGoHdezCs6fyat2cj59YLay3pyZCGcL1K4ktDFZ2quxbjTgG1PaVBgS",
+      "lastCreatorCheckAt": 1796554268343,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 0,
+      "creatorEnrichedAt": 1796554268343
+    },
+    "GYCfyTdupwZyAcmssfmVjsEdJYH3yAyDyJcZC2nPi6dq": {
+      "mint": "GYCfyTdupwZyAcmssfmVjsEdJYH3yAyDyJcZC2nPi6dq",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstSeenAt": 1796554279580,
+      "lastEventAt": 1796554279580,
+      "name": "Tweet.app",
+      "symbol": "Tweet",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
       "virtualSol": 30,
       "marketCapSol": 27.958993476234856,
       "complete": false,
       "migrationReported": false,
-      "signature": "3gzorfzLhfw9dLiR7xeAkTJx6He5LRcT1tyAqgvBwajdtGKUYHK2qbho7i2xixrvgsP9UqV8po7YRnNk87Ennf8e",
-      "lastCreatorCheckAt": 1796524866687,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524866687
+      "signature": "2pANaJtetnnkUaP8w5s1Sy1RnwzcxPJbijwi4xqygJdq3r2o2diNQuzE7acpg7xTqGfuX2caHyntWKbjBrBnJpsV",
+      "lastCreatorCheckAt": 1796554459557,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 0,
+      "creatorEnrichedAt": 1796554459557
     },
-    "6Kx88g2XZnHa5tDb3uEkMz7K7XPq8JerJhgXxK4apump": {
-      "mint": "6Kx88g2XZnHa5tDb3uEkMz7K7XPq8JerJhgXxK4apump",
+    "EMeK3gnF8hbJxAm5Zny9xLWeSDx7NJf413ZTAmmMU8te": {
+      "mint": "EMeK3gnF8hbJxAm5Zny9xLWeSDx7NJf413ZTAmmMU8te",
+      "creator": "Dsmq6aQQHdiWmXCc37QhKBahRj34F64LtborNd4UPjpr",
+      "firstSeenAt": 1796554279810,
+      "lastEventAt": 1796554279810,
+      "name": "Tweet.app",
+      "symbol": "Tweet",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreia4abqy4uv4rfbeisoaxwjz6op5gtimigmvxj6w6f6rexhokyzbf4",
+      "virtualSol": 30,
+      "marketCapSol": 27.958993476234856,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "5Ds3E8FUMCwMZS6FBbKe6ri4To5K5gXT3QmG7eZaUpYQQ4ACkJTevzjzjrLgpeNBEuNW6mJqBRdbZFHE16ebhvHn",
+      "lastCreatorCheckAt": 1796554459557,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 0,
+      "creatorEnrichedAt": 1796554459557
+    },
+    "7bShtJ9PviUorQffcUrUaFKAeDCUJ75aiMW1kmVXpump": {
+      "mint": "7bShtJ9PviUorQffcUrUaFKAeDCUJ75aiMW1kmVXpump",
       "creator": null,
-      "firstSeenAt": 1796524832886,
-      "lastEventAt": 1796524832886,
+      "firstSeenAt": 1796554297200,
+      "lastEventAt": 1796554297200,
       "name": "Unknown",
       "symbol": "UNKNOWN",
       "source": "PUMPPORTAL",
@@ -39495,65 +40832,274 @@
       "complete": false,
       "migrationReported": true,
       "reportedPool": "pump-amm",
-      "signature": "hsHofsG629S5g93P6Nag6ie4Vs4h7kuXk5WAxksANrGdiDwmZVYYNn1mu2BxzjbeBX7U3pypMNUrc8jPdHsiC5C"
+      "signature": "4wrDTyK2HyCsCnCHz6ByrYdhJbvsDy9LABq8gqSmuEJ9hdDMwHpc8LkJKMgMLc1PJkcJv1ffcuHmRZyhvoZLbM4E"
     },
-    "AGF5jU8vEkHmQ7hAxX6SCbexjcC8mTP3ubFTPWBrpump": {
-      "mint": "AGF5jU8vEkHmQ7hAxX6SCbexjcC8mTP3ubFTPWBrpump",
-      "creator": "5VmyJ5wFikSUD4BsGgZc2reuRWMHxXMCNTLUNBYXmxUk",
-      "firstSeenAt": 1796524849139,
-      "lastEventAt": 1796524849139,
-      "name": "MrBeast",
-      "symbol": "MrBeast",
+    "F5zoRGpYeFETg97KZpMsfnyhVQWuPq2brmnXDQfbpump": {
+      "mint": "F5zoRGpYeFETg97KZpMsfnyhVQWuPq2brmnXDQfbpump",
+      "creator": "85ybqCfBs24tqAKqWBX9J5zbUHxQaUtKabWzUN6PegH7",
+      "firstSeenAt": 1796554319327,
+      "lastEventAt": 1796554319327,
+      "name": "btc hack",
+      "symbol": "HAck coiN",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreic5bb2auy2kinqdbcfankkkstqlqnlv5e36blmipzilwlanuktocy",
-      "virtualSol": 30,
-      "marketCapSol": 27.958993476234856,
+      "uri": "https://ipfs.io/ipfs/bafkreid7wgnhiz7qjwdbxnle2yrsf562fpyzkwf36oimjybf4uuvzefgwi",
+      "virtualSol": 30.09876543099999,
+      "marketCapSol": 28.14338864462131,
       "complete": false,
       "migrationReported": false,
-      "signature": "2QYG6NEpTZM9ZA63PpPJGTverZgfF6R1gFnnB8k3KSM9SeRYWV3E1AugJ3QfZhedrSFZ6fgfLY4D9cVDz1QNykmR",
-      "lastCreatorCheckAt": 1796524849270,
-      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
-      "creatorScore": null,
-      "creatorEnrichedAt": 1796524849270
+      "signature": "2RFHUK9kmJpWTQk61nYvxvTgAKU6Cwy7ttvDYGhcgMPStG64kCTH2jq7YLP5hyG7hCBF9BQZYcMcxz4u6CJ6Fxz7",
+      "lastCreatorCheckAt": 1796554319496,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 2,
+      "creatorEnrichedAt": 1796554319496
     },
-    "JBtzv1P7ELdzuGE95S8ipzsD2yuoJn5kBoET1g5Apump": {
-      "mint": "JBtzv1P7ELdzuGE95S8ipzsD2yuoJn5kBoET1g5Apump",
-      "creator": "Yf7wvmrbzjEzgjdbKqKGPeWDqQmV5HSaGv7mshNLcex",
-      "firstSeenAt": 1796524864689,
-      "lastEventAt": 1796524864689,
-      "name": "Huang Supremacy",
-      "symbol": "SUPREMACY",
+    "9kRS6jAv1CL84Hqh9rReMK67EosJvhP9fQZWtyCMpump": {
+      "mint": "9kRS6jAv1CL84Hqh9rReMK67EosJvhP9fQZWtyCMpump",
+      "creator": "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y",
+      "firstSeenAt": 1796554320961,
+      "lastEventAt": 1796554320961,
+      "name": "G20SNUB",
+      "symbol": "G20SNUB",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreialgcbqcjlf37lhxs62fp35giehwfmwpqpibqdrh2rxsa22ni2bay",
-      "virtualSol": 30.197530862999997,
-      "marketCapSol": 28.32838987952275,
+      "uri": "https://ipfs.io/ipfs/bafkreifemofrmy762bpiz2325bnmxiexkq3vocgrapos524nuybctjdyc4",
+      "virtualSol": 30.059259257999976,
+      "marketCapSol": 28.069557848389476,
       "complete": false,
       "migrationReported": false,
-      "signature": "5hD6WJHb41PnXXtt8QdHykURP9VbeWW4p8b5fUDviiB9q87sAT1qXfRkavVkYEEruRiGQRVkbGvUf3Ei5W6hw8SN",
-      "lastCreatorCheckAt": 1796524864781,
+      "signature": "2Zx5NH8rPWjHUuxFGFg4J21cdiE9tWMPudmSPzUVEWXB2mWjysFK71cGnfJYE9JvvWzCgUbgFMQFhxRpUyd8Tzst",
+      "lastCreatorCheckAt": 1796554321106,
       "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
       "creatorScore": null,
-      "creatorEnrichedAt": 1796524864781
+      "creatorEnrichedAt": 1796554321106
     },
-    "8W4TR56onYFVRo4wfkjHT8bGxnZu8SPYeaLddYcEpump": {
-      "mint": "8W4TR56onYFVRo4wfkjHT8bGxnZu8SPYeaLddYcEpump",
-      "creator": "FJkeCheiSNcaqnvTJgDoKpox6RAKyJLUWMvokpTB9Yii",
-      "firstSeenAt": 1796524864951,
-      "lastEventAt": 1796524864951,
-      "name": "Witness",
-      "symbol": "WITNESS",
+    "BVGr5jTYXhMw1SUfBGXoSjJ5Sy4hGgt6eJs7thGwpump": {
+      "mint": "BVGr5jTYXhMw1SUfBGXoSjJ5Sy4hGgt6eJs7thGwpump",
+      "creator": "XX9m2Fcod36b2RifNGUfNYoUsKeCMJ3mAhcJyRhY9zU",
+      "firstSeenAt": 1796554333738,
+      "lastEventAt": 1796554333738,
+      "name": "DuhGaming",
+      "symbol": "DUHGAMES",
       "source": "PUMPPORTAL",
-      "uri": "https://ipfs.io/ipfs/bafkreihflyrleh4ij362igmo525usqiwazvbnjo5656n6aeylyattodk6u",
-      "virtualSol": 30,
-      "marketCapSol": 27.958993476234856,
+      "uri": "https://ipfs.io/ipfs/bafkreihl4dzb2odjfhdjs6uzzqg6n6lhkkorfj6whsopj6ipz3btgpt6ca",
+      "virtualSol": 30.059259257999976,
+      "marketCapSol": 28.069557848389476,
       "complete": false,
       "migrationReported": false,
-      "signature": "3x6e5zBz2nqCbYgFwwhYHN7epfz1Tf9fah5qX4X2cLzJaAquzb2md7QJvhKrKjiRY8QroSvnbQLLCnhSpfdMG8E8",
-      "lastCreatorCheckAt": 1796524865062,
+      "signature": "w9ijq9X1Y34YQffYi5fCABRgwkSBh6ukbjRy6G1bqsDZZzUYmyh5N6r2YpdhhotH6HFYpG6vfcL9BbuZDTioiwC",
+      "lastCreatorCheckAt": 1796554459557,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 0,
+      "creatorEnrichedAt": 1796554459557
+    },
+    "7BQ5argSjDc2yyb3Je1GQB2eEJhaL2amw1vSCko8pump": {
+      "mint": "7BQ5argSjDc2yyb3Je1GQB2eEJhaL2amw1vSCko8pump",
+      "creator": "DnCd3bcwNF1SAa78nxp6cCAv9w2VZei1zFZTXmUzLS13",
+      "firstSeenAt": 1796554353738,
+      "lastEventAt": 1796554353738,
+      "name": "noshow",
+      "symbol": "NOSHOW",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreievmwpxa33w5rrblneobjwmo6qdm563wd3j3r6ujlrfy4vesimyq4",
+      "virtualSol": 30.592592590999974,
+      "marketCapSol": 29.074455465638597,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "ka7w1WjQum5ezoa9zZphxLDKdj3gPCGeAaSdMRrxUip7QpkuvE85yqUehLS32Va6j5BkYiReZH5cQgdPtuCz1hf",
+      "lastCreatorCheckAt": 1796554353880,
       "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
       "creatorScore": null,
-      "creatorEnrichedAt": 1796524865062
+      "creatorEnrichedAt": 1796554353880
+    },
+    "GbwRxLcTf1a5VzRAutq82nXu1UtCV1pADcx8qAX1TT6V": {
+      "mint": "GbwRxLcTf1a5VzRAutq82nXu1UtCV1pADcx8qAX1TT6V",
+      "creator": "3RNNn9RoWhEcy5h4eZXaMYBrXHARpaYmyYMhEduJtzoT",
+      "firstSeenAt": 1796554357055,
+      "lastEventAt": 1796554357055,
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+      "virtualSol": 32.66799999999998,
+      "marketCapSol": 33.15309798073932,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "dfDVzUvVvp48ofHS7anhVNrzqPTwLRYkwVqBmZEf7DPcFkc2XB3sbKmeRDPAtL3bJSRfZx2hdzvgaFVgfdfEPzP",
+      "lastCreatorCheckAt": 1796554357181,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554357181
+    },
+    "GEgy2Q4KqzNmkzejxFrpFnFHUmA3igtQkNm3MAGEoKUC": {
+      "mint": "GEgy2Q4KqzNmkzejxFrpFnFHUmA3igtQkNm3MAGEoKUC",
+      "creator": "6d9PVkjqHDfAuCqdsuMJAqbMpVTg7vf1VEtdkERX2TN6",
+      "firstSeenAt": 1796554377271,
+      "lastEventAt": 1796554377271,
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+      "virtualSol": 32.66799999999998,
+      "marketCapSol": 33.15309798073932,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "5wUoE86ywdfKYVXYpbTd1LazbSi5bU4vYZPQaUW2K4Wsh3yqgc61HWPKn1rjxbsscA3YFihiyQK5QiT4PbUW8TK1",
+      "lastCreatorCheckAt": 1796554377423,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554377423
+    },
+    "F9JPx4BLifKww41TJoP1X8ENdG1eqqcWv3SgFBf3pump": {
+      "mint": "F9JPx4BLifKww41TJoP1X8ENdG1eqqcWv3SgFBf3pump",
+      "creator": "FWXMZQBb6bKhP6f3zik4AQps1HZa2gECCYUKYyKRZR3y",
+      "firstSeenAt": 1796554377725,
+      "lastEventAt": 1796554377725,
+      "name": "G20SNUB",
+      "symbol": "G20SNUB",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreifemofrmy762bpiz2325bnmxiexkq3vocgrapos524nuybctjdyc4",
+      "virtualSol": 30.059259257999976,
+      "marketCapSol": 28.069557848389476,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "4Ry9JUngCDGcJW2s8oJ3hhJiErs8WP3SK2WwUPSpsYWkG6DnykppWDGoASptWFEBBPEA9R82EPLu4d6BKuSd1GmG",
+      "lastCreatorCheckAt": 1796554459557,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554459557
+    },
+    "BVp6xbeVWVMADYLcaBHHprBYJykhJ8oGmyHWkceDpump": {
+      "mint": "BVp6xbeVWVMADYLcaBHHprBYJykhJ8oGmyHWkceDpump",
+      "creator": "3ekX3FqtR6yhohn3MGhnMQFX4R9mpeVAjNonbnzhgUNn",
+      "firstSeenAt": 1796554389834,
+      "lastEventAt": 1796554389834,
+      "name": "Trending",
+      "symbol": "TREND",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreidnvsptvcyj5gzvajmi5lllcklzhslenau6gqgamdvuvrhzbi7to4",
+      "virtualSol": 30.059259257999976,
+      "marketCapSol": 28.069557848389476,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "2yx8VEE83KhJLWoZ4Uksj8oxppHdREvzKsxDwTxStFEHbng75W6fDhy3DQ9sq3MtXDe3DQ8XpP2auZdb5prKVFUR",
+      "lastCreatorCheckAt": 1796554389834,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 0,
+      "creatorEnrichedAt": 1796554389834
+    },
+    "J7XkgPuJ37rwVSRvwyRjbmVkP844bJKWZbqcJArYymbe": {
+      "mint": "J7XkgPuJ37rwVSRvwyRjbmVkP844bJKWZbqcJArYymbe",
+      "creator": "5eLQNvGCUxkGo1mzYX3aEsRMdqPZBDxdvZ9g6EUk3keZ",
+      "firstSeenAt": 1796554391840,
+      "lastEventAt": 1796554391840,
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+      "virtualSol": 32.66799999999998,
+      "marketCapSol": 33.15309798073932,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "5Mey2kDys9y271SNhNjoQPo6MJR3K7SjZ2zS9jF7sHSWTYkSoti6w31FVmWUY3BdXFJ4nfYKybpKQoyq8zYtngYf",
+      "lastCreatorCheckAt": 1796554391990,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554391990
+    },
+    "6Y1J993o6eZSfw7d8Dj2rAcocecxteYmW2erNB3TQA47": {
+      "mint": "6Y1J993o6eZSfw7d8Dj2rAcocecxteYmW2erNB3TQA47",
+      "creator": "4jFB56GJESMC4DtFf211BBRLNEXuZvUMN8zAgUmPeUSh",
+      "firstSeenAt": 1796554400438,
+      "lastEventAt": 1796554400438,
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+      "virtualSol": 32.66799999999998,
+      "marketCapSol": 33.15309798073932,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "4SorefX8vcQNnBckA1GjrwrjnD78kdWtbDy9bqqFqCp3rnQrZM7Ux58bihxTmwTtZH9LQCZu4Qz7gzsfTM9RZfAd",
+      "lastCreatorCheckAt": 1796554400593,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554400593
+    },
+    "GVQJGN116suRNtMyyCitDK5iPv7grncwuRuBNpQzpump": {
+      "mint": "GVQJGN116suRNtMyyCitDK5iPv7grncwuRuBNpQzpump",
+      "creator": "862TYSvRYoiHAK3F3WwTRYAfuGiQaGdxedN9AGvRGWo2",
+      "firstSeenAt": 1796554403186,
+      "lastEventAt": 1796554403186,
+      "name": "Tweet.app",
+      "symbol": "Tweenix",
+      "source": "PUMPPORTAL",
+      "uri": "https://meta.uxento.io/data/7f06a22c-455f-4a39-96ce-7690d6ddf503",
+      "virtualSol": 44.81481481299999,
+      "marketCapSol": 62.39104152604794,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "3SCqmMVsoWUeEqQmcvnBBckTDoyTN2zPcsd7D2tNdZcz8NUAcoGHWbWTkAu5P6tNJTJKboXYSwvHJuPR8R4ZHVvx",
+      "lastCreatorCheckAt": 1796554403186,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 21,
+      "creatorEnrichedAt": 1796554403186
+    },
+    "CmUAqjzc6B1118H3hGzFtcu8BwkYMWaF32vWTvQiA6nG": {
+      "mint": "CmUAqjzc6B1118H3hGzFtcu8BwkYMWaF32vWTvQiA6nG",
+      "creator": "5DcWotwtGmHh53wkUs5cBEiySY542B3dpVogvpjtZZVu",
+      "firstSeenAt": 1796554408087,
+      "lastEventAt": 1796554408087,
+      "name": "SAMSUNG",
+      "symbol": "Samsung",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/QmY6Y1XBRa1wWyTtoSuQ9yQdu3P8C23nRbL15gKmoKKaRr",
+      "virtualSol": 32.66799999999998,
+      "marketCapSol": 33.15309798073932,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "3DHRVoEosnFVhg5XgmfukB7Ds22dojxf98SsMYaNvvT5rWDfe5Sw2sV4eB239ZmLGry8uWcYgF9EnsvM24oeX19z",
+      "lastCreatorCheckAt": 1796554408249,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554408249
+    },
+    "57gsz42eJwpZrrXiGxbDKDf4Y5GoEMKHEa7Lwkmypump": {
+      "mint": "57gsz42eJwpZrrXiGxbDKDf4Y5GoEMKHEa7Lwkmypump",
+      "creator": "4shXzK8D5wWQaot3hVdZfTpdrsZ4i4UyNU8HmLGgqh7h",
+      "firstSeenAt": 1796554420159,
+      "lastEventAt": 1796554420159,
+      "name": "Gennady Kvakin",
+      "symbol": "GYM CAT",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreiadr47pk5ukkgwmf46pxbwesxb5ppe63clfuoowxy3inll46je7yy",
+      "virtualSol": 30.09876543099999,
+      "marketCapSol": 28.14338864462131,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "3n7NGm95sUaWiTXyEBXF9yBXFNjJ7iuiotHaarsNPShyEhcjKCVRJGg3inFpYDuvhL3fwF9RWbfLXcz3A6asKazi",
+      "lastCreatorCheckAt": 1796554420312,
+      "creatorStatus": "INSUFFICIENT_HISTORY_DATA",
+      "creatorScore": null,
+      "creatorEnrichedAt": 1796554420312
+    },
+    "S9JLLRHcGyfNqStrS5FVcFHRQt1GUwUaMawBfnRJufN": {
+      "mint": "S9JLLRHcGyfNqStrS5FVcFHRQt1GUwUaMawBfnRJufN",
+      "creator": "6sX1HMESuqLSGWto9CCmHALeiUzdCmbh9TWYwrMHeCHJ",
+      "firstSeenAt": 1796554456079,
+      "lastEventAt": 1796554456079,
+      "name": "Tweet.app",
+      "symbol": "Tweenix",
+      "source": "PUMPPORTAL",
+      "uri": "https://ipfs.io/ipfs/bafkreiev6qo4z54rygsux4auokq3mpn63ms54yfuxu52b2njn3etcovswa",
+      "virtualSol": 32.962962961,
+      "marketCapSol": 33.75448670917235,
+      "complete": false,
+      "migrationReported": false,
+      "signature": "5yYHi9RmUYDUutJrsfdVvyEurwTsmzhaeLGCAgyqq8ZuBWJSEUqQQm5PSf5jTzmgJEJBjHJNYFL9whFvWrAbp1vu",
+      "lastCreatorCheckAt": 1796554456201,
+      "creatorStatus": "HISTORICAL_DEPLOYER_RECORD",
+      "creatorScore": 1,
+      "creatorEnrichedAt": 1796554456201
     }
   },
-  "lastRun": "2026-12-06T02:43:07.540Z"
+  "lastRun": "2026-12-06T10:55:58.985Z"
 }
