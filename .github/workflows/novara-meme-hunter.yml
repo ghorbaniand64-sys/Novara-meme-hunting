@@ -44,6 +44,9 @@ jobs:
           NOVARA_CHAT_ID: ${{ vars.NOVARA_CHAT_ID }}
           SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
           PUMPPORTAL_API_KEY: ${{ secrets.PUMPPORTAL_API_KEY }}
+          AURELIA_API_KEY: ${{ secrets.AURELIA_API_KEY }}
+          AURELIA_PULSE_LIMIT: '100'
+          AURELIA_PULSE_MAX_AGE_SECONDS: '600'
           HUNTER_LISTEN_MS: '250000'
           HUNTER_SCAN_LIMIT: '150'
           HUNTER_PROFILE_LIMIT: '150'
@@ -52,7 +55,6 @@ jobs:
           HUNTER_MIN_5M_VOLUME_USD: '250'
           HUNTER_MIN_5M_TX: '8'
           HUNTER_MAX_DEV_CHECKS_PER_RUN: '15'
-          HUNTER_MIN_CREATOR_OPPORTUNITY_SCORE: '22'
           HUNTER_MAX_DEV_CHECKS_PER_DAY: '200'
         run: |
           set -euo pipefail
