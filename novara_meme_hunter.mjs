@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const VERSION = 'NOVARA-MEME-HUNTER-V3.3.0-QUALITY-GATED-DEDUPED-TRADE-LINKS';
+const VERSION = 'NOVARA-MEME-HUNTER-V3.4.0-AURELIA-PULSE-QUALITY-GATE';
 const ROOT = path.dirname(new URL(import.meta.url).pathname);
 const STATE_FILE = path.join(ROOT, process.env.NOVARA_STATE_FILE || 'data/meme_hunter_state.json');
 const CFG = {
@@ -22,6 +22,9 @@ const CFG = {
   rpcHistoryMaxPages: Math.max(1,Math.min(30,Number(process.env.HUNTER_RPC_HISTORY_MAX_PAGES||12))),
   rpcRetryCount: Math.max(0,Math.min(5,Number(process.env.HUNTER_RPC_RETRIES||3))),
   pumpKey: (process.env.PUMPPORTAL_API_KEY || '').trim(),
+  aureliaKey: (process.env.AURELIA_API_KEY || '').trim(),
+  aureliaPulseLimit: Math.max(10, Math.min(100, Number(process.env.AURELIA_PULSE_LIMIT || 100))),
+  aureliaMaxAgeSeconds: Math.max(60, Math.min(3600, Number(process.env.AURELIA_PULSE_MAX_AGE_SECONDS || 600))),
   listenMs: Math.min(255000, Math.max(10000, Number(process.env.HUNTER_LISTEN_MS || 250000))),
   scanLimit: Math.max(10, Math.min(500, Number(process.env.HUNTER_SCAN_LIMIT || 100))),
   maxProfiles: Math.max(10, Math.min(500, Number(process.env.HUNTER_PROFILE_LIMIT || 100))),
@@ -507,6 +510,32 @@ async function lookupPool(mint) {
     return {kind:'DEX_POOL',mint,name:token?.name||'Unknown',symbol:token?.symbol||'UNKNOWN',pool:p.pairAddress||null,dex:p.dexId||'Unknown',poolCreatedAt:num(p.pairCreatedAt),liquidityUsd:num(p.liquidity?.usd),priceUsd:num(p.priceUsd),volume24h:num(p.volume?.h24),buys24h:num(p.txns?.h24?.buys),sells24h:num(p.txns?.h24?.sells),volume5m:num(p.volume?.m5),buys5m:num(p.txns?.m5?.buys),sells5m:num(p.txns?.m5?.sells),volume1h:num(p.volume?.h1),buys1h:num(p.txns?.h1?.buys),sells1h:num(p.txns?.h1?.sells),priceChange5m:num(p.priceChange?.m5),source:'DEXSCREENER_TOKEN_PAIRS',url:p.url||''};
   } catch(e) { console.warn(`[PAIR_LOOKUP_ERROR] mint=${short(mint)} ${e.message}`); return null; }
 }
+
+async function fetchAureliaPulse(state) {
+  if (!CFG.aureliaKey) { console.log('[AURELIA_DISABLED] AURELIA_API_KEY not configured'); return []; }
+  const url = new URL('https://app.aurelia.build/api/chains/solana/pulse');
+  url.searchParams.set('view','new');
+  url.searchParams.set('age',`..${CFG.aureliaMaxAgeSeconds}`);
+  url.searchParams.set('limit',String(CFG.aureliaPulseLimit));
+  try {
+    const payload = await fetchJson(url.toString(), {headers:{Authorization:`Bearer ${CFG.aureliaKey}`}}, 15000);
+    const rows = Array.isArray(payload) ? payload : (payload.items || payload.tokens || payload.data || payload.results || payload.rows || []);
+    const out=[];
+    for (const row of rows) {
+      const mint=row.address || row.tokenAddress || row.mint || row.token?.address || row.token?.mint;
+      if (!mint || typeof mint !== 'string' || state.events?.[mint]?.firstEventAt) continue;
+      const created=row.createdAt || row.created_at || row.launchTime || row.timestamp || row.created || null;
+      const eventAt=created ? eventTimestamp(created) : Date.now();
+      const ageMs=Date.now()-eventAt;
+      if (ageMs < -60000 || ageMs > CFG.aureliaMaxAgeSeconds*1000) continue;
+      const token=row.token || row;
+      out.push({kind:'TOKEN_BIRTH',mint,name:String(token.name || row.name || 'Unknown').slice(0,80),symbol:String(token.symbol || row.symbol || 'UNKNOWN').slice(0,24),creator:row.creator || row.creatorAddress || row.deployer || row.owner || null,uri:row.uri || token.uri || null,virtualSol:num(row.virtualSol),marketCapSol:num(row.marketCapSol),complete:false,isMigrated:false,signature:row.signature || null,source:'AURELIA_PULSE_LAUNCHPAD_EVENT',eventAt,launchpad:row.launchpad || row.launchpadId || null});
+    }
+    console.log(`[AURELIA_PULSE_OK] rows=${rows.length} fresh=${out.length} maxAge=${CFG.aureliaMaxAgeSeconds}s`);
+    return out;
+  } catch(e) { console.error(`[AURELIA_PULSE_ERROR] ${e.message}`); return []; }
+}
+
 async function processEvent(e,state,stats) {
   const prior=state.events[e.mint]||{};
   if(e.kind==='TOKEN_BIRTH') {
@@ -575,6 +604,9 @@ async function main() {
   console.log(`${VERSION} START | READ-ONLY / NO ORDERS / NO AUTO-BUY`);
   console.log(`[CONFIG] MODE=PRELAUNCH_FIRST listen=${CFG.listenMs}ms scanLimit=${CFG.scanLimit} source=${CFG.pumpKey?'PumpPortal':'PumpDev public feed'} priority=TOKEN_BIRTH→CREATOR_HISTORY→MIGRATION→DEX_POOL mintAgeMax=${CFG.prelaunchWatchMinutes}m poolAgeMax=${CFG.maxPoolAgeMinutes}m prelaunchWatch=${CFG.prelaunchWatchMinutes}m creatorMin=${CFG.minCreatorOpportunityScore}/35`);
   console.log(`[RPC] endpointHost=${new URL(CFG.rpc).host} historyMaxPages=${CFG.rpcHistoryMaxPages} retries=${CFG.rpcRetryCount}${CFG.rpc.includes('mainnet-beta.solana.com')?' WARNING=PUBLIC_RPC_RATE_LIMITED':''}`);
+  console.log(`[AURELIA] enabled=${Boolean(CFG.aureliaKey)} pulseLimit=${CFG.aureliaPulseLimit} maxAge=${CFG.aureliaMaxAgeSeconds}s`);
+  const aureliaEvents=await fetchAureliaPulse(state);
+  for (const e of aureliaEvents) { try { await processEvent(e,state,stats); await saveState(state); } catch(err) { stats.errors++; console.error(`[AURELIA_EVENT_ERROR] ${err.message}`); } }
   const feed=await collectLaunchEvents(async e=>{ try { await processEvent(e,state,stats); await saveState(state); } catch(err) { stats.errors++; console.error(`[EVENT_ERROR] ${err.message}`); } });
   console.log(`[LAUNCH_FEED_END] provider=${feed.provider} status=${feed.status} events=${feed.events.length}`);
   // Let fast creator checks finish; their result determines whether a birth alert is sent.
@@ -705,7 +737,7 @@ async function main() {
   for(const [mint,v] of Object.entries(state.prelaunch)) if(Number(v.firstSeenAt||0)<Date.now()-CFG.prelaunchWatchMinutes*60000) delete state.prelaunch[mint];
   for(const [mint,v] of Object.entries(state.events)) if(Number(v.earlyMomentumAlertedAt||v.poolAlertedAt||v.migrationSeenAt||v.firstEventAt||0)<cutoff) delete state.events[mint];
   await saveState(state);
-  console.log(`${VERSION} END | feedEvents=${feed.events.length} birthAlerts=${stats.birthAlerts} prelaunchQueue=${Object.keys(state.prelaunch).length} prelaunchAlerts=${stats.prelaunchAlerts} profiles=${stats.profilesSeen} poolCandidates=${discovered.items.filter(x=>x.kind==='DEX_POOL').length} scanned=${scanned} earlyAlerts=${stats.earlyAlerts} devEnrichmentChecks=${stats.devChecks} mintAgeRejected=${stats.mintRejected} poolAgeRejected=${stats.poolAgeRejected} mintAgeChecks=${stats.mintAgeChecks} marketFiltered=${stats.poolRejected} deferredRechecks=${stats.deferred} errors=${stats.errors} elapsed=${Math.round((Date.now()-started)/1000)}s`);
+  console.log(`${VERSION} END | aureliaLaunchEvents=${aureliaEvents.length} feedEvents=${feed.events.length} birthAlerts=${stats.birthAlerts} prelaunchQueue=${Object.keys(state.prelaunch).length} prelaunchAlerts=${stats.prelaunchAlerts} profiles=${stats.profilesSeen} poolCandidates=${discovered.items.filter(x=>x.kind==='DEX_POOL').length} scanned=${scanned} earlyAlerts=${stats.earlyAlerts} devEnrichmentChecks=${stats.devChecks} mintAgeRejected=${stats.mintRejected} poolAgeRejected=${stats.poolAgeRejected} mintAgeChecks=${stats.mintAgeChecks} marketFiltered=${stats.poolRejected} deferredRechecks=${stats.deferred} errors=${stats.errors} elapsed=${Math.round((Date.now()-started)/1000)}s`);
   for(const e of discovered.errors) console.log(`[DISCOVERY_WARNING] ${e}`);
 }
 if(process.env.HUNTER_SELF_TEST==='1') {
