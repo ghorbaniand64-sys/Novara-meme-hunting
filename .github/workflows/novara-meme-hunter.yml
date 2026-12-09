@@ -115,12 +115,59 @@ jobs:
           if-no-files-found: warn
           retention-days: 2
 
+  prelaunch:
+    name: Pre-Launch Intelligence — Upcoming & Presale Radar
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository and persisted pre-launch ledger
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Syntax check and self-test (Pre-Launch)
+        env:
+          PRELAUNCH_SELF_TEST: '1'
+        run: |
+          set -euo pipefail
+          node --check novara_prelaunch_intel.mjs
+          node novara_prelaunch_intel.mjs
+
+      - name: Scan public upcoming launches and presale announcements
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          NOVARA_CHAT_ID: ${{ vars.NOVARA_CHAT_ID }}
+          NOVARA_PRELAUNCH_RSS_URLS: ${{ vars.NOVARA_PRELAUNCH_RSS_URLS }}
+          PRELAUNCH_MAX_ALERTS_PER_RUN: '8'
+          PRELAUNCH_UPCOMING_HOURS: '336'
+          PRELAUNCH_MIN_SCORE: '55'
+          METAPLEX_UPCOMING_ENABLED: 'true'
+        run: |
+          set -euo pipefail
+          node novara_prelaunch_intel.mjs
+
+      - name: Upload Pre-Launch state snapshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: prelaunch-state-${{ github.run_id }}-${{ github.run_attempt }}
+          path: data/prelaunch_intel_state.json
+          if-no-files-found: warn
+          retention-days: 2
+
   persist:
     name: Persist Solana and TON ledgers
     runs-on: ubuntu-latest
     needs:
       - solana
       - ton
+      - prelaunch
     if: always()
     timeout-minutes: 5
     steps:
@@ -147,6 +194,15 @@ jobs:
           path: ./artifacts/ton
           merge-multiple: true
 
+      - name: Download Pre-Launch state snapshot
+        if: always()
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with:
+          pattern: prelaunch-state-*
+          path: ./artifacts/prelaunch
+          merge-multiple: true
+
       - name: Merge snapshots and persist once
         run: |
           set -euo pipefail
@@ -170,6 +226,14 @@ jobs:
             echo "No TON state artifact was produced; keeping repository copy."
           fi
 
+          if [ -f artifacts/prelaunch/prelaunch_intel_state.json ]; then
+            cp artifacts/prelaunch/prelaunch_intel_state.json data/prelaunch_intel_state.json
+            changed=1
+            echo "Pre-Launch state snapshot restored."
+          else
+            echo "No Pre-Launch state artifact was produced; keeping repository copy."
+          fi
+
           if [ "$changed" -eq 0 ]; then
             echo "No state snapshots to persist."
             exit 0
@@ -177,7 +241,7 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f data/meme_hunter_state.json data/ton_jetton_state.json
+          git add -f data/meme_hunter_state.json data/ton_jetton_state.json data/prelaunch_intel_state.json
           if ! git diff --cached --quiet; then
             git commit -m "Persist NOVARA Solana and TON hunter ledgers [skip ci]"
             git push
