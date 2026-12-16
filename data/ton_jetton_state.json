@@ -1,5 +1,271 @@
 {
   "initialized": true,
-  "seen": {},
-  "lastScanAt": "2026-12-16T06:09:53.714Z"
+  "seen": {
+    "-1:A6FDDC65A0DC39BECD63FB75987D47B6991B168886729B0F7285340C409087FC": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1747572247000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "57317035000001"
+    },
+    "-1:AAB395C13B81F2AE700A860AA2F44F8C47E82CD130E81B92376A45002D19F002": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "47810080000003"
+    },
+    "0:000011A50B2CB855DD55972EA27E8FBB76C3EAF135918723849B0E5BDB69EAE6": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1715526456000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "88692816000009"
+    },
+    "0:00003AD9D5FB746D8F6A273B602BBF45B452599DCFDA2B437BB93C6D467659BB": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "53663696000001"
+    },
+    "0:00003C0CB3AB0449BF975B039808342C19C891B4FC616D82875A1C3ED593011E": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1743727882000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "55688510000001"
+    },
+    "0:000047CB36103D096D921A11A051263FED8D9B2DB5E9641FE6405E305B00930D": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "35207612000003"
+    },
+    "0:00004A8E5764ED2D759289A0CFF15AAEDC2EE4E38A6DFF59527908F853283EB0": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "51569507000003"
+    },
+    "0:00004BC7818FA944F437F0188B4BFEDF8CC0A627E7970292F313D766CF8C1BB0": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1734348276000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "51918208000001"
+    },
+    "0:000059ED1281972F76A7D2F4AD59E5DC89CF4B093BA9C7F3D67BDC23ECE29B64": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1720373791000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "47601043000005"
+    },
+    "0:0000601A060BA19EE18DC175C7E155467D8CAB0F0E0405F8F1260F58661DE6B3": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "53170096000001"
+    },
+    "0:0000784F2EC86766F76428F1D8DFC643A46A59C8F7AD3019A52365796A7ECFB7": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "51950260000003"
+    },
+    "0:00007CFF5E2D85115DAD55EE21029E1B9F0D5631D48DB1302702E7E48BB05AEE": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1737833722000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "55359729000003"
+    },
+    "0:000082082E3E9A1A19BF739AA03927BA2F72C3278C1801AE12C79D679B9BD70A": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1743974166000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "55794844000001"
+    },
+    "0:000084F961714E029CB0734DEFE258A78ECF03F91EA0199906BB41BFA1C6A242": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "57981297000001"
+    },
+    "0:000086DE9B3DB57A8C165B07AC35CBFDBA4ABE625FE2B2FD3F172E8E979A251E": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "45104526000007"
+    },
+    "0:0000B0C61BD66160BAC76A5C1C3616CA2F1387C36FF7D29F4B66DB3D6799D157": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1721565842000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "47907411000003"
+    },
+    "0:0000D74BCA704C935CBDDC836553CCDD2F6AF12CFF55730B8AB53D09383650F3": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "53434771000003"
+    },
+    "0:0000DB74249D1E4C7D5B7C0D5FAE310C703B37EB00626BCE8DD24EEC4740BE42": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "51334306000001"
+    },
+    "0:0000F8F6B47B1AA7792AF6789F3D945319221029DDBEF3711493B78EC577E273": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1736760021000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "52872116000001"
+    },
+    "0:000102ABAA918CF5086C729F8B13B7B2414D519C386652266093B483143FC5A2": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "50897131000001"
+    },
+    "0:000110BBC26535AE83E235F36A480B93160398E755FD4D36BF8C8D3CCE3C7DCB": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1777285050000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "73226905000003"
+    },
+    "0:000115304EDC3E03242CC3E31FA8AC17B2A949577DBF2B1460211981DD96B553": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1712751831000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "46121633000001"
+    },
+    "0:00011D637B91C4C86D9909855E7F2E88A8D7C4F13FB9ACCC3CC7F50E029CC923": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "53523686000001"
+    },
+    "0:000123B0FDA42D7FA06095DF899FA9E32CB918E17E0C5EC268166939ED5DC4F7": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "55670540000001"
+    },
+    "0:0001415661ED0DA4F25050CB3CDB20591FB0066B8178BF274DD24F7229E9C384": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "54464311000001"
+    },
+    "0:000141D19ED005D9DB0AF5A34A45E16F0591A0B9059C008CE413A896C9C6FFDA": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1735315758000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "53998516000003"
+    },
+    "0:000148D176E0FB8D42DDEA564943553DA5F8479FE8C1BDE5AE0B0193141F9DC8": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "61777276000005"
+    },
+    "0:000196C3D77EDD09DC2EDD32BB6EB77CB727DCCED056E768D15591358E62C2D9": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "46090658000003"
+    },
+    "0:0001A29F9698D8427841BE866DDD620FEB03B71C2E9FF31A0986B13BA2BC7A6B": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1735838574000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "52503211000001"
+    },
+    "0:0001AFC94C85D9A1BD67B15B13A14CF028B27393448FACD9C9F2211DED6B4DDD": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1744670304000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "56081102000001"
+    },
+    "0:0001D594ACB28D9A3FDA2748569015305266D6E6F10E60700E14CD51C5342568": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "46963731000001"
+    },
+    "0:0001E4D559BA9000609A24424AFF49CAFC172530F6BD31D943F84E738BEF2AB3": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "54825780000001"
+    },
+    "0:0001F8E45F62CC64949109C83ED22510592207ECC3B3E860FEA1F52FD61EA559": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "47787321000001"
+    },
+    "0:000201B400B8822781A1C90C5A7BD1FA6533138E79A0A8EDDB7B7BE4F71606AD": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": 1735357366000,
+      "baseline": false,
+      "notFresh": true,
+      "lastLt": "57819494000003"
+    },
+    "0:0002242945DF7EEDFC016F98556AF58C4F5A215DB40A3A96BB9232C428119CA4": {
+      "firstObservedAt": 1797440761513,
+      "createdAt": null,
+      "baseline": false,
+      "alertedAt": 1797440761513,
+      "ageUnverified": true,
+      "lastLt": "57082946000001"
+    }
+  },
+  "lastScanAt": "2026-12-16T17:06:01.513Z"
 }
